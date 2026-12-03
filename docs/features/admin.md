@@ -1,8 +1,8 @@
 ---
 feature: admin
 title: Data exports
-status: in-progress
-since: -
+status: released
+since: 0.2.0
 task: 008
 summary: Super admins download pseudonymized surf sessions as CSV for a date range of up to 366 days.
 routes: /admin [role:super_admin]

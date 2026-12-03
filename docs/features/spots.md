@@ -1,8 +1,8 @@
 ---
 feature: spots
 title: Spot map and forecasts
-status: in-progress
-since: -
+status: released
+since: 0.2.0
 task: 005, 007
 summary: Browse surf spots on a clustered map or a searchable list, open a spot preview, and read its marine forecast (now, 24 hours, 7 days).
 routes: /map [public], /spots/:spotId [public]
