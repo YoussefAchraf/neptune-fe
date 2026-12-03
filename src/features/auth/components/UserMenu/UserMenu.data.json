@@ -1,0 +1,6 @@
+{
+  "signInKey": "auth:menu.signIn",
+  "signOutKey": "auth:menu.signOut",
+  "signingOutKey": "auth:menu.signingOut",
+  "signedInAsKey": "auth:menu.signedInAs"
+}

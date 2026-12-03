@@ -1,0 +1,11 @@
+{
+  "emailId": "sign-in-email",
+  "passwordId": "sign-in-password",
+  "emailMaxLength": 254,
+  "passwordMaxLength": 128,
+  "emailLabelKey": "auth:signIn.emailLabel",
+  "passwordLabelKey": "auth:signIn.passwordLabel",
+  "submitKey": "auth:signIn.submit",
+  "submittingKey": "auth:signIn.submitting",
+  "codesWithAuthMessage": ["INVALID_CREDENTIALS", "EMAIL_NOT_VERIFIED", "FORBIDDEN", "RATE_LIMITED"]
+}

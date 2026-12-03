@@ -4,6 +4,7 @@
  */
 export const paths = {
   home: '/',
+  signIn: '/sign-in',
   /** Dev-only reference slice (copied by new features); removed in task 004. */
   hello: '/hello',
 } as const;
