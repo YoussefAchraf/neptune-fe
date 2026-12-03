@@ -55,6 +55,7 @@ list read back from it - the proof that the whole chain is configured.
 | [Hello (full-stack template)](docs/features/hello.md) | released | - | Type a name - it travels through nginx to the backend, is stored in PostgreSQL, and the backend answers "hello <name>". |
 | [Wake-up splash (server gate)](docs/features/server-status.md) | released | - | An animated splash says the server is waking up; the app appears only when the backend and its database are ready. |
 | [Neptune home](docs/features/home.md) | in-progress | - | The landing page - what Neptune does for watermen (forecasts, a 45-second logbook) and why the data matters. |
+| [Sign in and session](docs/features/auth.md) | in-progress | - | Email + password sign-in, the signed-in user in the header, a session that survives reloads and silently renews, and sign-out. |
 
 <!-- AUTO-GENERATED:FEATURES:END -->
 
@@ -69,6 +70,7 @@ Feature pages: [docs/features/](docs/features/). Release history: [CHANGELOG.md]
 |---|---|---|---|
 | `/` | public | [Neptune home](docs/features/home.md) | in-progress |
 | `/hello` | public | [Hello (full-stack template)](docs/features/hello.md) | released |
+| `/sign-in` | guest | [Sign in and session](docs/features/auth.md) | in-progress |
 
 <!-- AUTO-GENERATED:ROUTES:END -->
 
@@ -83,6 +85,7 @@ Authorization is always enforced by the API; guards only shape the experience.
 **Unreleased (merged into dev)**
 
 _Added_
+- Sign in and session (002): /sign-in page (GuestRoute), header user menu with sign out, session restored on reload (whoami), silent single-flight refresh and CSRF echo in apiClient, ProtectedRoute guard for signed-in screens; error codes TOKEN_INVALID, EMAIL_NOT_VERIFIED, CONSENT_REQUIRED, FORECAST_UNAVAILABLE; shared user type per auth.yaml 2.0.0. See docs/features/auth.md.
 - Neptune home page at `/` (product tagline, introduction, three pillars; fr default, en) (001).
 - Wake-up splash (server gate): an animated splash says the server is waking up; the app mounts only when the backend and its database are ready (free hosting sleeps). See docs/features/server-status.md.
 _Security_
@@ -106,7 +109,6 @@ _Fixed_
 _Added_
 - Git hooks installed by npm install (commit format, no AI attribution, no secrets/.env/BOM, branch naming, CHANGELOG line, lockfile sync, up to date with dev, local pipeline before push) and a unified policy check (no file-wide lint disables, no .only/.skip tests, no BOM).
 - CI: verify on every push to dev (on-dev-push.yml); policy job.
-- Template baseline: feature-sliced React 19 architecture with documented placeholders for the auth
 
 <!-- AUTO-GENERATED:CHANGES:END -->
 

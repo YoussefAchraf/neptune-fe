@@ -3,6 +3,7 @@
  *          Add each feature's handlers here.
  */
 import { setupServer } from 'msw/node';
+import { authHandlers } from './handlers/authHandlers';
 import { helloHandlers } from './handlers/helloHandlers';
 
-export const server = setupServer(...helloHandlers);
+export const server = setupServer(...authHandlers, ...helloHandlers);

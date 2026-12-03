@@ -9,18 +9,20 @@ import i18n from 'i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 import { initReactI18next } from 'react-i18next';
 import { env } from '../lib/env';
+import enAuth from './locales/en/auth.json';
 import enCommon from './locales/en/common.json';
 import enHello from './locales/en/hello.json';
 import enHome from './locales/en/home.json';
 import enServerStatus from './locales/en/serverStatus.json';
+import frAuth from './locales/fr/auth.json';
 import frCommon from './locales/fr/common.json';
 import frHello from './locales/fr/hello.json';
 import frHome from './locales/fr/home.json';
 import frServerStatus from './locales/fr/serverStatus.json';
 
 export const resources = {
-  en: { common: enCommon, hello: enHello, home: enHome, serverStatus: enServerStatus },
-  fr: { common: frCommon, hello: frHello, home: frHome, serverStatus: frServerStatus },
+  en: { auth: enAuth, common: enCommon, hello: enHello, home: enHome, serverStatus: enServerStatus },
+  fr: { auth: frAuth, common: frCommon, hello: frHello, home: frHome, serverStatus: frServerStatus },
 } as const;
 
 void i18n
@@ -30,7 +32,7 @@ void i18n
     resources,
     supportedLngs: ['en', 'fr'],
     fallbackLng: env.defaultLocale,
-    ns: ['common', 'hello', 'home', 'serverStatus'],
+    ns: ['auth', 'common', 'hello', 'home', 'serverStatus'],
     defaultNS: 'common',
     interpolation: { escapeValue: false },
     detection: { order: ['querystring', 'navigator'], caches: [] },
