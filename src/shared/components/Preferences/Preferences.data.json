@@ -1,0 +1,11 @@
+{
+  "themeKey": "common:prefs.theme",
+  "themeSystemKey": "common:prefs.themeSystem",
+  "themeLightKey": "common:prefs.themeLight",
+  "themeDarkKey": "common:prefs.themeDark",
+  "sunModeKey": "common:prefs.sunMode",
+  "toLightKey": "common:prefs.toLight",
+  "toDarkKey": "common:prefs.toDark",
+  "languageKey": "common:prefs.language",
+  "languageNamesKey": "common:prefs.languages"
+}

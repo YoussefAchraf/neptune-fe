@@ -1,0 +1,11 @@
+{
+  "titleKey": "sessions:log.title",
+  "descriptionKey": "sessions:log.description",
+  "saveKey": "sessions:log.save",
+  "cancelKey": "sessions:log.cancel",
+  "successTitleKey": "sessions:log.successTitle",
+  "successTextKey": "sessions:log.successText",
+  "viewKey": "sessions:log.view",
+  "anotherKey": "sessions:log.another",
+  "mapKey": "sessions:log.backToMap"
+}

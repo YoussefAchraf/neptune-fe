@@ -1,0 +1,16 @@
+{
+  "appNameKey": "common:appName",
+  "mainNavLabelKey": "common:shell.mainNav",
+  "logSessionKey": "common:nav.logSession",
+  "collapseKey": "common:shell.collapse",
+  "expandKey": "common:shell.expand",
+  "adminSectionKey": "common:shell.adminSection",
+  "nav": [
+    { "id": "map", "labelKey": "common:nav.map", "icon": "map", "path": "map", "mobile": true },
+    { "id": "sessions", "labelKey": "common:nav.sessions", "icon": "sessions", "path": "sessions", "mobile": true },
+    { "id": "account", "labelKey": "common:nav.account", "icon": "user", "path": "account", "mobile": true }
+  ],
+  "adminNav": [
+    { "id": "admin", "labelKey": "common:nav.admin", "icon": "admin", "path": "admin", "roles": ["super_admin"] }
+  ]
+}

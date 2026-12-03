@@ -1,24 +1,84 @@
 {
   "appName": "Neptune",
-  "footer": "Neptune - prévisions de surf, carnet de sessions et données sur la qualité de l'eau.",
   "loading": "Chargement...",
+  "ui": {
+    "showPassword": "Afficher le mot de passe",
+    "counter": "{{count}} / {{max}}",
+    "decrease": "Diminuer : {{label}}",
+    "increase": "Augmenter : {{label}}",
+    "retry": "Réessayer",
+    "dismiss": "Fermer la notification",
+    "close": "Fermer"
+  },
+  "prefs": {
+    "theme": "Thème",
+    "themeSystem": "Système",
+    "themeLight": "Clair",
+    "themeDark": "Sombre",
+    "sunMode": "Mode plein soleil (contraste élevé)",
+    "toLight": "Passer au thème clair",
+    "toDark": "Passer au thème sombre",
+    "language": "Langue",
+    "languages": { "fr": "Français", "en": "English" }
+  },
+  "shell": {
+    "skip": "Aller au contenu",
+    "offline": "Vous êtes hors ligne. Les pages déjà ouvertes restent disponibles.",
+    "mainNav": "Navigation principale",
+    "publicNav": "Site",
+    "collapse": "Réduire la barre latérale",
+    "expand": "Déplier la barre latérale",
+    "adminSection": "Administration",
+    "menu": "Menu",
+    "how": "Comment ça marche",
+    "orgs": "Pour les organisations",
+    "signIn": "Se connecter",
+    "getStarted": "Commencer"
+  },
+  "nav": {
+    "map": "Carte",
+    "sessions": "Sessions",
+    "account": "Compte",
+    "admin": "Exports",
+    "logSession": "Noter une session"
+  },
+  "footer": {
+    "tagline": "Prévisions surf, carnet de sessions en 45 secondes et données anonymisées sur la qualité de l'eau pour protéger le littoral.",
+    "product": "Produit",
+    "data": "Sources des données",
+    "openMeteo": "Données météo par Open-Meteo.com",
+    "osm": "Cartes © contributeurs OpenStreetMap",
+    "rights": "© {{year}} Neptune"
+  },
+  "authShell": {
+    "quote": "Regardez les vagues. Notez votre session. Protégez le littoral.",
+    "point1": "Houle, vent et température de l'eau pour vos spots",
+    "point2": "Une session notée en moins de 45 secondes",
+    "point3": "Vos observations restent anonymes dans les données partagées",
+    "back": "Retour à Neptune"
+  },
+  "notFound": {
+    "title": "Ce spot n'est pas sur notre carte",
+    "text": "La page demandée n'existe pas ou a été déplacée.",
+    "home": "Accueil"
+  },
   "errors": {
     "VALIDATION_FAILED": "Certaines valeurs ne sont pas valides.",
-    "UNAUTHENTICATED": "Veuillez vous reconnecter.",
+    "UNAUTHENTICATED": "Merci de vous reconnecter.",
     "INVALID_CREDENTIALS": "E-mail ou mot de passe incorrect.",
-    "FORBIDDEN": "Vous n'avez pas le droit de faire cela.",
+    "FORBIDDEN": "Vous n'êtes pas autorisé à faire cela.",
     "CSRF_INVALID": "Votre session a expiré. Rechargez la page.",
     "NOT_FOUND": "Cette page n'existe pas.",
     "CONFLICT": "Cet élément existe déjà.",
     "RATE_LIMITED": "Trop de tentatives. Patientez un instant.",
     "TOKEN_INVALID": "Ce lien est invalide ou a expiré.",
-    "EMAIL_NOT_VERIFIED": "Confirmez d’abord votre adresse e-mail : ouvrez le lien que nous vous avons envoyé.",
+    "EMAIL_NOT_VERIFIED": "Confirmez d'abord votre adresse e-mail avec le lien que nous vous avons envoyé.",
     "CONSENT_REQUIRED": "Cette action nécessite votre consentement à la collecte de données de santé.",
     "FORECAST_UNAVAILABLE": "Les prévisions sont indisponibles pour le moment. Réessayez plus tard.",
-    "INTERNAL_ERROR": "Une erreur est survenue de notre côté.",
+    "INTERNAL_ERROR": "Un problème est survenu de notre côté.",
     "NETWORK_ERROR": "Le serveur est injoignable.",
     "TIMEOUT": "Le serveur a mis trop de temps à répondre.",
-    "unexpected": "Erreur inattendue.",
+    "unexpected": "Une erreur inattendue est survenue.",
     "reload": "Recharger"
   }
 }

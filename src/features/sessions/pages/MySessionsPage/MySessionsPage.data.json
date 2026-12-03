@@ -1,0 +1,9 @@
+{
+  "titleKey": "sessions:list.title",
+  "descriptionKey": "sessions:list.description",
+  "newKey": "sessions:list.new",
+  "loadMoreKey": "sessions:list.loadMore",
+  "emptyTitleKey": "sessions:list.emptyTitle",
+  "emptyTextKey": "sessions:list.emptyText",
+  "countKey": "sessions:list.count"
+}

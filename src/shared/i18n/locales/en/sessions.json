@@ -1,0 +1,129 @@
+{
+  "form": {
+    "whereWhen": "Where & when",
+    "spot": "Spot",
+    "spotPlaceholder": "Search a spot by name",
+    "spotSearching": "Searching...",
+    "spotNone": "No spot matches this name.",
+    "date": "Date",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "start": "Start",
+    "end": "End",
+    "duration": "Duration",
+    "crowd": "Spot crowd",
+    "crowdNone": "Not counted",
+    "crowdSummary": "{{people}} people, {{boats}} boats",
+    "crowdHint": "Optional. Leave a counter empty if you did not count it.",
+    "products": "Products used today",
+    "productsHint": "What you put on or used before going in the water.",
+    "productsOther": "Which other product?",
+    "pollution": "Visible pollution",
+    "pollutionHint": "What you saw in the water or on the beach. Reports may be reviewed by a moderator.",
+    "pollutionTypes": "Type of pollution",
+    "notes": "Notes",
+    "notesHint": "Do not write names, phone numbers or health details here.",
+    "errors_one": "Please fix {{count}} field.",
+    "errors_other": "Please fix {{count}} fields."
+  },
+  "counts": {
+    "swimmersCount": "Swimmers",
+    "watermenCount": "Surfers & riders",
+    "fishingBoatsCount": "Fishing boats",
+    "leisureBoatsCount": "Leisure boats",
+    "sailingBoatsCount": "Sailing boats"
+  },
+  "products": {
+    "sunscreen": "Sunscreen",
+    "perfume_deodorant": "Perfume / deodorant",
+    "moisturizer": "Moisturizer",
+    "makeup": "Make-up",
+    "fuel": "Fuel",
+    "cigarettes": "Cigarettes",
+    "fertilizers_pesticides": "Fertilizers / pesticides",
+    "paints": "Paints",
+    "other": "Other"
+  },
+  "pollution": {
+    "none": "None",
+    "low": "Low",
+    "moderate": "Moderate",
+    "high": "High"
+  },
+  "pollutionTypes": {
+    "debris": "Debris",
+    "chemical": "Chemical",
+    "bacteriological": "Bacteriological"
+  },
+  "review": {
+    "unreviewed": "Under review",
+    "validated": "Validated",
+    "rejected": "Rejected"
+  },
+  "validation": {
+    "spotRequired": "Choose a spot from the list.",
+    "dateRequired": "Choose a date.",
+    "timeRequired": "Enter a time (HH:MM).",
+    "endTime": "The session must last between 1 minute and 12 hours, ending after it starts.",
+    "startTime": "Sessions older than 30 days cannot be logged.",
+    "tooOld": "Sessions older than 30 days cannot be logged.",
+    "inFuture": "The session cannot end in the future.",
+    "localTime": "This time does not exist at the spot (clock change).",
+    "pollutionTypes": "Choose at least one type of pollution.",
+    "pollutionLevel": "Choose a pollution level.",
+    "productsOther": "Name the other product.",
+    "productsUsed": "Check the products list.",
+    "productsOtherTooLong": "100 characters maximum.",
+    "notesTooLong": "500 characters maximum.",
+    "invalid_format": "This value has the wrong format.",
+    "invalid_type": "This value is missing or has the wrong type.",
+    "invalid_value": "Choose one of the proposed values.",
+    "too_small": "This value is too small or too short.",
+    "too_big": "This value is too big or too long.",
+    "custom": "This value is not valid."
+  },
+  "log": {
+    "title": "Log a session",
+    "description": "Takes less than a minute. Only the spot and the times are required.",
+    "save": "Save session",
+    "cancel": "Cancel",
+    "successTitle": "Session logged",
+    "successText": "{{duration}} in the water. Thank you for your contribution!",
+    "view": "View session",
+    "another": "Log another",
+    "backToMap": "Back to map"
+  },
+  "edit": {
+    "title": "Edit session",
+    "save": "Save changes",
+    "saved": "Session updated."
+  },
+  "list": {
+    "title": "My sessions",
+    "description": "Your logbook: every session you recorded.",
+    "new": "Log a session",
+    "loadMore": "Load more",
+    "emptyTitle": "No session yet",
+    "emptyText": "Log your first session after surfing: it takes less than a minute and helps protect the coast.",
+    "count_one": "{{count}} session",
+    "count_other": "{{count}} sessions",
+    "unknownSpot": "Spot",
+    "timeRange": "{{start}} - {{end}}"
+  },
+  "detail": {
+    "back": "My sessions",
+    "edit": "Edit",
+    "spotLink": "Spot forecast",
+    "date": "Date",
+    "time": "Time",
+    "notCounted": "Not counted.",
+    "noProducts": "No product reported.",
+    "noNotes": "No notes.",
+    "forecast": "Conditions at the time",
+    "forecastNone": "No forecast was available for this session.",
+    "wave": "Waves",
+    "period": "Period",
+    "wind": "Wind",
+    "water": "Water"
+  }
+}

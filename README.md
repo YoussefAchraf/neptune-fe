@@ -52,10 +52,12 @@ list read back from it - the proof that the whole chain is configured.
 
 | Feature | Status | Since | Summary |
 |---|---|---|---|
-| [Hello (full-stack template)](docs/features/hello.md) | released | - | Type a name - it travels through nginx to the backend, is stored in PostgreSQL, and the backend answers "hello <name>". |
 | [Neptune home](docs/features/home.md) | released | 0.1.0 | The landing page - what Neptune does for watermen (forecasts, a 45-second logbook) and why the data matters. |
-| [Sign in and session](docs/features/auth.md) | released | 0.1.0 | Email + password sign-in, the signed-in user in the header, a session that survives reloads and silently renews, and sign-out. |
+| [Sign in and session](docs/features/auth.md) | released | 0.1.0 | Account creation with email verification, sign-in, password reset, a profile and security page, and a session that survives reloads and silently renews. |
 | [Wake-up splash (server gate)](docs/features/server-status.md) | released | 0.1.0 | An animated splash says the server is waking up; the app appears only when the backend and its database are ready. |
+| [Data exports](docs/features/admin.md) | in-progress | - | Super admins download pseudonymized surf sessions as CSV for a date range of up to 366 days. |
+| [Spot map and forecasts](docs/features/spots.md) | in-progress | - | Browse surf spots on a clustered map or a searchable list, open a spot preview, and read its marine forecast (now, 24 hours, 7 days). |
+| [Surf session logbook](docs/features/sessions.md) | in-progress | - | Log a surf session in under a minute (spot, times, crowd, products, visible pollution, notes), list my sessions by month, read and edit one. |
 
 <!-- AUTO-GENERATED:FEATURES:END -->
 
@@ -69,8 +71,19 @@ Feature pages: [docs/features/](docs/features/). Release history: [CHANGELOG.md]
 | Route | Access | Feature | Status |
 |---|---|---|---|
 | `/` | public | [Neptune home](docs/features/home.md) | released |
-| `/hello` | public | [Hello (full-stack template)](docs/features/hello.md) | released |
+| `/account` | protected | [Sign in and session](docs/features/auth.md) | released |
+| `/admin` | role:super_admin | [Data exports](docs/features/admin.md) | in-progress |
+| `/forgot-password` | guest | [Sign in and session](docs/features/auth.md) | released |
+| `/map` | public | [Spot map and forecasts](docs/features/spots.md) | in-progress |
+| `/register` | guest | [Sign in and session](docs/features/auth.md) | released |
+| `/reset-password` | public | [Sign in and session](docs/features/auth.md) | released |
+| `/sessions` | protected | [Surf session logbook](docs/features/sessions.md) | in-progress |
+| `/sessions/:sessionId` | protected | [Surf session logbook](docs/features/sessions.md) | in-progress |
+| `/sessions/:sessionId/edit` | protected | [Surf session logbook](docs/features/sessions.md) | in-progress |
+| `/sessions/new` | protected | [Surf session logbook](docs/features/sessions.md) | in-progress |
 | `/sign-in` | guest | [Sign in and session](docs/features/auth.md) | released |
+| `/spots/:spotId` | public | [Spot map and forecasts](docs/features/spots.md) | in-progress |
+| `/verify-email` | public | [Sign in and session](docs/features/auth.md) | released |
 
 <!-- AUTO-GENERATED:ROUTES:END -->
 
@@ -81,6 +94,23 @@ Authorization is always enforced by the API; guards only shape the experience.
 
 <!-- AUTO-GENERATED:CHANGES:START -->
 <!-- Do not edit by hand: written by `npm run docs:readme` from docs/. -->
+
+**Unreleased (merged into dev)**
+
+_Added_
+- New design system and app shell (019): tokens v2 (light, dark, Sun mode, contrast-tested), motion, shared components, responsive sidebar / bottom nav, toasts, theme and language preferences.
+- Account (003, 004): register, email verification, forgot / reset password, account page (profile, security, preferences). See docs/features/auth.md.
+- Spot map and forecasts (005, 007): clustered Leaflet map, list and search, spot preview, spot page with now / 24 h / 7 days forecast. See docs/features/spots.md.
+- Surf session logbook (008): log, list by month, detail and edit. See docs/features/sessions.md.
+- Admin data exports (008): CSV of pseudonymized sessions for super admins. See docs/features/admin.md.
+_Changed_
+- After sign-in the default destination is the map.
+_Fixed_
+- Forecast daily min / max no longer returns NaN.
+_Removed_
+- The hello reference feature.
+_Security_
+- CSP img-src allows the OpenStreetMap tile server.
 
 **0.1.0 - 2026-12-03**
 

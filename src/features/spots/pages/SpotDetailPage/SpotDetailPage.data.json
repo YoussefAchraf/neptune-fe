@@ -1,0 +1,14 @@
+{
+  "backKey": "spots:detail.back",
+  "logKey": "spots:detail.log",
+  "viewOnMapKey": "spots:detail.viewOnMap",
+  "factsTitleKey": "spots:detail.facts",
+  "breakKey": "spots:detail.break",
+  "seabedKey": "spots:detail.seabed",
+  "timezoneKey": "spots:detail.timezone",
+  "coordsKey": "spots:detail.coords",
+  "forecastTitleKey": "spots:detail.forecastTitle",
+  "notFoundTitleKey": "spots:detail.notFound",
+  "breakKeys": "spots:break",
+  "seabedKeys": "spots:seabed"
+}

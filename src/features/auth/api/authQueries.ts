@@ -6,10 +6,11 @@
 import { queryOptions } from '@tanstack/react-query';
 import { authApi } from './authApi';
 import type { ILoginRequest } from './authApi';
+import { CURRENT_USER_KEY } from '@/shared/lib/currentUser';
 
 export const authKeys = {
   all: ['auth'] as const,
-  me: () => [...authKeys.all, 'me'] as const,
+  me: () => CURRENT_USER_KEY,
 };
 
 export const authQueries = {

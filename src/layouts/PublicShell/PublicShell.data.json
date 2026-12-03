@@ -1,0 +1,19 @@
+{
+  "appNameKey": "common:appName",
+  "navLabelKey": "common:shell.publicNav",
+  "menuKey": "common:shell.menu",
+  "closeMenuKey": "common:ui.close",
+  "mapKey": "common:nav.map",
+  "howKey": "common:shell.how",
+  "orgsKey": "common:shell.orgs",
+  "signInKey": "common:shell.signIn",
+  "getStartedKey": "common:shell.getStarted",
+  "footer": {
+    "taglineKey": "common:footer.tagline",
+    "productKey": "common:footer.product",
+    "dataKey": "common:footer.data",
+    "openMeteoKey": "common:footer.openMeteo",
+    "osmKey": "common:footer.osm",
+    "rightsKey": "common:footer.rights"
+  }
+}
