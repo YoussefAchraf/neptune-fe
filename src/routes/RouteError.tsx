@@ -16,7 +16,7 @@ export function RouteError(): ReactElement {
   return (
     <div className={styles.box} role="alert">
       <p>{t(notFound ? 'common:errors.NOT_FOUND' : 'common:errors.unexpected')}</p>
-      <Link to={paths.hello}>{t('common:appName')}</Link>
+      <Link to={paths.home}>{t('common:appName')}</Link>
     </div>
   );
 }

@@ -1,0 +1,6 @@
+/* RouteGuards - centred spinner while the session is being resolved. */
+.pending {
+  display: grid;
+  place-items: center;
+  padding: var(--space-12);
+}

@@ -1,6 +1,6 @@
 {
-  "appName": "Modèle PERN",
-  "footer": "Frontend (React) -> nginx /api -> backend (Express) -> PostgreSQL",
+  "appName": "Neptune",
+  "footer": "Neptune - prévisions de surf, carnet de sessions et données sur la qualité de l'eau.",
   "loading": "Chargement...",
   "errors": {
     "VALIDATION_FAILED": "Certaines valeurs ne sont pas valides.",
@@ -11,6 +11,10 @@
     "NOT_FOUND": "Cette page n'existe pas.",
     "CONFLICT": "Cet élément existe déjà.",
     "RATE_LIMITED": "Trop de tentatives. Patientez un instant.",
+    "TOKEN_INVALID": "Ce lien est invalide ou a expiré.",
+    "EMAIL_NOT_VERIFIED": "Confirmez d’abord votre adresse e-mail : ouvrez le lien que nous vous avons envoyé.",
+    "CONSENT_REQUIRED": "Cette action nécessite votre consentement à la collecte de données de santé.",
+    "FORECAST_UNAVAILABLE": "Les prévisions sont indisponibles pour le moment. Réessayez plus tard.",
     "INTERNAL_ERROR": "Une erreur est survenue de notre côté.",
     "NETWORK_ERROR": "Le serveur est injoignable.",
     "TIMEOUT": "Le serveur a mis trop de temps à répondre.",

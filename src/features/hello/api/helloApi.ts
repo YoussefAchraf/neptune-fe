@@ -6,6 +6,7 @@
  * RULES    Never invent fields: a type changes only when the contract changes.
  */
 import { apiClient } from '@/shared/lib/apiClient';
+import type { PlatformRole } from '@/shared/types/user';
 
 export interface IGreeting {
   id: string;
@@ -15,7 +16,7 @@ export interface IGreeting {
 
 export interface IHelloResponse {
   message: string;
-  users: { id: string; firstname: string; lastname: string; roleName: 'admin' | 'member'; createdAt: string }[];
+  users: { id: string; email: string; displayName: string; platformRole: PlatformRole; status: 'active' | 'disabled'; createdAt: string }[];
   greetings: IGreeting[];
 }
 

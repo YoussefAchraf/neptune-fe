@@ -8,7 +8,7 @@ Local values: copy `.env.example` to `.env`.
 | Variable | Read by | Default | Description |
 |---|---|---|---|
 | `VITE_API_BASE_URL` | app (`src/shared/lib/env.ts`) | `/api` | API base as seen by the browser; proxies strip `/api` |
-| `VITE_DEFAULT_LOCALE` | app | `en` | Fallback UI language (`en` \| `fr`) |
+| `VITE_DEFAULT_LOCALE` | app | `fr` | Fallback UI language (`en` \| `fr`); Neptune defaults to French |
 | `VITE_BACKEND_UPSTREAM` | `vite.config.ts` (dev proxy) | `http://localhost:4000` | et-be address for `npm run dev` / `preview` |
 
 New app variables are added to `src/shared/lib/env.ts`, `.env.example` and this table in the same change.

@@ -20,7 +20,7 @@ COPY . .
 ARG VITE_API_BASE_URL
 ARG VITE_DEFAULT_LOCALE
 ENV VITE_API_BASE_URL=${VITE_API_BASE_URL:-/api}
-ENV VITE_DEFAULT_LOCALE=${VITE_DEFAULT_LOCALE:-en}
+ENV VITE_DEFAULT_LOCALE=${VITE_DEFAULT_LOCALE:-fr}
 RUN npm run build
 
 # Mainline nginx (security fixes land here first; 1.30 stable lagged a CRITICAL fix on 2026-11-20). OS packages upgraded at build time so fixable CVEs do not wait for a new base tag
