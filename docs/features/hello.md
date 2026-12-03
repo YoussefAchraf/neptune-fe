@@ -5,7 +5,7 @@ status: released           # template baseline: proves frontend, backend and dat
 since: -
 task: -
 summary: Type a name - it travels through nginx to the backend, is stored in PostgreSQL, and the backend answers "hello <name>".
-routes: / [public]
+routes: /hello [public]    # dev/test builds only since task 001; removed in task 004
 ---
 
 # Hello (full-stack template)

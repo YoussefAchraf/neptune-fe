@@ -1,0 +1,92 @@
+/* HomePage - single column on phones, three pillars side by side from desktop; tokens only. */
+@import '@/styles/breakpoints.css';
+
+.page {
+  display: grid;
+  gap: var(--space-8);
+  max-inline-size: var(--layout-max-width);
+  margin-inline: auto;
+  padding: var(--space-4);
+}
+
+.header {
+  display: grid;
+  gap: var(--space-2);
+  max-inline-size: var(--measure);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-700);
+  line-height: var(--line-height-heading);
+}
+
+.tagline {
+  margin: 0;
+  font-size: var(--font-size-500);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-accent);
+}
+
+.intro {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.pillars {
+  display: grid;
+}
+
+.pillarList {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-sm);
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: var(--font-size-500);
+  line-height: var(--line-height-heading);
+}
+
+.cardText {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.visuallyHidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (--bp-tablet) {
+  .page {
+    padding-block: var(--space-12);
+  }
+
+  .card {
+    padding: var(--space-6);
+  }
+}
+
+@media (--bp-desktop) {
+  .pillarList {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

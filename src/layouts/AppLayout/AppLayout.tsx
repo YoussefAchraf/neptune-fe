@@ -20,7 +20,7 @@ export function AppLayout({ headerEnd }: IAppLayoutProps): ReactElement {
   return (
     <div className={styles.shell}>
       <header className={styles.header}>
-        <Link to={paths.hello} className={styles.brand}>
+        <Link to={paths.home} className={styles.brand}>
           {t(data.appNameKey)}
         </Link>
         {headerEnd}

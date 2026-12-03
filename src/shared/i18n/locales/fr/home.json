@@ -1,0 +1,20 @@
+{
+  "title": "Neptune",
+  "tagline": "Regardez les vagues. Notez votre session. Protégez l'océan.",
+  "intro": "Neptune réunit les prévisions de houle, de vent et de marée de vos spots, et vous permet de noter chaque session en moins d'une minute. Vos sessions deviennent des données sur la qualité de l'eau et l'exposition, toute l'année, au service de la protection du littoral.",
+  "pillars": {
+    "title": "Ce que fait Neptune",
+    "forecast": {
+      "title": "Les prévisions au même endroit",
+      "text": "Houle, vent, tendance de marée et température de l'eau pour chaque spot sur une seule carte, avant de vous mettre à l'eau."
+    },
+    "logbook": {
+      "title": "Un carnet en 45 secondes",
+      "text": "Après la session : spot, horaires, fréquentation, produits utilisés et pollution visible. Votre historique reste le vôtre."
+    },
+    "ocean": {
+      "title": "Des données qui protègent l'eau",
+      "text": "Des observations anonymisées pour défendre une surveillance des eaux littorales toute l'année, pas seulement l'été."
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
-  "appName": "Modèle PERN",
-  "footer": "Frontend (React) -> nginx /api -> backend (Express) -> PostgreSQL",
+  "appName": "Neptune",
+  "footer": "Neptune - prévisions de surf, carnet de sessions et données sur la qualité de l'eau.",
   "loading": "Chargement...",
   "errors": {
     "VALIDATION_FAILED": "Certaines valeurs ne sont pas valides.",

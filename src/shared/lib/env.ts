@@ -9,7 +9,7 @@ import { z } from 'zod';
 
 const schema = z.object({
   VITE_API_BASE_URL: z.string().min(1).default('/api'),
-  VITE_DEFAULT_LOCALE: z.enum(['en', 'fr']).default('en'),
+  VITE_DEFAULT_LOCALE: z.enum(['en', 'fr']).default('fr'),
 });
 
 const parsed = schema.safeParse(import.meta.env);
@@ -20,4 +20,6 @@ if (!parsed.success) {
 export const env = Object.freeze({
   apiBaseUrl: parsed.data.VITE_API_BASE_URL,
   defaultLocale: parsed.data.VITE_DEFAULT_LOCALE,
+  /** true in `vite` dev and tests, false in production builds (dev-only routes such as the hello reference). */
+  isDevBuild: import.meta.env.DEV,
 });

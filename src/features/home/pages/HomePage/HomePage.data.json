@@ -1,0 +1,12 @@
+{
+  "appNameKey": "common:appName",
+  "titleKey": "home:title",
+  "taglineKey": "home:tagline",
+  "introKey": "home:intro",
+  "pillarsTitleKey": "home:pillars.title",
+  "pillars": [
+    { "id": "forecast", "titleKey": "home:pillars.forecast.title", "textKey": "home:pillars.forecast.text" },
+    { "id": "logbook", "titleKey": "home:pillars.logbook.title", "textKey": "home:pillars.logbook.text" },
+    { "id": "ocean", "titleKey": "home:pillars.ocean.title", "textKey": "home:pillars.ocean.text" }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Neptune",
+  "tagline": "Check the waves. Log your session. Protect the ocean.",
+  "intro": "Neptune brings swell, wind and tide forecasts for your spots together, and lets you log each session in under a minute. Your logs become year-round data on water quality and exposure for coastal protection.",
+  "pillars": {
+    "title": "What Neptune does",
+    "forecast": {
+      "title": "Forecasts in one place",
+      "text": "Swell, wind, tide trend and water temperature for every spot on one map, before you paddle out."
+    },
+    "logbook": {
+      "title": "A 45-second logbook",
+      "text": "After the session: spot, times, crowd, products used and visible pollution. Your history stays yours."
+    },
+    "ocean": {
+      "title": "Data that protects the water",
+      "text": "Anonymized observations help argue for coastal water monitoring all year, not just in summer."
+    }
+  }
+}
