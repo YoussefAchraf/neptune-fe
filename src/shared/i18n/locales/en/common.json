@@ -1,6 +1,6 @@
 {
-  "appName": "PERN template",
-  "footer": "Frontend (React) -> nginx /api -> backend (Express) -> PostgreSQL",
+  "appName": "Neptune",
+  "footer": "Neptune - surf forecasts, session logbook and water-quality data.",
   "loading": "Loading...",
   "errors": {
     "VALIDATION_FAILED": "Some values are not valid.",

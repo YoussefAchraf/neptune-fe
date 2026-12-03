@@ -1,6 +1,7 @@
-# rt-fe
+# Neptune - frontend (rt-fe)
 
-**Accessible, mobile-first single-page application built with React 19 and TypeScript, using a
+**Neptune: surf forecasts, a 45-second session logbook and water-quality data for coastal protection.
+Accessible, mobile-first single-page application built with React 19 and TypeScript, using a
 feature-sliced architecture, TanStack Query and a token-based design system.**
 
 ![React](https://img.shields.io/badge/react-19-61DAFB?logo=react&logoColor=black)
@@ -53,6 +54,7 @@ list read back from it - the proof that the whole chain is configured.
 |---|---|---|---|
 | [Hello (full-stack template)](docs/features/hello.md) | released | - | Type a name - it travels through nginx to the backend, is stored in PostgreSQL, and the backend answers "hello <name>". |
 | [Wake-up splash (server gate)](docs/features/server-status.md) | released | - | An animated splash says the server is waking up; the app appears only when the backend and its database are ready. |
+| [Neptune home](docs/features/home.md) | in-progress | - | The landing page - what Neptune does for watermen (forecasts, a 45-second logbook) and why the data matters. |
 
 <!-- AUTO-GENERATED:FEATURES:END -->
 
@@ -65,7 +67,8 @@ Feature pages: [docs/features/](docs/features/). Release history: [CHANGELOG.md]
 
 | Route | Access | Feature | Status |
 |---|---|---|---|
-| `/` | public | [Hello (full-stack template)](docs/features/hello.md) | released |
+| `/` | public | [Neptune home](docs/features/home.md) | in-progress |
+| `/hello` | public | [Hello (full-stack template)](docs/features/hello.md) | released |
 
 <!-- AUTO-GENERATED:ROUTES:END -->
 
@@ -80,10 +83,12 @@ Authorization is always enforced by the API; guards only shape the experience.
 **Unreleased (merged into dev)**
 
 _Added_
+- Neptune home page at `/` (product tagline, introduction, three pillars; fr default, en) (001).
 - Wake-up splash (server gate): an animated splash says the server is waking up; the app mounts only when the backend and its database are ready (free hosting sleeps). See docs/features/server-status.md.
 _Security_
 - Security hardening: GitHub Actions pinned to commit SHAs; README table escaping fixed (CodeQL); SECURITY.md; squash merges into dev. Docker build takes the public VITE_* values from Actions variables.
 _Changed_
+- Rebranded to Neptune (package `neptune-fe`, app name, page title, footer); default locale fr; apiClient timeout 60 s for free-hosting cold starts (ADR 0008); the hello reference page moves to `/hello` and is mounted in dev/test builds only (001).
 - Hello template replaces the placeholders: stack status (frontend / API / database from /api/ready), a name form that POSTs to the backend and shows "hello <name>", and the greetings list read from PostgreSQL; four-file components, TanStack Query, react-hook-form + zod, en/fr.
 - Only necessary infrastructure kept: json-server mock, theme store and unused dependencies (date-fns, lucide-react, motion, zustand, react-query-devtools) removed; dark theme follows prefers-color-scheme.
 - Test runner launched from the canonical path (scripts/run-vitest.mjs): Windows lowercase drive letters broke Vitest; ApiError registered as the TanStack Query error type.

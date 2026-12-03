@@ -3,5 +3,7 @@
  * ROLE     Every URL of the app, in one place. Components link with paths.x - never string literals (lint).
  */
 export const paths = {
-  hello: '/',
+  home: '/',
+  /** Dev-only reference slice (copied by new features); removed in task 004. */
+  hello: '/hello',
 } as const;
