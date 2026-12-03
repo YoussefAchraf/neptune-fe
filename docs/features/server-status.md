@@ -2,7 +2,7 @@
 feature: server-status
 title: Wake-up splash (server gate)
 status: released           # template baseline: every project built from the template keeps it
-since: -
+since: 0.1.0
 task: -
 summary: An animated splash says the server is waking up; the app appears only when the backend and its database are ready.
 ---

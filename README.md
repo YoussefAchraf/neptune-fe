@@ -53,9 +53,9 @@ list read back from it - the proof that the whole chain is configured.
 | Feature | Status | Since | Summary |
 |---|---|---|---|
 | [Hello (full-stack template)](docs/features/hello.md) | released | - | Type a name - it travels through nginx to the backend, is stored in PostgreSQL, and the backend answers "hello <name>". |
-| [Wake-up splash (server gate)](docs/features/server-status.md) | released | - | An animated splash says the server is waking up; the app appears only when the backend and its database are ready. |
-| [Neptune home](docs/features/home.md) | in-progress | - | The landing page - what Neptune does for watermen (forecasts, a 45-second logbook) and why the data matters. |
-| [Sign in and session](docs/features/auth.md) | in-progress | - | Email + password sign-in, the signed-in user in the header, a session that survives reloads and silently renews, and sign-out. |
+| [Neptune home](docs/features/home.md) | released | 0.1.0 | The landing page - what Neptune does for watermen (forecasts, a 45-second logbook) and why the data matters. |
+| [Sign in and session](docs/features/auth.md) | released | 0.1.0 | Email + password sign-in, the signed-in user in the header, a session that survives reloads and silently renews, and sign-out. |
+| [Wake-up splash (server gate)](docs/features/server-status.md) | released | 0.1.0 | An animated splash says the server is waking up; the app appears only when the backend and its database are ready. |
 
 <!-- AUTO-GENERATED:FEATURES:END -->
 
@@ -68,9 +68,9 @@ Feature pages: [docs/features/](docs/features/). Release history: [CHANGELOG.md]
 
 | Route | Access | Feature | Status |
 |---|---|---|---|
-| `/` | public | [Neptune home](docs/features/home.md) | in-progress |
+| `/` | public | [Neptune home](docs/features/home.md) | released |
 | `/hello` | public | [Hello (full-stack template)](docs/features/hello.md) | released |
-| `/sign-in` | guest | [Sign in and session](docs/features/auth.md) | in-progress |
+| `/sign-in` | guest | [Sign in and session](docs/features/auth.md) | released |
 
 <!-- AUTO-GENERATED:ROUTES:END -->
 
@@ -82,7 +82,7 @@ Authorization is always enforced by the API; guards only shape the experience.
 <!-- AUTO-GENERATED:CHANGES:START -->
 <!-- Do not edit by hand: written by `npm run docs:readme` from docs/. -->
 
-**Unreleased (merged into dev)**
+**0.1.0 - 2026-12-03**
 
 _Added_
 - Sign in and session (002): /sign-in page (GuestRoute), header user menu with sign out, session restored on reload (whoami), silent single-flight refresh and CSRF echo in apiClient, ProtectedRoute guard for signed-in screens; error codes TOKEN_INVALID, EMAIL_NOT_VERIFIED, CONSENT_REQUIRED, FORECAST_UNAVAILABLE; shared user type per auth.yaml 2.0.0. See docs/features/auth.md.

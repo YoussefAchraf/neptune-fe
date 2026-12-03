@@ -1,8 +1,8 @@
 ---
 feature: home
 title: Neptune home
-status: in-progress        # planned | in-progress | released | deprecated
-since: -                   # version that first shipped it to main (set by the release task)
+status: released
+since: 0.1.0
 task: 001
 summary: The landing page - what Neptune does for watermen (forecasts, a 45-second logbook) and why the data matters.
 routes: / [public]
