@@ -3,9 +3,9 @@ feature: auth
 title: Sign in and session
 status: released
 since: 0.1.0
-task: 002
-summary: Email + password sign-in, the signed-in user in the header, a session that survives reloads and silently renews, and sign-out.
-routes: /sign-in [guest]
+task: 002, 003, 004
+summary: Account creation with email verification, sign-in, password reset, a profile and security page, and a session that survives reloads and silently renews.
+routes: /sign-in [guest], /register [guest], /forgot-password [guest], /reset-password [public], /verify-email [public], /account [protected]
 ---
 
 # Sign in and session

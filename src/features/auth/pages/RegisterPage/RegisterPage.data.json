@@ -1,0 +1,18 @@
+{
+  "titleKey": "auth:register.title",
+  "introKey": "auth:register.intro",
+  "nameKey": "auth:register.name",
+  "emailKey": "auth:signIn.emailLabel",
+  "passwordKey": "auth:register.password",
+  "passwordHintKey": "auth:register.passwordHint",
+  "ageKey": "auth:register.age",
+  "privacyKey": "auth:register.privacy",
+  "submitKey": "auth:register.submit",
+  "haveAccountKey": "auth:register.haveAccount",
+  "signInKey": "auth:signIn.submit",
+  "sentTitleKey": "auth:register.sentTitle",
+  "sentTextKey": "auth:register.sentText",
+  "resendKey": "auth:register.resend",
+  "resendInKey": "auth:register.resendIn",
+  "wrongEmailKey": "auth:register.wrongEmail"
+}

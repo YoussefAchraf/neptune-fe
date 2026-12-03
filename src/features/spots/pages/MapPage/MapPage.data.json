@@ -1,0 +1,14 @@
+{
+  "titleKey": "spots:map.title",
+  "searchLabelKey": "spots:map.search",
+  "searchPlaceholderKey": "spots:map.searchPlaceholder",
+  "searchHintKey": "spots:map.searchHint",
+  "noMatchKey": "spots:map.noMatch",
+  "searchingKey": "spots:map.searching",
+  "listToggleKey": "spots:map.viewList",
+  "mapToggleKey": "spots:map.viewMap",
+  "truncatedKey": "spots:map.truncated",
+  "emptyKey": "spots:map.empty",
+  "countKey": "spots:map.count",
+  "listTitleKey": "spots:map.listTitle"
+}

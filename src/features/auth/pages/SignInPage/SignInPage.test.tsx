@@ -10,7 +10,7 @@ function renderSignIn(): void {
   renderWithProviders(
     <Routes>
       <Route path="/sign-in" element={<SignInPage />} />
-      <Route path="/" element={<p>home page</p>} />
+      <Route path="/map" element={<p>map page</p>} />
     </Routes>,
     { route: '/sign-in' },
   );
@@ -24,11 +24,11 @@ async function submit(email: string, password: string): Promise<void> {
 }
 
 describe('SignInPage (real apiClient + hooks, backend simulated by MSW)', () => {
-  it('signs in and goes to the home page', async () => {
+  it('signs in and goes to the map', async () => {
     renderSignIn();
     expect(screen.getByRole('heading', { name: 'Sign in' })).toBeInTheDocument();
     await submit('ada@example.com', TEST_PASSWORD);
-    expect(await screen.findByText('home page')).toBeInTheDocument();
+    expect(await screen.findByText('map page')).toBeInTheDocument();
     expect(authDb.session).not.toBeNull();
   });
 

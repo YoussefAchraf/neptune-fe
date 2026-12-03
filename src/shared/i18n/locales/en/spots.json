@@ -1,0 +1,83 @@
+{
+  "map": {
+    "title": "Spot map",
+    "label": "Map of surf spots",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "locate": "Show my position",
+    "search": "Search a spot",
+    "searchPlaceholder": "Search a spot or a town",
+    "searchHint": "Type at least 2 letters",
+    "noMatch": "No spot matches",
+    "searching": "Searching...",
+    "viewList": "List",
+    "viewMap": "Map",
+    "truncated": "Many spots here - zoom in to see them all",
+    "empty": "No spots in this area - zoom out",
+    "count_one": "{{count}} spot",
+    "count_other": "{{count}} spots",
+    "listTitle": "Spots in this area"
+  },
+  "preview": {
+    "details": "Details",
+    "logHere": "Log here"
+  },
+  "forecast": {
+    "now": "Now",
+    "wave": "Waves",
+    "period": "Period",
+    "swell": "Swell",
+    "wind": "Wind",
+    "gusts": "Gusts {{value}} km/h",
+    "water": "Water",
+    "tide": "Tide trend",
+    "tideHint": "Approximate, not for navigation",
+    "updated": "updated {{time}}",
+    "staleTitle": "Forecast not refreshed",
+    "staleText": "The weather service did not answer. Showing data from {{time}}, {{date}}.",
+    "hourly": "Next 24 hours",
+    "daily": "7-day outlook",
+    "day": "Day",
+    "unavailable": "Forecast temporarily unavailable",
+    "loading": "Loading the forecast...",
+    "from": "Coming from {{dir}}"
+  },
+  "units": {
+    "m": "{{value}} m",
+    "s": "{{value}} s",
+    "kmh": "{{value}} km/h",
+    "c": "{{value}} °C"
+  },
+  "size": {
+    "flat": "Flat",
+    "small": "Small",
+    "medium": "Medium",
+    "big": "Big"
+  },
+  "detail": {
+    "back": "Map",
+    "log": "Log a session here",
+    "viewOnMap": "View on map",
+    "facts": "Spot facts",
+    "break": "Break",
+    "seabed": "Seabed",
+    "timezone": "Time zone",
+    "coords": "Coordinates",
+    "forecastTitle": "Forecast",
+    "notFound": "This spot is not on our map"
+  },
+  "break": {
+    "beach": "Beach break",
+    "reef": "Reef break",
+    "point": "Point break",
+    "rivermouth": "River mouth",
+    "other": "Other"
+  },
+  "seabed": {
+    "sand": "Sand",
+    "rock": "Rock",
+    "reef": "Reef",
+    "mixed": "Mixed",
+    "unknown": "Unknown"
+  }
+}

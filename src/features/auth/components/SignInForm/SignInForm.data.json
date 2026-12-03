@@ -5,7 +5,8 @@
   "passwordMaxLength": 128,
   "emailLabelKey": "auth:signIn.emailLabel",
   "passwordLabelKey": "auth:signIn.passwordLabel",
+  "forgotKey": "auth:signIn.forgot",
   "submitKey": "auth:signIn.submit",
-  "submittingKey": "auth:signIn.submitting",
-  "codesWithAuthMessage": ["INVALID_CREDENTIALS", "EMAIL_NOT_VERIFIED", "FORBIDDEN", "RATE_LIMITED"]
+  "resendKey": "auth:signIn.resend",
+  "resentKey": "auth:signIn.resent"
 }

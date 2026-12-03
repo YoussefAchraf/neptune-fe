@@ -1,0 +1,20 @@
+/* Icon - sizes from tokens; color follows the text (currentColor). */
+.icon {
+  flex: none;
+  stroke: currentcolor;
+}
+
+.sm {
+  inline-size: var(--icon-sm);
+  block-size: var(--icon-sm);
+}
+
+.md {
+  inline-size: var(--icon-md);
+  block-size: var(--icon-md);
+}
+
+.lg {
+  inline-size: var(--icon-lg);
+  block-size: var(--icon-lg);
+}

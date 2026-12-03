@@ -1,0 +1,10 @@
+{
+  "verifyingKey": "auth:verify.verifying",
+  "doneTitleKey": "auth:verify.doneTitle",
+  "doneTextKey": "auth:verify.doneText",
+  "continueKey": "auth:verify.continue",
+  "invalidTitleKey": "auth:link.invalidTitle",
+  "invalidTextKey": "auth:link.invalidVerifyText",
+  "signInKey": "auth:signIn.submit",
+  "redirectSeconds": 5
+}

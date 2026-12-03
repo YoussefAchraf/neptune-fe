@@ -1,17 +1,18 @@
 /**
  * LAYER    features/<name>/components/<Thing>/use<Thing>.ts  (component LOGIC)
- * ROLE     What the header shows: nothing while the session is unknown, the user's name + sign out when
- *          signed in, a sign-in link otherwise. Signing out returns to the home page.
+ * ROLE     What the header shows: nothing while the session is unknown, the user's menu when signed in, a
+ *          sign-in link otherwise. Signing out returns to the landing page.
  */
 import { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useCurrentUser } from '../../hooks/useCurrentUser';
 import { useLogout } from '../../hooks/useLogout';
 import { paths } from '@/routes/paths';
+import type { ICurrentUser } from '@/shared/types/user';
 
 export interface IUserMenuState {
   status: 'unknown' | 'signedIn' | 'signedOut';
-  displayName: string | undefined;
+  user: ICurrentUser | null | undefined;
   signOut: () => void;
   isSigningOut: boolean;
 }
@@ -27,7 +28,7 @@ export function useUserMenu(): IUserMenuState {
 
   return {
     status: isPending ? 'unknown' : user ? 'signedIn' : 'signedOut',
-    displayName: user?.displayName,
+    user,
     signOut,
     isSigningOut: logout.isPending,
   };

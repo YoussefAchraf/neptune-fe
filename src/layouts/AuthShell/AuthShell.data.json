@@ -1,0 +1,6 @@
+{
+  "appNameKey": "common:appName",
+  "quoteKey": "common:authShell.quote",
+  "pointsKeys": ["common:authShell.point1", "common:authShell.point2", "common:authShell.point3"],
+  "backKey": "common:authShell.back"
+}

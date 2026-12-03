@@ -1,0 +1,7 @@
+{
+  "titleKey": "sessions:edit.title",
+  "saveKey": "sessions:edit.save",
+  "savedKey": "sessions:edit.saved",
+  "cancelKey": "sessions:log.cancel",
+  "backKey": "sessions:detail.back"
+}

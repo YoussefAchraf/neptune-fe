@@ -12,7 +12,8 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
-    css: false,
+    // Stylesheets are stubbed except tokens.css, which the contrast test reads as text (?raw).
+    css: { include: [/tokens\.css/] },
     pool: 'threads',
     passWithNoTests: true,
   },

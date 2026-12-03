@@ -1,0 +1,50 @@
+@import '@/styles/breakpoints.css';
+
+/* SessionDetailPage - sections left, forecast-at-session aside on desktop. */
+.page {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.main {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+
+.aside {
+  align-self: start;
+}
+
+.badges,
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.notes {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (--bp-desktop) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
+
+  .aside {
+    position: sticky;
+    inset-block-start: calc(var(--header-height) + var(--space-6));
+  }
+}

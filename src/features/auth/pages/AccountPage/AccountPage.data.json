@@ -1,0 +1,19 @@
+{
+  "titleKey": "auth:account.title",
+  "descriptionKey": "auth:account.description",
+  "tabsLabelKey": "auth:account.tabs",
+  "tabs": [
+    { "id": "profile", "labelKey": "auth:account.tabProfile", "icon": "user" },
+    { "id": "security", "labelKey": "auth:account.tabSecurity", "icon": "lock" },
+    { "id": "preferences", "labelKey": "auth:account.tabPreferences", "icon": "settings" }
+  ],
+  "profileTitleKey": "auth:account.profileTitle",
+  "profileTextKey": "auth:account.profileText",
+  "securityTitleKey": "auth:account.securityTitle",
+  "securityTextKey": "auth:account.securityText",
+  "prefsTitleKey": "auth:account.prefsTitle",
+  "prefsTextKey": "auth:account.prefsText",
+  "sunHintKey": "auth:account.sunHint",
+  "privacyTitleKey": "auth:account.privacyTitle",
+  "privacyTextKey": "auth:account.privacyText"
+}

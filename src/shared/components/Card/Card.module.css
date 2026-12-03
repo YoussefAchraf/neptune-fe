@@ -1,0 +1,107 @@
+@import '@/styles/breakpoints.css';
+
+/* Card - surfaces, borders and elevation from tokens. */
+.card {
+  position: relative;
+  min-inline-size: 0;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.outlined {
+  box-shadow: none;
+}
+
+.sunken {
+  border-color: transparent;
+  background: var(--color-surface-sunken);
+  box-shadow: none;
+}
+
+.highlighted {
+  border-color: var(--color-primary);
+  background: linear-gradient(var(--color-primary-soft), var(--color-surface) 60%);
+}
+
+.interactive {
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.interactive:has(a:focus-visible) {
+  box-shadow: var(--shadow-focus);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .interactive:hover {
+    border-color: var(--color-border-strong);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-2px);
+  }
+}
+
+.padnone {
+  padding: 0;
+}
+
+.padsm {
+  padding: var(--space-3);
+}
+
+.padmd {
+  padding: var(--space-4);
+}
+
+.padlg {
+  padding: var(--space-6);
+}
+
+@media (--bp-tablet) {
+  .padmd {
+    padding: var(--space-6);
+  }
+
+  .padlg {
+    padding: var(--space-8);
+  }
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-block-end: var(--space-4);
+}
+
+.headings {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.title {
+  font-size: var(--font-size-500);
+}
+
+.description {
+  max-inline-size: var(--measure);
+  font-size: var(--font-size-200);
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-4);
+}

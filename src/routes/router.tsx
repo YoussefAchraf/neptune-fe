@@ -1,61 +1,74 @@
 /**
  * LAYER    routes
- * ROLE     The route tree: ServerGate -> layout -> lazily loaded pages (one JS chunk per page). ServerGate
- *          shows the wake-up splash until the backend and its database are ready (free hosting sleeps), so
- *          every page - present and future - mounts against a live backend. The header slot gets the auth
- *          UserMenu; GuestRoute wraps the sign-in page; pages for signed-in users go under ProtectedRoute
- *          (protectedRoutes, first ones in tasks 005-008).
- * DEV-ONLY The hello reference slice is mounted only in dev/test builds (env.isDevBuild): the backend demo
- *          routes are off in production. Removed with the slice in task 004.
+ * ROLE     The route tree: ServerGate -> shell -> lazily loaded pages (one JS chunk per page). ServerGate shows
+ *          the wake-up splash until the backend and its database are ready (free hosting sleeps).
+ *          Shells (UI-DESIGN 3.2): AdaptiveShell for public pages (landing, map, spot), AuthShell for the
+ *          account flows, MemberShell (signed in) for sessions, account and admin.
  * TRACKING Read this file (with app/App.tsx) to see every screen and how it is reached.
  */
 import type { RouteObject } from 'react-router-dom';
-import { createBrowserRouter } from 'react-router-dom';
-import { paths } from './paths';
+import { createBrowserRouter, Outlet } from 'react-router-dom';
+import { paths, routePatterns } from './paths';
 import { RouteError } from './RouteError';
-import { GuestRoute, ProtectedRoute } from './RouteGuards';
-import { UserMenu } from '@/features/auth/components/UserMenu/UserMenu';
+import { GuestRoute } from './RouteGuards';
+import { AdaptiveShell, AdminOnly, HomeSwitch, MemberShell } from './Shells';
 import { ServerGate } from '@/features/server-status/components/ServerGate/ServerGate';
-import { AppLayout } from '@/layouts/AppLayout/AppLayout';
-import { env } from '@/shared/lib/env';
+import NotFoundPage from '@/features/system/pages/NotFoundPage/NotFoundPage';
+import { AuthShell } from '@/layouts/AuthShell/AuthShell';
 
-const devOnlyRoutes: RouteObject[] = env.isDevBuild
-  ? [
-      {
-        path: paths.hello,
-        lazy: async () => ({ Component: (await import('@/features/hello/pages/HelloPage/HelloPage')).default }),
-      },
-    ]
-  : [];
+const page = (load: () => Promise<{ default: () => React.ReactElement }>): Pick<RouteObject, 'lazy'> => ({
+  lazy: async () => ({ Component: (await load()).default }),
+});
 
-/** Screens for signed-in users only (spots, sessions... from task 005). */
-const protectedRoutes: RouteObject[] = [];
-
-export const router = createBrowserRouter([
+export const routes: RouteObject[] = [
   {
-    path: paths.home,
     element: (
       <ServerGate>
-        <AppLayout headerEnd={<UserMenu />} />
+        <Outlet />
       </ServerGate>
     ),
     errorElement: <RouteError />,
     children: [
       {
-        index: true,
-        lazy: async () => ({ Component: (await import('@/features/home/pages/HomePage/HomePage')).default }),
+        element: <AdaptiveShell />,
+        children: [
+          { index: true, lazy: async () => { const Landing = (await import('@/features/home/pages/HomePage/HomePage')).default; return { element: <HomeSwitch landing={<Landing />} /> }; } },
+          { path: paths.map, ...page(() => import('@/features/spots/pages/MapPage/MapPage')), handle: { fullBleed: true } },
+          { path: routePatterns.spot, ...page(() => import('@/features/spots/pages/SpotDetailPage/SpotDetailPage')) },
+          { path: '*', element: <NotFoundPage /> },
+        ],
       },
       {
-        element: <GuestRoute />,
+        element: <AuthShell />,
         children: [
           {
-            path: paths.signIn,
-            lazy: async () => ({ Component: (await import('@/features/auth/pages/SignInPage/SignInPage')).default }),
+            element: <GuestRoute />,
+            children: [
+              { path: paths.signIn, ...page(() => import('@/features/auth/pages/SignInPage/SignInPage')) },
+              { path: paths.register, ...page(() => import('@/features/auth/pages/RegisterPage/RegisterPage')) },
+              { path: paths.forgotPassword, ...page(() => import('@/features/auth/pages/ForgotPasswordPage/ForgotPasswordPage')) },
+            ],
+          },
+          { path: paths.resetPassword, ...page(() => import('@/features/auth/pages/ResetPasswordPage/ResetPasswordPage')) },
+          { path: paths.verifyEmail, ...page(() => import('@/features/auth/pages/VerifyEmailPage/VerifyEmailPage')) },
+        ],
+      },
+      {
+        element: <MemberShell />,
+        children: [
+          { path: paths.account, ...page(() => import('@/features/auth/pages/AccountPage/AccountPage')) },
+          { path: paths.sessions, ...page(() => import('@/features/sessions/pages/MySessionsPage/MySessionsPage')) },
+          { path: paths.newSession, ...page(() => import('@/features/sessions/pages/LogSessionPage/LogSessionPage')) },
+          { path: routePatterns.session, ...page(() => import('@/features/sessions/pages/SessionDetailPage/SessionDetailPage')) },
+          { path: routePatterns.editSession, ...page(() => import('@/features/sessions/pages/EditSessionPage/EditSessionPage')) },
+          {
+            element: <AdminOnly fallback={<NotFoundPage />} />,
+            children: [{ path: paths.admin, ...page(() => import('@/features/admin/pages/AdminExportsPage/AdminExportsPage')) }],
           },
         ],
       },
-      { element: <ProtectedRoute />, children: protectedRoutes },
-      ...devOnlyRoutes,
     ],
   },
-]);
+];
+
+export const router = createBrowserRouter(routes);

@@ -1,0 +1,20 @@
+/* NotFoundPage */
+.page {
+  display: grid;
+  justify-items: center;
+  padding-block: var(--space-12);
+}
+
+.code {
+  font-size: var(--font-size-800);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  letter-spacing: var(--tracking-tight);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}

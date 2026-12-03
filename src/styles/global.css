@@ -4,7 +4,10 @@
  */
 
 @import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
 @import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import './motion.css';
 
 *,
 *::before,
@@ -14,6 +17,8 @@
 
 html {
   text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-height) + var(--space-4));
+  scroll-padding-bottom: calc(var(--bottom-nav-height) + var(--space-4));
 }
 
 body {
@@ -25,6 +30,10 @@ body {
   color: var(--color-text);
   background: var(--color-bg);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    color var(--duration-base) var(--ease-standard);
 }
 
 h1,
@@ -34,10 +43,27 @@ h4 {
   margin: 0;
   line-height: var(--line-height-heading);
   font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  font-feature-settings: 'cv11', 'ss01';
 }
 
-p {
+h1:focus {
+  outline: none;
+}
+
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
   margin: 0;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  padding: 0;
+  list-style: none;
 }
 
 img,
@@ -55,6 +81,21 @@ select {
   color: inherit;
 }
 
+a {
+  color: var(--color-primary);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+::selection {
+  background: var(--color-selection);
+  color: var(--color-text);
+}
+
 :focus-visible {
   outline: var(--focus-ring-width) solid var(--color-focus-ring);
   outline-offset: 2px;
@@ -63,4 +104,21 @@ select {
 #root {
   min-block-size: 100dvh;
   isolation: isolate;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

@@ -1,0 +1,37 @@
+/* Avatar - chart palette backgrounds, white/inverse initials. */
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: var(--radius-full);
+  color: var(--color-surface);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.02em;
+}
+
+.sm {
+  inline-size: 24px;
+  block-size: 24px;
+  font-size: 0.625rem;
+}
+
+.md {
+  inline-size: 32px;
+  block-size: 32px;
+  font-size: var(--font-size-100);
+}
+
+.lg {
+  inline-size: 56px;
+  block-size: 56px;
+  font-size: var(--font-size-400);
+}
+
+.c1 { background: var(--color-chart-1); }
+.c2 { background: var(--color-chart-2); }
+.c3 { background: var(--color-chart-3); }
+.c4 { background: var(--color-chart-4); }
+.c5 { background: var(--color-chart-5); }
+.c6 { background: var(--color-chart-6); }
+.c7 { background: var(--color-chart-7); }
+.c8 { background: var(--color-chart-8); }
