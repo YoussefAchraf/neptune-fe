@@ -9,6 +9,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-03
+
 ### Added
 - Sign in and session (002): /sign-in page (GuestRoute), header user menu with sign out, session restored on reload (whoami), silent single-flight refresh and CSRF echo in apiClient, ProtectedRoute guard for signed-in screens; error codes TOKEN_INVALID, EMAIL_NOT_VERIFIED, CONSENT_REQUIRED, FORECAST_UNAVAILABLE; shared user type per auth.yaml 2.0.0. See docs/features/auth.md.
 - Neptune home page at `/` (product tagline, introduction, three pillars; fr default, en) (001).

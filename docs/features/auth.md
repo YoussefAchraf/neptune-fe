@@ -1,8 +1,8 @@
 ---
 feature: auth
 title: Sign in and session
-status: in-progress
-since: -
+status: released
+since: 0.1.0
 task: 002
 summary: Email + password sign-in, the signed-in user in the header, a session that survives reloads and silently renews, and sign-out.
 routes: /sign-in [guest]
