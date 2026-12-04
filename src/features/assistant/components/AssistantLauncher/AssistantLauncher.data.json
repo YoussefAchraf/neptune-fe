@@ -1,0 +1,31 @@
+{
+  "openKey": "assistant:launcher.open",
+  "openShortKey": "assistant:launcher.short",
+  "titleKey": "assistant:panel.title",
+  "subtitleKey": "assistant:panel.subtitle",
+  "closeKey": "assistant:panel.close",
+  "newChatKey": "assistant:panel.newChat",
+  "welcomeTitleKey": "assistant:welcome.title",
+  "welcomeTextKey": "assistant:welcome.text",
+  "welcomeGuestKey": "assistant:welcome.guest",
+  "suggestionsLabelKey": "assistant:welcome.suggestionsLabel",
+  "guestSuggestionKeys": [
+    "assistant:suggestions.forecast",
+    "assistant:suggestions.reefs",
+    "assistant:suggestions.free",
+    "assistant:suggestions.privacy"
+  ],
+  "memberSuggestionKeys": [
+    "assistant:suggestions.report",
+    "assistant:suggestions.forecast",
+    "assistant:suggestions.pollution",
+    "assistant:suggestions.logHow"
+  ],
+  "thinkingKey": "assistant:panel.thinking",
+  "inputLabelKey": "assistant:input.label",
+  "placeholderKey": "assistant:input.placeholder",
+  "sendKey": "assistant:input.send",
+  "counterKey": "assistant:input.counter",
+  "disclaimerKey": "assistant:input.disclaimer",
+  "logLabelKey": "assistant:panel.logLabel"
+}

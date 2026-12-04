@@ -7,12 +7,14 @@ import { renderWithProviders } from '@/test/renderWithProviders';
 import { server } from '@/test/server';
 
 const FAST = { pollMs: 20, slowAfterMs: 60, timeoutMs: 400 };
+/** For assertions on the "waking" phase: 60 ms is too short a window to observe it reliably on a busy machine. */
+const STEADY = { pollMs: 20, slowAfterMs: 5_000, timeoutMs: 10_000 };
 const notReady = (): Response => HttpResponse.json({ status: 'not_ready', checks: { postgres: 'down' } }, { status: 503 });
 const ready = (): Response => HttpResponse.json({ status: 'ready', checks: { postgres: 'ok' } });
 
-function renderGate(): void {
+function renderGate(timings = FAST): void {
   renderWithProviders(
-    <ServerGate timings={FAST}>
+    <ServerGate timings={timings}>
       <p>the app</p>
     </ServerGate>,
   );
@@ -28,7 +30,7 @@ describe('ServerGate (real apiClient + hooks, backend simulated by MSW)', () => 
 
   it('keeps the app hidden and tells the user while the backend is waking up', async () => {
     server.use(http.get('/api/ready', notReady));
-    renderGate();
+    renderGate(STEADY);
     expect(await screen.findByText('Waking up the server...')).toBeInTheDocument();
     expect(screen.getByRole('status')).toBeInTheDocument();
     expect(screen.queryByText('the app')).not.toBeInTheDocument();
@@ -36,7 +38,7 @@ describe('ServerGate (real apiClient + hooks, backend simulated by MSW)', () => 
 
   it('treats an unreachable backend (proxy error while it boots) as still waking', async () => {
     server.use(http.get('/api/ready', () => HttpResponse.error()));
-    renderGate();
+    renderGate(STEADY);
     expect(await screen.findByText('Waking up the server...')).toBeInTheDocument();
     expect(screen.queryByText('the app')).not.toBeInTheDocument();
   });
