@@ -15,6 +15,7 @@ import enAuth from './locales/en/auth.json';
 import enCommon from './locales/en/common.json';
 import enHealth from './locales/en/health.json';
 import enHome from './locales/en/home.json';
+import enOrganizations from './locales/en/organizations.json';
 import enServerStatus from './locales/en/serverStatus.json';
 import enSessions from './locales/en/sessions.json';
 import enSpots from './locales/en/spots.json';
@@ -24,13 +25,14 @@ import frAuth from './locales/fr/auth.json';
 import frCommon from './locales/fr/common.json';
 import frHealth from './locales/fr/health.json';
 import frHome from './locales/fr/home.json';
+import frOrganizations from './locales/fr/organizations.json';
 import frServerStatus from './locales/fr/serverStatus.json';
 import frSessions from './locales/fr/sessions.json';
 import frSpots from './locales/fr/spots.json';
 
 export const resources = {
-  en: { admin: enAdmin, assistant: enAssistant, auth: enAuth, common: enCommon, health: enHealth, home: enHome, serverStatus: enServerStatus, sessions: enSessions, spots: enSpots },
-  fr: { admin: frAdmin, assistant: frAssistant, auth: frAuth, common: frCommon, health: frHealth, home: frHome, serverStatus: frServerStatus, sessions: frSessions, spots: frSpots },
+  en: { admin: enAdmin, assistant: enAssistant, auth: enAuth, common: enCommon, health: enHealth, home: enHome, organizations: enOrganizations, serverStatus: enServerStatus, sessions: enSessions, spots: enSpots },
+  fr: { admin: frAdmin, assistant: frAssistant, auth: frAuth, common: frCommon, health: frHealth, home: frHome, organizations: frOrganizations, serverStatus: frServerStatus, sessions: frSessions, spots: frSpots },
 } as const;
 
 void i18n
@@ -40,7 +42,7 @@ void i18n
     resources,
     supportedLngs: ['en', 'fr'],
     fallbackLng: env.defaultLocale,
-    ns: ['admin', 'assistant', 'auth', 'common', 'health', 'home', 'serverStatus', 'sessions', 'spots'],
+    ns: ['admin', 'assistant', 'auth', 'common', 'health', 'home', 'organizations', 'serverStatus', 'sessions', 'spots'],
     defaultNS: 'common',
     interpolation: { escapeValue: false },
     detection: { order: ['querystring', 'navigator'], caches: [] },

@@ -60,6 +60,7 @@ list read back from it - the proof that the whole chain is configured.
 | [Surf session logbook](docs/features/sessions.md) | released | 0.2.0 | Log a surf session in under a minute (spot, times, crowd, products, visible pollution, notes), list my sessions by month, read and edit one. |
 | [Wake-up splash (server gate)](docs/features/server-status.md) | released | 0.1.0 | An animated splash says the server is waking up; the app appears only when the backend and its database are ready. |
 | [Health check-ins](docs/features/health.md) | in-progress | - | Opt in to health check-ins (explicit, versioned consent), then say after each session whether you had otitis, gastroenteritis or skin irritation; withdraw at any time. |
+| [Organizations](docs/features/organizations.md) | in-progress | - | Associations and customers get an organization space - overview, members with roles, email invites with seat limits; super admins create organizations and set their plan and regions. |
 
 <!-- AUTO-GENERATED:FEATURES:END -->
 
@@ -75,9 +76,13 @@ Feature pages: [docs/features/](docs/features/). Release history: [CHANGELOG.md]
 | `/` | public | [Neptune home](docs/features/home.md) | released |
 | `/account` | protected | [Sign in and session](docs/features/auth.md) | released |
 | `/admin` | role:super_admin | [Data exports](docs/features/admin.md) | released |
+| `/admin/organizations` | role:super_admin | [Organizations](docs/features/organizations.md) | in-progress |
 | `/check-in` | protected | [Health check-ins](docs/features/health.md) | in-progress |
 | `/forgot-password` | guest | [Sign in and session](docs/features/auth.md) | released |
 | `/map` | public | [Spot map and forecasts](docs/features/spots.md) | released |
+| `/org-invite` | protected | [Organizations](docs/features/organizations.md) | in-progress |
+| `/org/:orgSlug` | protected | [Organizations](docs/features/organizations.md) | in-progress |
+| `/org/:orgSlug/members` | protected | [Organizations](docs/features/organizations.md) | in-progress |
 | `/register` | guest | [Sign in and session](docs/features/auth.md) | released |
 | `/reset-password` | public | [Sign in and session](docs/features/auth.md) | released |
 | `/sessions` | protected | [Surf session logbook](docs/features/sessions.md) | released |
@@ -102,6 +107,7 @@ Authorization is always enforced by the API; guards only shape the experience.
 
 _Added_
 - Health check-ins (009): explicit, versioned consent (Account > Health and /check-in), one check-in per
+- Organizations (010): organization space /org/:orgSlug (overview, members with roles, invites with seat limits,
 
 **0.3.0 - 2026-12-04**
 

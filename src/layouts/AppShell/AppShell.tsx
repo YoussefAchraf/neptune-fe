@@ -26,6 +26,8 @@ interface INavItem {
   path: string;
   roles?: string[];
   mobile?: boolean;
+  /** Active only on the exact path (a parent path such as /admin). */
+  end?: boolean;
 }
 
 export interface IAppShellProps {
@@ -51,7 +53,7 @@ export function AppShell({ role, userMenu, notice }: IAppShellProps): ReactEleme
 
   const renderItem = (item: INavItem): ReactElement => (
     <li key={item.id}>
-      <NavLink to={href(item)} className={navClass} title={sidebarCollapsed ? t(item.labelKey) : undefined}>
+      <NavLink to={href(item)} end={item.end} className={navClass} title={sidebarCollapsed ? t(item.labelKey) : undefined}>
         <Icon name={item.icon as IconName} />
         <span className={styles.navLabel}>{t(item.labelKey)}</span>
       </NavLink>
@@ -110,7 +112,7 @@ export function AppShell({ role, userMenu, notice }: IAppShellProps): ReactEleme
         <ul role="list" className={styles.bottomList}>
           {nav.slice(0, 2).map((item) => (
             <li key={item.id}>
-              <NavLink to={href(item)} className={({ isActive }) => (isActive ? `${styles.bottomLink} ${styles.bottomActive}` : styles.bottomLink)}>
+              <NavLink to={href(item)} end={item.end} className={({ isActive }) => (isActive ? `${styles.bottomLink} ${styles.bottomActive}` : styles.bottomLink)}>
                 <Icon name={item.icon as IconName} />
                 <span>{t(item.labelKey)}</span>
               </NavLink>
@@ -123,7 +125,7 @@ export function AppShell({ role, userMenu, notice }: IAppShellProps): ReactEleme
           </li>
           {nav.slice(2).map((item) => (
             <li key={item.id}>
-              <NavLink to={href(item)} className={({ isActive }) => (isActive ? `${styles.bottomLink} ${styles.bottomActive}` : styles.bottomLink)}>
+              <NavLink to={href(item)} end={item.end} className={({ isActive }) => (isActive ? `${styles.bottomLink} ${styles.bottomActive}` : styles.bottomLink)}>
                 <Icon name={item.icon as IconName} />
                 <span>{t(item.labelKey)}</span>
               </NavLink>
@@ -131,7 +133,7 @@ export function AppShell({ role, userMenu, notice }: IAppShellProps): ReactEleme
           ))}
           {adminNav.map((item) => (
             <li key={item.id}>
-              <NavLink to={href(item)} className={({ isActive }) => (isActive ? `${styles.bottomLink} ${styles.bottomActive}` : styles.bottomLink)}>
+              <NavLink to={href(item)} end={item.end} className={({ isActive }) => (isActive ? `${styles.bottomLink} ${styles.bottomActive}` : styles.bottomLink)}>
                 <Icon name={item.icon as IconName} />
                 <span>{t(item.labelKey)}</span>
               </NavLink>

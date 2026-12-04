@@ -40,6 +40,7 @@
     "sessions": "Sessions",
     "account": "Compte",
     "admin": "Exports",
+    "organizations": "Organisations",
     "logSession": "Noter une session"
   },
   "footer": {
@@ -74,6 +75,7 @@
     "TOKEN_INVALID": "Ce lien est invalide ou a expiré.",
     "EMAIL_NOT_VERIFIED": "Confirmez d'abord votre adresse e-mail avec le lien que nous vous avons envoyé.",
     "CONSENT_REQUIRED": "Cette action nécessite votre consentement à la collecte de données de santé.",
+    "SEAT_LIMIT_REACHED": "Votre organisation n’a plus de place pour son offre. Retirez un membre ou une invitation en attente, ou changez d’offre.",
     "FORECAST_UNAVAILABLE": "Les prévisions sont indisponibles pour le moment. Réessayez plus tard.",
     "ASSISTANT_UNAVAILABLE": "L'assistant est indisponible pour le moment. Réessayez dans un instant.",
     "INTERNAL_ERROR": "Un problème est survenu de notre côté.",
