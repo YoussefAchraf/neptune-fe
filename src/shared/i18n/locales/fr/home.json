@@ -1,20 +1,237 @@
 {
-  "title": "Neptune",
-  "tagline": "Regardez les vagues. Notez votre session. Protégez l'océan.",
-  "intro": "Neptune réunit les prévisions de houle, de vent et de marée de vos spots, et vous permet de noter chaque session en moins d'une minute. Vos sessions deviennent des données sur la qualité de l'eau et l'exposition, toute l'année, au service de la protection du littoral.",
-  "pillars": {
-    "title": "Ce que fait Neptune",
-    "forecast": {
-      "title": "Les prévisions au même endroit",
-      "text": "Houle, vent, tendance de marée et température de l'eau pour chaque spot sur une seule carte, avant de vous mettre à l'eau."
+  "hero": {
+    "overline": "La science citoyenne pour l'océan",
+    "title": "Regardez les vagues. Notez votre session. Protégez le littoral.",
+    "lead": "Neptune réunit la houle, le vent, la marée et la température de l'eau de vos spots sur une seule carte, et transforme chaque session en données utiles à la protection du littoral, en moins d'une minute.",
+    "getStarted": "Commencer",
+    "openMap": "Ouvrir la carte",
+    "free": "Toujours gratuit pour les surfeurs et watermen",
+    "previewLabel": "Aperçu de la carte des spots avec des groupes de spots de surf le long de la côte atlantique"
+  },
+  "how": {
+    "overline": "Comment ça marche",
+    "title": "Des prévisions au carnet en trois étapes",
+    "lead": "Neptune s'adapte à votre session : un coup d'œil avant de partir à l'eau, quelques touches de retour sur la plage.",
+    "steps": {
+      "forecast": {
+        "title": "Consultez les prévisions",
+        "text": "Ouvrez la carte, choisissez votre spot et lisez la hauteur, la période et la direction de la houle, le vent, la tendance de la marée et la température de l'eau, heure par heure."
+      },
+      "surf": {
+        "title": "Allez surfer",
+        "text": "Surf, bodyboard, kitesurf, windsurf, paddle ou nage : tous les sports de glisse comptent, l'été comme l'hiver."
+      },
+      "log": {
+        "title": "Notez-la en 45 secondes",
+        "text": "De retour sur le sable, enregistrez votre session depuis votre téléphone. Seuls le spot et les horaires sont obligatoires ; le reste se fait en une touche."
+      }
     },
-    "logbook": {
-      "title": "Un carnet en 45 secondes",
-      "text": "Après la session : spot, horaires, fréquentation, produits utilisés et pollution visible. Votre historique reste le vôtre."
+    "recordTitle": "Ce que vous enregistrez",
+    "records": {
+      "time": {
+        "title": "Temps dans l'eau",
+        "text": "Heures de début et de fin, pour savoir combien de temps les pratiquants sont exposés à l'eau, toute l'année."
+      },
+      "crowd": {
+        "title": "Fréquentation du spot",
+        "text": "Nageurs, surfeurs et bateaux autour de vous : pêche, plaisance et voile. Laissez vide si vous n'avez pas compté."
+      },
+      "products": {
+        "title": "Produits utilisés",
+        "text": "Crème solaire, crème hydratante, maquillage et plus : leur empreinte chimique finit dans la mer."
+      },
+      "pollution": {
+        "title": "Pollution visible",
+        "text": "Aucune, faible, modérée ou forte, avec le type observé : déchets, chimique ou bactériologique."
+      }
     },
-    "ocean": {
-      "title": "Des données qui protègent l'eau",
-      "text": "Des observations anonymisées pour défendre une surveillance des eaux littorales toute l'année, pas seulement l'été."
+    "privacyTitle": "Votre carnet reste à vous",
+    "privacyText": "Votre historique est privé. Seules des observations anonymisées sont partagées avec les organisations du littoral, et les questions de santé sont toujours facultatives et posées uniquement avec votre consentement explicite.",
+    "cta": "Créer mon compte gratuit"
+  },
+  "why": {
+    "title": "Pourquoi vos sessions comptent",
+    "facts": {
+      "summer": {
+        "title": "La surveillance s'arrête après l'été",
+        "text": "Les règles européennes n'imposent de contrôler la qualité des eaux côtières que pendant la saison balnéaire. En dehors, presque personne ne mesure."
+      },
+      "yearRound": {
+        "title": "Les watermen sont à l'eau toute l'année",
+        "text": "Houles d'automne, tempêtes d'hiver, sessions de printemps : les surfeurs sont exposés quand personne ne contrôle l'eau."
+      },
+      "health": {
+        "title": "Les surfeurs tombent malades",
+        "text": "Surfrider Foundation Europe rapporte qu'environ un surfeur sur trois est déjà tombé malade après une session. Des données structurées aident à prouver le lien avec la qualité de l'eau."
+      }
     }
+  },
+  "orgs": {
+    "overline": "Pour les organisations",
+    "title": "Des données côtières toute l'année, sans formulaires papier",
+    "lead": "Conçu pour Surfrider Foundation Europe et pour les ONG, les collectivités et les agences de l'eau qui ont besoin de données fiables sur la fréquentation du littoral, l'exposition et la pollution.",
+    "soon": "Portail des organisations bientôt disponible",
+    "dashboardLabel": "Aperçu du tableau de bord des organisations avec des chiffres clés et des barres d'exposition mensuelle",
+    "features": {
+      "analytics": {
+        "title": "Portail d'analyse",
+        "text": "Cartes des observations, graphiques d'exposition par saison, produits utilisés et pollution par niveau et par type, filtrés par date et par spot."
+      },
+      "exports": {
+        "title": "Exports anonymisés",
+        "text": "Exports CSV et GeoJSON de sessions pseudonymisées pour vos recherches et votre plaidoyer. Chaque export est journalisé."
+      },
+      "team": {
+        "title": "Votre équipe",
+        "text": "Invitez des analystes et des administrateurs, gérez les places et limitez l'accès à votre région côtière."
+      },
+      "privacy": {
+        "title": "Confidentialité dès la conception",
+        "text": "Aucun nom ni e-mail dans les données. Les chiffres de santé ne sont montrés qu'agrégés, et les petits groupes sont masqués."
+      }
+    },
+    "plansTitle": "Une formule pour chaque organisation",
+    "plans": {
+      "ngo": {
+        "name": "ONG",
+        "for": "Associations et ONG",
+        "text": "Accès gratuit au portail d'analyse et aux exports pour les actions de protection du littoral à but non lucratif."
+      },
+      "pro": {
+        "name": "Pro",
+        "for": "Collectivités et agences locales",
+        "text": "Tableaux de bord et exports pour votre région, avec des places pour votre équipe."
+      },
+      "enterprise": {
+        "name": "Entreprise",
+        "for": "Agences de l'eau et grands réseaux",
+        "text": "Plusieurs régions, plus de places et un accompagnement de vos flux de données."
+      }
+    },
+    "watermenFree": "Neptune est et restera gratuit pour les surfeurs et watermen : ce sont les organisations qui financent la plateforme.",
+    "register": "Créer un compte",
+    "signIn": "Se connecter"
+  },
+  "stats": {
+    "title": "Neptune en un coup d'œil",
+    "items": {
+      "countries": {
+        "value": "4",
+        "label": "pays couverts : France, Espagne, Portugal, Royaume-Uni"
+      },
+      "forecast": {
+        "value": "7 jours",
+        "label": "de prévisions marines heure par heure par spot"
+      },
+      "logging": {
+        "value": "45 s",
+        "label": "pour noter une session"
+      },
+      "price": {
+        "value": "0 €",
+        "label": "pour les surfeurs et watermen"
+      }
+    }
+  },
+  "features": {
+    "overline": "L'application",
+    "title": "Tout pour vos sessions, au même endroit",
+    "lead": "Fini de jongler entre cinq applications avant d'aller à l'eau. Neptune réunit les prévisions, la carte et votre carnet.",
+    "soon": "Bientôt",
+    "items": {
+      "map": {
+        "title": "Carte des spots",
+        "text": "Une carte rapide des spots de surf avec regroupements, une recherche par nom ou par ville et une vue en liste utilisable au clavier et avec un lecteur d'écran."
+      },
+      "forecast": {
+        "title": "Prévisions marines",
+        "text": "Hauteur, période et direction de la houle, vent et rafales, tendance de la marée et température de l'eau : maintenant, sur 24 heures et sur 7 jours."
+      },
+      "logbook": {
+        "title": "Carnet de sessions",
+        "text": "Spot, horaires, fréquentation, produits et pollution visible en moins d'une minute. Les conditions au moment de la session sont enregistrées avec elle."
+      },
+      "history": {
+        "title": "Votre historique",
+        "text": "Toutes vos sessions regroupées par mois, avec la durée, le spot et le niveau de pollution. Ouvrez-en une pour la consulter ou la modifier."
+      },
+      "health": {
+        "title": "Suivi santé",
+        "text": "Une courte question 24 à 48 heures après une session : otite, gastro-entérite, irritation de la peau ou rien. Uniquement avec votre consentement explicite."
+      },
+      "photos": {
+        "title": "Photos de pollution",
+        "text": "Ajoutez jusqu'à trois photos de déchets ou de pollution à une session, pour documenter ce que vous avez vu."
+      }
+    }
+  },
+  "audiences": {
+    "overline": "Pour qui",
+    "title": "Une plateforme, trois communautés",
+    "items": {
+      "watermen": {
+        "title": "Surfeurs et watermen",
+        "text": "Surfeurs, bodyboarders, kitesurfeurs, windsurfeurs, paddlers et nageurs qui vont à l'eau toute l'année et veulent une seule application simple avant et après chaque session."
+      },
+      "moderators": {
+        "title": "Modérateurs de spots",
+        "text": "Des bénévoles locaux de confiance et des responsables de clubs qui vérifient les nouveaux spots et les signalements de pollution, pour des données fiables."
+      },
+      "organizations": {
+        "title": "Organisations du littoral",
+        "text": "Surfrider Foundation Europe, ONG, collectivités et agences de l'eau qui transforment les observations de terrain en recherche et en plaidoyer."
+      }
+    }
+  },
+  "trust": {
+    "overline": "Confiance",
+    "title": "Conçu pour respecter vos données",
+    "items": {
+      "private": {
+        "title": "Privé par défaut",
+        "text": "Votre carnet n'est visible que par vous. Les organisations reçoivent des observations pseudonymisées, jamais votre nom ni votre e-mail."
+      },
+      "consent": {
+        "title": "Le consentement d'abord",
+        "text": "Les données de santé sont des données sensibles au sens du RGPD : elles ne sont collectées qu'après un accord explicite."
+      },
+      "europe": {
+        "title": "Hébergé en Europe",
+        "text": "L'application et sa base de données sont hébergées à Francfort, dans l'Union européenne."
+      },
+      "sources": {
+        "title": "Sources de données ouvertes",
+        "text": "Prévisions par Open-Meteo.com et cartes par les contributeurs OpenStreetMap, crédités sur chaque écran qui les utilise."
+      }
+    }
+  },
+  "faq": {
+    "title": "Questions fréquentes",
+    "items": {
+      "free": {
+        "q": "Neptune est-il gratuit ?",
+        "a": "Oui. Neptune est gratuit pour les surfeurs et watermen. Ce sont les organisations qui utilisent le portail d'analyse qui financent la plateforme."
+      },
+      "spots": {
+        "q": "Quels spots sont sur la carte ?",
+        "a": "Une sélection de spots de surf connus en France, en Espagne, au Portugal et au Royaume-Uni. D'autres spots seront ajoutés au fil du temps."
+      },
+      "forecast": {
+        "q": "D'où viennent les prévisions ?",
+        "a": "Des modèles marins et météo d'Open-Meteo. Les heures sont affichées dans l'heure locale de chaque spot, et la page indique la date de la dernière mise à jour."
+      },
+      "data": {
+        "q": "Qui voit mes sessions ?",
+        "a": "Vous seul voyez votre carnet. Les organisations du littoral ne reçoivent que des données pseudonymisées, sans nom ni e-mail, et les données de santé ne sont partagées qu'agrégées."
+      },
+      "organizations": {
+        "q": "Comment mon organisation peut-elle participer ?",
+        "a": "Le portail des organisations arrive bientôt. Créez un compte dès aujourd'hui et votre équipe pourra le rejoindre dès son ouverture."
+      }
+    }
+  },
+  "final": {
+    "title": "Votre prochaine session peut aider à protéger le littoral",
+    "text": "Regardez les vagues, profitez de l'eau et notez ce que vous avez vu. Cela prend moins d'une minute."
   }
 }
