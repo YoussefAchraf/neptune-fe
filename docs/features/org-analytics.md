@@ -3,9 +3,9 @@ feature: org-analytics
 title: Organization dashboard
 status: in-progress
 since: -
-task: 011
+task: 011, 023
 summary: Organization members read anonymized aggregates of the sessions in their regions (key numbers, crowd, activity map, sessions per month, products, pollution, health check-ins) and download CSV / GeoJSON exports.
-routes: /org/:orgSlug [protected], /org/:orgSlug/about [protected]
+routes: /org/:orgSlug [protected], /org/:orgSlug/report [protected], /org/:orgSlug/about [protected]
 ---
 
 # Organization dashboard
@@ -28,11 +28,21 @@ optional spot. Each block loads and fails on its own:
 | Health after sessions | table per month; months under 5 reports are hidden by the API ("Hidden: fewer than 5 reports"), totals count published months only |
 | Export | CSV and GeoJSON downloads of the anonymized sessions for the same period and spot (audited by the API) |
 
+## Advocacy report (023)
+
+`/org/:orgSlug/report?year=YYYY` (2020 to the current year) turns the year's data into a printable argument
+for year-round water monitoring: the share of sessions, hours in the water and pollution reports outside the
+bathing season (June-September, EU Directive 2006/7/EC), a bathing season vs off-season table (sessions,
+hours, contributors, pollution reports by type), sessions per month (off-season months labelled), the 5
+busiest off-season spots, symptom shares per half (hidden under 5 check-ins) and the method. "Print / Save as
+PDF" opens the browser print dialog; print styles drop the app chrome (`data-print="hide"` in `global.css`).
+
 ## Screens & states
 
 | Screen (route) | States designed | Notes |
 |---|---|---|
 | `/org/:orgSlug` | invalid range (no requests), loading skeleton per block, error with retry per block, no sessions, data | OrgShell nav: Dashboard, Members, About |
+| `/org/:orgSlug/report` | loading, error with retry, paused subscription, no session that year, data; print layout | OrgShell nav: Report; year in `?year=` |
 | `/org/:orgSlug/about` | as task 010 overview | plan, seats, regions, role |
 
 ## Accessibility
@@ -44,7 +54,7 @@ Colors come from `--color-chart-*` tokens (both themes).
 ## API usage
 
 - Contract: `contracts/openapi/analytics.yaml` (workspace). `GET /v1/orgs/{orgSlug}/analytics/{summary|spots|
-  exposure-by-month|products|pollution|health}?from&to[&spotId]` (ISO days, `to` exclusive: the form's end day
+  exposure-by-month|products|pollution|health}?from&to[&spotId]`, `GET .../analytics/advocacy?year` (1.1.0) (ISO days, `to` exclusive: the form's end day
   + 1) and `GET /v1/orgs/{orgSlug}/exports/surf-sessions.{csv,geojson}` (Blob).
 - Error codes: `NOT_FOUND` (not a member) is handled by OrgShell; `VALIDATION_FAILED` cannot happen with the
   client range check; export errors show `common:errors.<CODE>` (code recovered from the HTTP status).
@@ -56,7 +66,7 @@ Colors come from `--color-chart-*` tokens (both themes).
 | API | `src/features/organizations/api/analyticsApi.ts`, key `organizationKeys.analytics` |
 | Hooks | `src/features/organizations/hooks/useOrgAnalytics.ts` (blocks, spot options, export download) |
 | Components | `src/features/organizations/components/ActivityMap/` (Leaflet in `useActivityMap.ts`), `src/shared/components/Charts/` (BarChart, ColumnChart) |
-| Page | `src/features/organizations/pages/OrgDashboardPage/` (`useOrgDashboardPage.ts`: range, presets, spot) |
+| Page | `src/features/organizations/pages/OrgDashboardPage/` (`useOrgDashboardPage.ts`: range, presets, spot), `OrgReportPage/` (`useOrgReportPage.ts`: year) |
 | Helpers | `src/shared/lib/format.ts` (`formatMonthShort`, `isoDay`, `addDays`) |
 | i18n | `organizations.json` (`dashboard.*`, `products`, `pollutionLevels`, `pollutionTypes`), `common.json` (`charts.*`) |
 
@@ -68,5 +78,6 @@ Colors come from `--color-chart-*` tokens (both themes).
 ## Testing
 
 `OrgDashboardPage.test.tsx` (all blocks, spot and preset filters, range over 2 years, empty period, CSV / GeoJSON
-downloads, chart data table) with the MSW `orgAnalyticsHandlers` (`analyticsDb`); Leaflet is mocked.
+downloads, chart data table), `OrgReportPage.test.tsx` (shares, table, spots, health, year, print, empty,
+paused) with the MSW `orgAnalyticsHandlers` (`analyticsDb`); Leaflet is mocked.
 `format.test.ts` covers the calendar helpers. Run `npm test -- src/features/organizations`.

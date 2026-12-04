@@ -10,6 +10,9 @@ versions follow [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- Advocacy report (023): /org/:slug/report - yearly bathing season vs off-season report (shares,
+  comparison table, months, busiest off-season spots, k-anonymous symptoms, method), year selector and
+  "Print / Save as PDF" with print styles that hide the app chrome (EN / FR).
 - Off-season impact (022): logbook card "Outside the bathing season" - my sessions, hours and share
   logged outside June-September, when official water checks stop (EN / FR).
 - Water-quality signal (021): warning dot on map markers, list and preview for spots with pollution

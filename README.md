@@ -96,6 +96,7 @@ Feature pages: [docs/features/](docs/features/). Release history: [CHANGELOG.md]
 | `/org/:orgSlug/about` | protected | [Organizations](docs/features/organizations.md) | in-progress |
 | `/org/:orgSlug/billing` | protected | [Organization billing](docs/features/billing.md) | in-progress |
 | `/org/:orgSlug/members` | protected | [Organizations](docs/features/organizations.md) | in-progress |
+| `/org/:orgSlug/report` | protected | [Organization dashboard](docs/features/org-analytics.md) | in-progress |
 | `/register` | guest | [Sign in and session](docs/features/auth.md) | released |
 | `/reset-password` | public | [Sign in and session](docs/features/auth.md) | released |
 | `/sessions` | protected | [Surf session logbook](docs/features/sessions.md) | released |
@@ -122,6 +123,7 @@ Authorization is always enforced by the API; guards only shape the experience.
 **Unreleased (merged into dev)**
 
 _Added_
+- Advocacy report (023): /org/:slug/report - yearly bathing season vs off-season report (shares,
 - Off-season impact (022): logbook card "Outside the bathing season" - my sessions, hours and share
 - Water-quality signal (021): warning dot on map markers, list and preview for spots with pollution
 - Accessibility and locales (018): axe-core sweep of every route, token contrast test (light / dark / Sun),

@@ -63,7 +63,7 @@ export function AppShell({ role, userMenu, notice }: IAppShellProps): ReactEleme
   return (
     <div className={sidebarCollapsed ? `${styles.shell} ${styles.collapsed}` : styles.shell}>
       <SkipLink />
-      <aside className={styles.sidebar} aria-label={t(data.sidebarLabelKey)}>
+      <aside className={styles.sidebar} aria-label={t(data.sidebarLabelKey)} data-print="hide">
         <Link to={paths.map} className={styles.brand}>
           <Logo compact={sidebarCollapsed} name={t(data.appNameKey)} />
         </Link>
@@ -95,7 +95,7 @@ export function AppShell({ role, userMenu, notice }: IAppShellProps): ReactEleme
       </aside>
 
       <div className={styles.column}>
-        <header className={styles.topBar}>
+        <header className={styles.topBar} data-print="hide">
           <Link to={paths.map} className={styles.topBrand}>
             <Logo name={t(data.appNameKey)} />
           </Link>
@@ -108,7 +108,7 @@ export function AppShell({ role, userMenu, notice }: IAppShellProps): ReactEleme
         </main>
       </div>
 
-      <nav aria-label={t(data.bottomNavLabelKey)} className={styles.bottomNav}>
+      <nav aria-label={t(data.bottomNavLabelKey)} className={styles.bottomNav} data-print="hide">
         <ul role="list" className={styles.bottomList}>
           {nav.slice(0, 2).map((item) => (
             <li key={item.id}>

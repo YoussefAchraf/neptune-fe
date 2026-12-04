@@ -8,7 +8,7 @@ import { http, HttpResponse } from 'msw';
 import type { JsonBodyType } from 'msw';
 import { authDb } from './authHandlers';
 import { orgDb } from './organizationHandlers';
-import type { IAnalyticsSummary, ICountByKey, IHealthAnalytics, IMonthAggregate, ISpotAggregate } from '@/features/organizations/api/analyticsApi';
+import type { IAdvocacyReport, IAnalyticsSummary, ICountByKey, IHealthAnalytics, IMonthAggregate, ISpotAggregate } from '@/features/organizations/api/analyticsApi';
 
 interface IAnalyticsFixture {
   summary: IAnalyticsSummary;
@@ -17,6 +17,7 @@ interface IAnalyticsFixture {
   products: ICountByKey[];
   pollution: { levels: ICountByKey[]; types: ICountByKey[] };
   health: IHealthAnalytics;
+  advocacy: IAdvocacyReport;
 }
 
 export function makeAnalyticsFixture(): IAnalyticsFixture {
@@ -43,6 +44,26 @@ export function makeAnalyticsFixture(): IAnalyticsFixture {
         { month: '2026-08', suppressed: true },
       ],
     },
+    advocacy: makeAdvocacyReport(2026),
+  };
+}
+
+/** Advocacy report (task 023) for the test organization: 30 sessions in season, 12 outside. */
+export function makeAdvocacyReport(year: number): IAdvocacyReport {
+  const sessions = [1, 2, 0, 3, 1, 6, 8, 10, 6, 2, 2, 1];
+  return {
+    year,
+    organization: { name: 'Surfrider Test', slug: 'surfrider' },
+    regions: [{ countryCode: 'FR', adminAreaCode: '64' }],
+    bathingSeason: { firstMonth: 6, lastMonth: 9 },
+    minGroupSize: 5,
+    inSeason: { sessions: 30, exposureMinutes: 2700, contributors: 8, pollutionReports: 4, types: { debris: 3, chemical: 1, bacteriological: 0 } },
+    offSeason: { sessions: 12, exposureMinutes: 900, contributors: 4, pollutionReports: 6, types: { debris: 4, chemical: 1, bacteriological: 2 } },
+    offSeasonShare: { sessions: 0.286, exposure: 0.25, pollutionReports: 0.6 },
+    months: sessions.map((count, index) => ({ month: `${year}-${String(index + 1).padStart(2, '0')}`, inSeason: index >= 5 && index <= 8, sessions: count, exposureMinutes: count * 90, pollutionReports: 0 })),
+    topOffSeasonSpots: [{ name: 'Grande Plage', city: 'Biarritz', countryCode: 'FR', sessions: 7, exposureMinutes: 540, pollutionReports: 5 }],
+    health: { inSeason: { suppressed: false, reports: 10, otitis: 2, gastroenteritis: 1, skinIrritation: 0, none: 7 }, offSeason: { suppressed: true } },
+    generatedAt: `${year}-12-04T10:00:00.000Z`,
   };
 }
 
@@ -69,6 +90,7 @@ const BODIES: Record<string, (fixture: IAnalyticsFixture) => JsonBodyType> = {
   products: (fixture) => ({ items: fixture.products }),
   pollution: (fixture) => fixture.pollution,
   health: (fixture) => fixture.health,
+  advocacy: (fixture) => ({ report: fixture.advocacy }),
 };
 
 export const orgAnalyticsHandlers = [

@@ -35,6 +35,7 @@ export const routePatterns = {
   organizationMembers: '/org/:orgSlug/members',
   organizationAbout: '/org/:orgSlug/about',
   organizationBilling: '/org/:orgSlug/billing',
+  organizationReport: '/org/:orgSlug/report',
 } as const;
 
 export const pathTo = {
@@ -48,4 +49,5 @@ export const pathTo = {
   organizationMembers: (slug: string): string => `/org/${encodeURIComponent(slug)}/members`,
   organizationAbout: (slug: string): string => `/org/${encodeURIComponent(slug)}/about`,
   organizationBilling: (slug: string): string => `/org/${encodeURIComponent(slug)}/billing`,
+  organizationReport: (slug: string): string => `/org/${encodeURIComponent(slug)}/report`,
 };
