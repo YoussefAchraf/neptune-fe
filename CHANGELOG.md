@@ -9,6 +9,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-04
+
 ### Fixed
 - Permissions-Policy allows geolocation for the site itself, so the map "locate me" button works (019).
 

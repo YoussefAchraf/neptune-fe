@@ -95,27 +95,10 @@ Authorization is always enforced by the API; guards only shape the experience.
 <!-- AUTO-GENERATED:CHANGES:START -->
 <!-- Do not edit by hand: written by `npm run docs:readme` from docs/. -->
 
-**Unreleased (merged into dev)**
+**0.2.1 - 2026-12-04**
 
 _Fixed_
 - Permissions-Policy allows geolocation for the site itself, so the map "locate me" button works (019).
-
-**0.2.0 - 2026-12-04**
-
-_Added_
-- New design system and app shell (019): tokens v2 (light, dark, Sun mode, contrast-tested), motion, shared components, responsive sidebar / bottom nav, toasts, theme and language preferences.
-- Account (003, 004): register, email verification, forgot / reset password, account page (profile, security, preferences). See docs/features/auth.md.
-- Spot map and forecasts (005, 007): clustered Leaflet map, list and search, spot preview, spot page with now / 24 h / 7 days forecast. See docs/features/spots.md.
-- Surf session logbook (008): log, list by month, detail and edit. See docs/features/sessions.md.
-- Admin data exports (008): CSV of pseudonymized sessions for super admins. See docs/features/admin.md.
-_Changed_
-- After sign-in the default destination is the map.
-_Fixed_
-- Forecast daily min / max no longer returns NaN.
-_Removed_
-- The hello reference feature.
-_Security_
-- CSP img-src allows the OpenStreetMap tile server.
 
 <!-- AUTO-GENERATED:CHANGES:END -->
 
