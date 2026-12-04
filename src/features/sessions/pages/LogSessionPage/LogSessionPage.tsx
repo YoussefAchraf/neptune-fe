@@ -79,6 +79,9 @@ export default function LogSessionPage(): ReactElement {
             >
               {t(data.anotherKey)}
             </Button>
+            <ButtonLink to={paths.logbook} variant="secondary" icon="activity" fullWidth>
+              {t(data.logbookKey)}
+            </ButtonLink>
             <ButtonLink to={paths.map} variant="ghost" fullWidth>
               {t(data.mapKey)}
             </ButtonLink>

@@ -91,7 +91,8 @@
     "successText": "{{duration}} dans l'eau. Merci pour votre contribution !",
     "view": "Voir la session",
     "another": "En enregistrer une autre",
-    "backToMap": "Retour à la carte"
+    "backToMap": "Retour à la carte",
+    "logbook": "Voir mon carnet"
   },
   "edit": {
     "title": "Modifier la session",
@@ -141,5 +142,29 @@
       "decode": "Impossible de lire cette image.",
       "tooLarge": "Cette image reste trop lourde après compression."
     }
+  },
+  "logbook": {
+    "title": "Mon carnet",
+    "description": "Votre surf en un coup d'œil : chaque session enregistrée aide aussi à protéger le littoral.",
+    "statsLabel": "Mes chiffres",
+    "stats": {
+      "sessions": "Sessions",
+      "hours": "Heures à l'eau",
+      "spots": "Spots surfés",
+      "pollution": "Signalements de pollution"
+    },
+    "favorite": "Spot favori :",
+    "since": "Carnet commencé le {{date}}",
+    "thisMonth_one": "{{count}} session ce mois-ci",
+    "thisMonth_other": "{{count}} sessions ce mois-ci",
+    "monthsTitle": "Sessions par mois",
+    "monthsText": "Les 12 derniers mois (mois UTC).",
+    "month": "Mois",
+    "monthValue_one": "{{count}} session, {{hours}} h",
+    "monthValue_other": "{{count}} sessions, {{hours}} h",
+    "recentTitle": "Dernières sessions",
+    "all": "Toutes mes sessions",
+    "pollutionHint_one": "Vous avez signalé une pollution : le signalement est transmis aux modérateurs de la région et, anonymisé, aux associations de protection du littoral.",
+    "pollutionHint_other": "Vous avez signalé {{count}} pollutions : ces signalements sont transmis aux modérateurs de la région et, anonymisés, aux associations de protection du littoral."
   }
 }

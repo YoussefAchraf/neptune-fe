@@ -1,0 +1,25 @@
+{
+  "titleKey": "sessions:logbook.title",
+  "descriptionKey": "sessions:logbook.description",
+  "newKey": "sessions:list.new",
+  "emptyTitleKey": "sessions:list.emptyTitle",
+  "emptyTextKey": "sessions:list.emptyText",
+  "statsLabelKey": "sessions:logbook.statsLabel",
+  "stats": {
+    "sessionsKey": "sessions:logbook.stats.sessions",
+    "hoursKey": "sessions:logbook.stats.hours",
+    "spotsKey": "sessions:logbook.stats.spots",
+    "pollutionKey": "sessions:logbook.stats.pollution"
+  },
+  "favoriteKey": "sessions:logbook.favorite",
+  "sinceKey": "sessions:logbook.since",
+  "thisMonthKey": "sessions:logbook.thisMonth",
+  "monthsTitleKey": "sessions:logbook.monthsTitle",
+  "monthsTextKey": "sessions:logbook.monthsText",
+  "monthKey": "sessions:logbook.month",
+  "sessionsHeaderKey": "sessions:logbook.stats.sessions",
+  "monthValueKey": "sessions:logbook.monthValue",
+  "recentTitleKey": "sessions:logbook.recentTitle",
+  "allKey": "sessions:logbook.all",
+  "pollutionHintKey": "sessions:logbook.pollutionHint"
+}

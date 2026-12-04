@@ -16,6 +16,7 @@ export const paths = {
   accountDeleted: '/account-deleted',
   sessions: '/sessions',
   newSession: '/sessions/new',
+  logbook: '/logbook',
   account: '/account',
   checkIn: '/check-in',
   admin: '/admin',

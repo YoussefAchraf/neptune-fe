@@ -47,7 +47,8 @@
     "organizations": "Organizations",
     "logSession": "Log session",
     "moderation": "Moderation",
-    "moderators": "Moderators"
+    "moderators": "Moderators",
+    "logbook": "Logbook"
   },
   "footer": {
     "tagline": "Surf forecasts, a 45-second session logbook and anonymized water-quality data for coastal protection.",

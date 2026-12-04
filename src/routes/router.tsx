@@ -74,6 +74,7 @@ export const routes: RouteObject[] = [
           },
           { path: paths.checkIn, ...page(() => import('@/features/health/pages/CheckInPage/CheckInPage')) },
           { path: paths.sessions, ...page(() => import('@/features/sessions/pages/MySessionsPage/MySessionsPage')) },
+          { path: paths.logbook, ...page(() => import('@/features/sessions/pages/LogbookPage/LogbookPage')) },
           { path: paths.newSession, ...page(() => import('@/features/sessions/pages/LogSessionPage/LogSessionPage')) },
           { path: routePatterns.session, ...page(() => import('@/features/sessions/pages/SessionDetailPage/SessionDetailPage')) },
           { path: routePatterns.editSession, ...page(() => import('@/features/sessions/pages/EditSessionPage/EditSessionPage')) },

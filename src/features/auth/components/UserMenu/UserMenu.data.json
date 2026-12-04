@@ -10,5 +10,6 @@
     "moderator": "auth:roles.moderator",
     "super_admin": "auth:roles.super_admin"
   },
-  "organizationKey": "auth:menu.organization"
+  "organizationKey": "auth:menu.organization",
+  "logbookKey": "auth:menu.logbook"
 }

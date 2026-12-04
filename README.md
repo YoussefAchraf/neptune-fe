@@ -60,6 +60,7 @@ list read back from it - the proof that the whole chain is configured.
 | [Surf session logbook](docs/features/sessions.md) | released | 0.2.0 | Log a surf session in under a minute (spot, times, crowd, products, visible pollution, notes), list my sessions by month, read and edit one. |
 | [Wake-up splash (server gate)](docs/features/server-status.md) | released | 0.1.0 | An animated splash says the server is waking up; the app appears only when the backend and its database are ready. |
 | [Health check-ins](docs/features/health.md) | in-progress | - | Opt in to health check-ins (explicit, versioned consent), then say after each session whether you had otitis, gastroenteritis or skin irritation; withdraw at any time. |
+| [My logbook](docs/features/logbook.md) | in-progress | - | A signed-in surfer sees their own totals (sessions, hours in the water, spots, pollution reports), favourite spot, sessions per month over 12 months and the latest sessions - motivation to keep logging. |
 | [Organization billing](docs/features/billing.md) | in-progress | - | Organization admins choose the pro or enterprise plan and leave for the payment provider's checkout, then manage billing in its portal; members see plan, status, seats and regions. |
 | [Organization dashboard](docs/features/org-analytics.md) | in-progress | - | Organization members read anonymized aggregates of the sessions in their regions (key numbers, crowd, activity map, sessions per month, products, pollution, health check-ins) and download CSV / GeoJSON exports. |
 | [Organizations](docs/features/organizations.md) | in-progress | - | Associations and customers get an organization space - overview, members with roles, email invites with seat limits; super admins create organizations and set their plan and regions. |
@@ -87,6 +88,7 @@ Feature pages: [docs/features/](docs/features/). Release history: [CHANGELOG.md]
 | `/admin/organizations` | role:super_admin | [Organizations](docs/features/organizations.md) | in-progress |
 | `/check-in` | protected | [Health check-ins](docs/features/health.md) | in-progress |
 | `/forgot-password` | guest | [Sign in and session](docs/features/auth.md) | released |
+| `/logbook` | protected | [My logbook](docs/features/logbook.md) | in-progress |
 | `/map` | public | [Spot map and forecasts](docs/features/spots.md) | released |
 | `/org-invite` | protected | [Organizations](docs/features/organizations.md) | in-progress |
 | `/org/:orgSlug` | protected | [Organization dashboard](docs/features/org-analytics.md) | in-progress |
@@ -120,6 +122,7 @@ Authorization is always enforced by the API; guards only shape the experience.
 **Unreleased (merged into dev)**
 
 _Added_
+- Logbook (016): /logbook page - my totals, favourite spot, sessions per month (12 months) and latest
 - Pollution photos (015): up to 3 photos per session, compressed in the browser (1280 px WebP / JPEG,
 - Moderation (014): Suggest a spot from the map (dialog, pick on the map, my suggestions with status);
 - Health check-ins (009): explicit, versioned consent (Account > Health and /check-in), one check-in per

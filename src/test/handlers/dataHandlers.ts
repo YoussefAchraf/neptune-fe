@@ -48,6 +48,26 @@ export const dataHandlers = [
     return HttpResponse.json({ items: TEST_SPOT.name.toLowerCase().includes(q) ? [TEST_SPOT] : [], truncated: false });
   }),
   http.get('/api/v1/spots/:spotId', ({ params }) => (params['spotId'] === TEST_SPOT.id ? HttpResponse.json({ spot: TEST_SPOT }) : notFound())),
+  http.get('/api/v1/surf-sessions/mine/summary', () => {
+    const sessions = [...dataDb.sessions].reverse();
+    const now = new Date();
+    const byMonth = Array.from({ length: 12 }, (_, index) => {
+      const day = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 11 + index, 1));
+      const month = day.toISOString().slice(0, 7);
+      const inMonth = sessions.filter((session) => session.startedAt.startsWith(month));
+      return { month, sessions: inMonth.length, minutes: inMonth.reduce((sum, session) => sum + session.durationMinutes, 0) };
+    });
+    return HttpResponse.json({ summary: {
+      sessions: sessions.length,
+      minutes: sessions.reduce((sum, session) => sum + session.durationMinutes, 0),
+      spots: new Set(sessions.map((session) => session.spotId)).size,
+      pollutionReports: sessions.filter((session) => session.pollutionLevel !== 'none').length,
+      firstSessionAt: sessions[sessions.length - 1]?.startedAt ?? null,
+      byMonth,
+      favoriteSpot: sessions.length ? { id: TEST_SPOT.id, name: TEST_SPOT.name, sessions: sessions.length } : null,
+      recent: sessions.slice(0, 5),
+    } });
+  }),
   http.get('/api/v1/surf-sessions/mine', () => HttpResponse.json({ items: [...dataDb.sessions].reverse(), nextCursor: null })),
   http.get('/api/v1/surf-sessions/:id', ({ params }) => {
     const found = dataDb.sessions.find((session) => session.id === params['id']);
