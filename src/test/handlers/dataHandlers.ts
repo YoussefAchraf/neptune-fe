@@ -66,11 +66,14 @@ export const dataHandlers = [
       const inMonth = sessions.filter((session) => session.startedAt.startsWith(month));
       return { month, sessions: inMonth.length, minutes: inMonth.reduce((sum, session) => sum + session.durationMinutes, 0) };
     });
+    const offSeason = sessions.filter((session) => { const month = new Date(session.startedAt).getUTCMonth() + 1; return month < 6 || month > 9; });
     return HttpResponse.json({ summary: {
       sessions: sessions.length,
       minutes: sessions.reduce((sum, session) => sum + session.durationMinutes, 0),
       spots: new Set(sessions.map((session) => session.spotId)).size,
       pollutionReports: sessions.filter((session) => session.pollutionLevel !== 'none').length,
+      offSeasonSessions: offSeason.length,
+      offSeasonMinutes: offSeason.reduce((sum, session) => sum + session.durationMinutes, 0),
       firstSessionAt: sessions[sessions.length - 1]?.startedAt ?? null,
       byMonth,
       favoriteSpot: sessions.length ? { id: TEST_SPOT.id, name: TEST_SPOT.name, sessions: sessions.length } : null,

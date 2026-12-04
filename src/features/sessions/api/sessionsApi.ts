@@ -55,6 +55,9 @@ export interface ILogbookSummary {
   minutes: number;
   spots: number;
   pollutionReports: number;
+  /** Sessions / minutes started outside the bathing season, UTC months 6-9 (task 022, surf-sessions.yaml 1.2.0). */
+  offSeasonSessions: number;
+  offSeasonMinutes: number;
   firstSessionAt: string | null;
   byMonth: { month: string; sessions: number; minutes: number }[];
   favoriteSpot: { id: string; name: string; sessions: number } | null;

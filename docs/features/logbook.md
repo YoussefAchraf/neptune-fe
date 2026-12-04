@@ -3,7 +3,7 @@ feature: logbook
 title: My logbook
 status: in-progress
 since: -
-task: 016
+task: 016, 022
 summary: A signed-in surfer sees their own totals (sessions, hours in the water, spots, pollution reports), favourite spot, sessions per month over 12 months and the latest sessions - motivation to keep logging.
 routes: /logbook [protected]
 ---
@@ -16,9 +16,13 @@ The brief asks to motivate surfers before and after each session. `/logbook` sho
 only (no ranking, no other user). Linked from the app navigation (desktop sidebar), the account menu (all
 screens) and the "Session logged" sheet ("See my logbook").
 
+Off-season impact (022): a card "Outside the bathing season" shows the sessions, hours and share of my
+sessions started outside June-September (UTC months; the Europe-wide bathing season under Directive
+2006/7/EC), when official water checks stop - the data Surfrider needs most.
+
 ## Contract
 
-- `GET /v1/surf-sessions/mine/summary` - `contracts/openapi/surf-sessions.yaml` 1.1.0.
+- `GET /v1/surf-sessions/mine/summary` - `contracts/openapi/surf-sessions.yaml` 1.2.0 (`offSeasonSessions`, `offSeasonMinutes`).
 
 ## How it works
 

@@ -58,3 +58,13 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+.offSeason {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.impact {
+  margin: 0;
+  font-size: var(--font-size-300);
+}

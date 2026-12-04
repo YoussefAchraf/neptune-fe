@@ -122,6 +122,7 @@ Authorization is always enforced by the API; guards only shape the experience.
 **Unreleased (merged into dev)**
 
 _Added_
+- Off-season impact (022): logbook card "Outside the bathing season" - my sessions, hours and share
 - Water-quality signal (021): warning dot on map markers, list and preview for spots with pollution
 - Accessibility and locales (018): axe-core sweep of every route, token contrast test (light / dark / Sun),
 - Logger draft (017, ADR 0009): the session logger keeps its values on this device per user (debounced),

@@ -21,5 +21,14 @@
   "monthValueKey": "sessions:logbook.monthValue",
   "recentTitleKey": "sessions:logbook.recentTitle",
   "allKey": "sessions:logbook.all",
-  "pollutionHintKey": "sessions:logbook.pollutionHint"
+  "pollutionHintKey": "sessions:logbook.pollutionHint",
+  "offSeason": {
+    "titleKey": "sessions:logbook.offSeason.title",
+    "descriptionKey": "sessions:logbook.offSeason.description",
+    "impactKey": "sessions:logbook.offSeason.impact",
+    "noneKey": "sessions:logbook.offSeason.none",
+    "sessionsKey": "sessions:logbook.offSeason.sessions",
+    "hoursKey": "sessions:logbook.offSeason.hours",
+    "shareKey": "sessions:logbook.offSeason.share"
+  }
 }
