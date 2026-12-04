@@ -92,7 +92,11 @@
     "view": "View session",
     "another": "Log another",
     "backToMap": "Back to map",
-    "logbook": "See my logbook"
+    "logbook": "See my logbook",
+    "draftRestored": "Draft restored",
+    "draftRestoredText": "Saved on this device at {{time}}. Nothing is sent until you press \"Save session\".",
+    "draftDiscard": "Discard draft",
+    "draftSaved": "Draft saved on this device - it stays here until you save the session or sign out."
   },
   "edit": {
     "title": "Edit session",

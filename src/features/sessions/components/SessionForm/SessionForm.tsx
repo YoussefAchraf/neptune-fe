@@ -31,13 +31,15 @@ export interface ISessionFormProps {
   initial: SessionFormValues;
   onValid: (values: SessionFormValues) => Promise<void>;
   serverError: ApiError | null;
+  /** Called after every user change (logger draft). */
+  onChange?: (values: SessionFormValues) => void;
   submitLabel: string;
   secondary?: ReactNode;
 }
 
-export function SessionForm({ initial, onValid, serverError, submitLabel, secondary }: ISessionFormProps): ReactElement {
+export function SessionForm({ initial, onValid, serverError, submitLabel, secondary, onChange }: ISessionFormProps): ReactElement {
   const { t } = useTranslation();
-  const state = useSessionForm(initial, onValid, serverError);
+  const state = useSessionForm(initial, onValid, serverError, onChange);
   const { form } = state;
   const errors = form.formState.errors;
   const err = (key: string | undefined): string | undefined => (key ? t(key) : undefined);

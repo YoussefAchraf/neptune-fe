@@ -122,6 +122,7 @@ Authorization is always enforced by the API; guards only shape the experience.
 **Unreleased (merged into dev)**
 
 _Added_
+- Logger draft (017, ADR 0009): the session logger keeps its values on this device per user (debounced),
 - Logbook (016): /logbook page - my totals, favourite spot, sessions per month (12 months) and latest
 - Pollution photos (015): up to 3 photos per session, compressed in the browser (1280 px WebP / JPEG,
 - Moderation (014): Suggest a spot from the map (dialog, pick on the map, my suggestions with status);
