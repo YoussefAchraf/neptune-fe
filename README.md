@@ -122,6 +122,10 @@ Authorization is always enforced by the API; guards only shape the experience.
 
 **Unreleased (merged into dev)**
 
+_Changed_
+- Responsive layout (024): public pages (spot detail, 404) sit in a centred column with side gutters;
+- Shells (018): AuthShell tools bar is a header landmark; AppShell sidebar and bottom bar have distinct labels.
+- Organization overview (011) moved to /org/:orgSlug/about; the dashboard is the organization home.
 _Added_
 - Advocacy report (023): /org/:slug/report - yearly bathing season vs off-season report (shares,
 - Off-season impact (022): logbook card "Outside the bathing season" - my sessions, hours and share
@@ -136,9 +140,6 @@ _Added_
 - Organization dashboard (011): /org/:orgSlug shows key numbers, average crowd, an activity map with its spot
 - Organization billing (012): /org/:orgSlug/billing with plan, status, seats and regions, offers and checkout
 - Your data (013): Account > Your data downloads the GDPR export and deletes the account (password + typed
-_Changed_
-- Shells (018): AuthShell tools bar is a header landmark; AppShell sidebar and bottom bar have distinct labels.
-- Organization overview (011) moved to /org/:orgSlug/about; the dashboard is the organization home.
 
 **0.3.0 - 2026-12-04**
 
