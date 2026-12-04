@@ -1,0 +1,38 @@
+{
+  "launcher": {
+    "open": "Open the Neptune assistant",
+    "short": "Ask Neptune"
+  },
+  "panel": {
+    "title": "Neptune Assistant",
+    "subtitle": "Spots, forecasts and your sessions",
+    "close": "Close the assistant",
+    "newChat": "Start a new conversation",
+    "thinking": "The assistant is writing an answer",
+    "logLabel": "Conversation with the assistant"
+  },
+  "welcome": {
+    "title": "Hi, how can I help?",
+    "text": "Ask me about a spot's forecast, Neptune's surf spots, or get a report on your own sessions: time in the water, favourite spots, pollution you reported.",
+    "guest": "Ask me about a spot's forecast, Neptune's surf spots or how Neptune works. Sign in to get reports on your own sessions.",
+    "suggestionsLabel": "Try asking"
+  },
+  "suggestions": {
+    "forecast": "What are the conditions at Hossegor tomorrow morning?",
+    "reefs": "Which spots are reef breaks?",
+    "free": "Is Neptune free, and who sees my data?",
+    "privacy": "How does Neptune help protect the coast?",
+    "report": "Give me a report of my sessions",
+    "pollution": "Where did I report pollution?",
+    "logHow": "How do I log a session?"
+  },
+  "input": {
+    "label": "Your question",
+    "placeholder": "Ask about a spot, a forecast or your sessions...",
+    "send": "Send",
+    "counter_one": "{{count}} character left",
+    "counter_other": "{{count}} characters left",
+    "disclaimer": "Answers only cover Neptune and can contain mistakes. Do not share health details."
+  },
+  "retry": "Retry"
+}

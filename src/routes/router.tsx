@@ -3,7 +3,8 @@
  * ROLE     The route tree: ServerGate -> shell -> lazily loaded pages (one JS chunk per page). ServerGate shows
  *          the wake-up splash until the backend and its database are ready (free hosting sleeps).
  *          Shells (UI-DESIGN 3.2): AdaptiveShell for public pages (landing, map, spot), AuthShell for the
- *          account flows, MemberShell (signed in) for sessions, account and admin.
+ *          account flows, MemberShell (signed in) for sessions, account and admin. The assistant launcher
+ *          (features/assistant) floats over every route once the backend is ready.
  * TRACKING Read this file (with app/App.tsx) to see every screen and how it is reached.
  */
 import type { RouteObject } from 'react-router-dom';
@@ -12,6 +13,7 @@ import { paths, routePatterns } from './paths';
 import { RouteError } from './RouteError';
 import { GuestRoute } from './RouteGuards';
 import { AdaptiveShell, AdminOnly, HomeSwitch, MemberShell } from './Shells';
+import { AssistantLauncher } from '@/features/assistant/components/AssistantLauncher/AssistantLauncher';
 import { ServerGate } from '@/features/server-status/components/ServerGate/ServerGate';
 import NotFoundPage from '@/features/system/pages/NotFoundPage/NotFoundPage';
 import { AuthShell } from '@/layouts/AuthShell/AuthShell';
@@ -25,6 +27,7 @@ export const routes: RouteObject[] = [
     element: (
       <ServerGate>
         <Outlet />
+        <AssistantLauncher />
       </ServerGate>
     ),
     errorElement: <RouteError />,

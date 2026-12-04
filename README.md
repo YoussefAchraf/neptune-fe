@@ -53,6 +53,7 @@ list read back from it - the proof that the whole chain is configured.
 | Feature | Status | Since | Summary |
 |---|---|---|---|
 | [Data exports](docs/features/admin.md) | released | 0.2.0 | Super admins download pseudonymized surf sessions as CSV for a date range of up to 366 days. |
+| [In-app assistant](docs/features/assistant.md) | released | 0.3.0 | Floating "Ask Neptune" bubble on every screen that opens a chat about spots, forecasts and the user's own sessions. |
 | [Neptune home](docs/features/home.md) | released | 0.1.0 | The landing page - product overview, key figures, features, how it works (#how), offer for organizations (#organizations), trust, FAQ. |
 | [Sign in and session](docs/features/auth.md) | released | 0.1.0 | Account creation with email verification, sign-in, password reset, a profile and security page, and a session that survives reloads and silently renews. |
 | [Spot map and forecasts](docs/features/spots.md) | released | 0.2.0 | Browse surf spots on a clustered map or a searchable list, open a spot preview, and read its marine forecast (now, 24 hours, 7 days). |
@@ -95,10 +96,12 @@ Authorization is always enforced by the API; guards only shape the experience.
 <!-- AUTO-GENERATED:CHANGES:START -->
 <!-- Do not edit by hand: written by `npm run docs:readme` from docs/. -->
 
-**0.2.2 - 2026-12-04**
+**0.3.0 - 2026-12-04**
 
 _Added_
-- Landing page content (019): product overview, key figures, features, audiences, "How it works" (#how),
+- In-app assistant (020): floating "Ask Neptune" bubble opening a chat panel (suggested questions, typed-out
+_Fixed_
+- ServerGate tests observe the "waking" phase with a longer slow threshold (flaky under load).
 
 <!-- AUTO-GENERATED:CHANGES:END -->
 
