@@ -10,6 +10,7 @@ import { accountApi } from '../api/accountApi';
 import type { IChangePasswordRequest, IRegisterRequest, IUpdateProfileRequest, Locale } from '../api/accountApi';
 import { authKeys } from '../api/authQueries';
 import type { ApiError } from '@/shared/lib/apiError';
+import { clearSessionDrafts } from '@/shared/lib/sessionDraftStorage';
 import type { ICurrentUser } from '@/shared/types/user';
 
 export function useRegister(): UseMutationResult<void, ApiError, IRegisterRequest> {
@@ -36,7 +37,10 @@ export function useConfirmPasswordReset(): UseMutationResult<void, ApiError, { t
   const queryClient = useQueryClient();
   return useMutation<void, ApiError, { token: string; newPassword: string }>({
     mutationFn: ({ token, newPassword }) => accountApi.confirmPasswordReset(token, newPassword),
-    onSuccess: () => queryClient.setQueryData(authKeys.me(), null),
+    onSuccess: () => {
+      clearSessionDrafts();
+      queryClient.setQueryData(authKeys.me(), null);
+    },
   });
 }
 
@@ -75,6 +79,7 @@ export function useDeleteAccount(): UseMutationResult<void, ApiError, string> {
   return useMutation<void, ApiError, string>({
     mutationFn: (password) => accountApi.requestDeletion(password),
     onSuccess: () => {
+      clearSessionDrafts();
       queryClient.setQueryData(authKeys.me(), null);
       queryClient.removeQueries({ type: 'inactive' });
     },

@@ -29,3 +29,9 @@
   margin: 0;
   font-size: var(--font-size-300);
 }
+
+.draftHint {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-200);
+}

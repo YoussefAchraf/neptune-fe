@@ -2,6 +2,7 @@
  * LAYER    features/<name>/components/<Thing>/use<Thing>.ts  (component LOGIC)
  * ROLE     Session form state: react-hook-form + zod, the spot combobox (search >= 2 chars, selected spot
  *          shown by name), live duration, crowd summary, and server 422 field errors mapped inline.
+ *          onChange (optional) receives the values after every user change (logger draft, ADR 0009).
  */
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useEffect, useState } from 'react';
@@ -30,13 +31,21 @@ export interface ISessionFormState {
   errorCount: number;
 }
 
-export function useSessionForm(initial: SessionFormValues, onValid: (values: SessionFormValues) => Promise<void>, serverError: ApiError | null): ISessionFormState {
+export function useSessionForm(initial: SessionFormValues, onValid: (values: SessionFormValues) => Promise<void>, serverError: ApiError | null, onChange?: (values: SessionFormValues) => void): ISessionFormState {
   const form = useForm<SessionFormValues>({ resolver: zodResolver(sessionSchema), defaultValues: initial, mode: 'onTouched' });
   const [query, setQuery] = useState('');
   const spotId = form.watch('spotId');
   const spot = useSessionSpot(spotId);
   const search = useSessionSpotSearch(query);
   const values = form.watch();
+
+  useEffect(() => {
+    if (!onChange) return undefined;
+    const subscription = form.watch((_values, { name }) => {
+      if (name) onChange(form.getValues());
+    });
+    return () => subscription.unsubscribe();
+  }, [form, onChange]);
 
   useEffect(() => {
     if (spot.data && query === '') setQuery(spot.data.name);

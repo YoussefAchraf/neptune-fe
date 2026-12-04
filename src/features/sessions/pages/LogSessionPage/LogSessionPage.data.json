@@ -9,5 +9,9 @@
   "anotherKey": "sessions:log.another",
   "mapKey": "sessions:log.backToMap",
   "photosKey": "sessions:photos.title",
-  "logbookKey": "sessions:log.logbook"
+  "logbookKey": "sessions:log.logbook",
+  "draftRestoredKey": "sessions:log.draftRestored",
+  "draftRestoredTextKey": "sessions:log.draftRestoredText",
+  "draftDiscardKey": "sessions:log.draftDiscard",
+  "draftSavedKey": "sessions:log.draftSaved"
 }

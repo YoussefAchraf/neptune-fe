@@ -10,6 +10,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- Logger draft (017, ADR 0009): the session logger keeps its values on this device per user (debounced),
+  restores them with a notice and a Discard action, submits only manually; cleared on success and logout.
 - Logbook (016): /logbook page - my totals, favourite spot, sessions per month (12 months) and latest
   sessions; linked from the navigation, the account menu and the "Session logged" sheet (EN / FR).
 - Pollution photos (015): up to 3 photos per session, compressed in the browser (1280 px WebP / JPEG,

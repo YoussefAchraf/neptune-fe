@@ -92,7 +92,11 @@
     "view": "Voir la session",
     "another": "En enregistrer une autre",
     "backToMap": "Retour à la carte",
-    "logbook": "Voir mon carnet"
+    "logbook": "Voir mon carnet",
+    "draftRestored": "Brouillon restauré",
+    "draftRestoredText": "Enregistré sur cet appareil à {{time}}. Rien n'est envoyé tant que vous n'appuyez pas sur « Enregistrer la session ».",
+    "draftDiscard": "Supprimer le brouillon",
+    "draftSaved": "Brouillon enregistré sur cet appareil : il y reste jusqu'à l'enregistrement de la session ou la déconnexion."
   },
   "edit": {
     "title": "Modifier la session",
