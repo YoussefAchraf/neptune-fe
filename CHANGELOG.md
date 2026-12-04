@@ -9,6 +9,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-04
+
 ### Added
 - In-app assistant (020): floating "Ask Neptune" bubble opening a chat panel (suggested questions, typed-out
   answers, spot chips, page links, errors with retry), shown when the backend reports it enabled (EN / FR).
