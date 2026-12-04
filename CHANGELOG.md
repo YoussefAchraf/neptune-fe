@@ -10,6 +10,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- Off-season impact (022): logbook card "Outside the bathing season" - my sessions, hours and share
+  logged outside June-September, when official water checks stop (EN / FR).
 - Water-quality signal (021): warning dot on map markers, list and preview for spots with pollution
   reports in the last 72 h; "Water quality signal" card on the spot page (30-day reports by type,
   k-anonymous symptom shares when health is on, official-results disclaimer) (EN / FR).

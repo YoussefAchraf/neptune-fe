@@ -169,6 +169,16 @@
     "recentTitle": "Dernières sessions",
     "all": "Toutes mes sessions",
     "pollutionHint_one": "Vous avez signalé une pollution : le signalement est transmis aux modérateurs de la région et, anonymisé, aux associations de protection du littoral.",
-    "pollutionHint_other": "Vous avez signalé {{count}} pollutions : ces signalements sont transmis aux modérateurs de la région et, anonymisés, aux associations de protection du littoral."
+    "pollutionHint_other": "Vous avez signalé {{count}} pollutions : ces signalements sont transmis aux modérateurs de la région et, anonymisés, aux associations de protection du littoral.",
+    "offSeason": {
+      "title": "Hors saison de baignade",
+      "description": "Les contrôles officiels de l'eau n'ont lieu que de juin à septembre. Ce que vous notez le reste de l'année comble ce manque.",
+      "impact_one": "Vous avez noté {{count}} session et {{hours}} h dans l'eau hors saison de baignade - des données qu'aucun suivi officiel ne collecte.",
+      "impact_other": "Vous avez noté {{count}} sessions et {{hours}} h dans l'eau hors saison de baignade - des données qu'aucun suivi officiel ne collecte.",
+      "none": "Toutes vos sessions ont eu lieu pendant la saison de baignade (juin à septembre). Les sessions d'octobre à mai sont celles que personne d'autre n'enregistre.",
+      "sessions": "Sessions hors saison",
+      "hours": "Heures hors saison",
+      "share": "Part de mes sessions"
+    }
   }
 }

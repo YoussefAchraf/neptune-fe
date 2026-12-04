@@ -2,7 +2,8 @@
  * LAYER    features/<name>/pages/<Thing>Page
  * ROLE     My logbook (task 016, brief: motivate surfers): my totals (sessions, hours in the water, spots,
  *          pollution reports), favourite spot, sessions per month over the last 12 months and the 5 latest
- *          sessions. Only the caller's own data. Behind MemberShell.
+ *          sessions; the off-season impact (task 022): what I logged outside the official bathing season,
+ *          when beaches are not monitored. Only the caller's own data. Behind MemberShell.
  */
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -14,11 +15,12 @@ import { paths } from '@/routes/paths';
 import { ButtonLink } from '@/shared/components/Button/Button';
 import { Card, SectionCard } from '@/shared/components/Card/Card';
 import { ColumnChart } from '@/shared/components/Charts/Charts';
+import { KeyValueList } from '@/shared/components/KeyValueList/KeyValueList';
 import { PageHeader } from '@/shared/components/PageHeader/PageHeader';
 import { Skeleton } from '@/shared/components/Skeleton/Skeleton';
 import { EmptyState, ErrorState } from '@/shared/components/States/States';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
-import { formatDate } from '@/shared/lib/format';
+import { formatDate, formatNumber } from '@/shared/lib/format';
 
 export default function LogbookPage(): ReactElement {
   const { t } = useTranslation();
@@ -68,6 +70,21 @@ export default function LogbookPage(): ReactElement {
             {summary.firstSessionAt ? <li>{t(data.sinceKey, { date: formatDate(summary.firstSessionAt, locale) })}</li> : null}
           </ul>
           {summary.pollutionReports > 0 ? <p className={styles.statLabel}>{t(data.pollutionHintKey, { count: summary.pollutionReports })}</p> : null}
+          <SectionCard id="off-season" title={t(data.offSeason.titleKey)} description={t(data.offSeason.descriptionKey)}>
+            <div className={styles.offSeason}>
+              <p className={styles.impact}>{view.offSeason.sessions > 0 ? t(data.offSeason.impactKey, { count: view.offSeason.sessions, hours: view.offSeason.hours }) : t(data.offSeason.noneKey)}</p>
+              {view.offSeason.sessions > 0 ? (
+                <KeyValueList
+                  columns={3}
+                  items={[
+                    { id: 'sessions', label: t(data.offSeason.sessionsKey), value: formatNumber(view.offSeason.sessions, locale, 0), icon: 'sessions' },
+                    { id: 'hours', label: t(data.offSeason.hoursKey), value: view.offSeason.hours, icon: 'duration' },
+                    { id: 'share', label: t(data.offSeason.shareKey), value: `${view.offSeason.share} %`, icon: 'calendar' },
+                  ]}
+                />
+              ) : null}
+            </div>
+          </SectionCard>
           <SectionCard title={t(data.monthsTitleKey)} description={t(data.monthsTextKey)}>
             <ColumnChart
               title={t(data.monthsTitleKey)}

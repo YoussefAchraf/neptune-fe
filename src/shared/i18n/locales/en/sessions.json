@@ -169,6 +169,16 @@
     "recentTitle": "Latest sessions",
     "all": "All my sessions",
     "pollutionHint_one": "You reported pollution once: it goes to the regional moderators and, anonymized, to coastal protection groups.",
-    "pollutionHint_other": "You reported pollution {{count}} times: these reports go to the regional moderators and to coastal protection groups, anonymized."
+    "pollutionHint_other": "You reported pollution {{count}} times: these reports go to the regional moderators and to coastal protection groups, anonymized.",
+    "offSeason": {
+      "title": "Outside the bathing season",
+      "description": "Official water checks run only from June to September. What you log the rest of the year fills that gap.",
+      "impact_one": "You logged {{count}} session and {{hours}} h in the water outside the bathing season - data no official monitoring collects.",
+      "impact_other": "You logged {{count}} sessions and {{hours}} h in the water outside the bathing season - data no official monitoring collects.",
+      "none": "All your sessions so far were in the bathing season (June to September). Sessions from October to May are the ones nobody else records.",
+      "sessions": "Off-season sessions",
+      "hours": "Off-season hours",
+      "share": "Share of my sessions"
+    }
   }
 }
