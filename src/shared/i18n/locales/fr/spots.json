@@ -16,11 +16,14 @@
     "empty": "Aucun spot dans cette zone : dézoomez",
     "count_one": "{{count}} spot",
     "count_other": "{{count}} spots",
-    "listTitle": "Spots de cette zone"
+    "listTitle": "Spots de cette zone",
+    "reportedMarker": "pollution signalée récemment"
   },
   "preview": {
     "details": "Détails",
-    "logHere": "Noter ici"
+    "logHere": "Noter ici",
+    "reported_one": "{{count}} signalement de pollution ces {{hours}} dernières heures",
+    "reported_other": "{{count}} signalements de pollution ces {{hours}} dernières heures"
   },
   "forecast": {
     "now": "Maintenant",
@@ -106,5 +109,34 @@
       "verified": "Sur la carte",
       "rejected": "Non retenu"
     }
+  },
+  "signal": {
+    "title": "Signal qualité de l'eau",
+    "description": "Ce que les surfeurs ont signalé ici. Données communautaires, pas un contrôle officiel des eaux de baignade.",
+    "recent_one": "{{count}} signalement de pollution ces {{hours}} dernières heures",
+    "recent_other": "{{count}} signalements de pollution ces {{hours}} dernières heures",
+    "latest": "Dernier signalement : {{time}}",
+    "clear": "Aucune pollution signalée ces {{hours}} dernières heures",
+    "clearText": "Vous avez vu quelque chose dans l'eau ? Signalez-le en notant votre session.",
+    "trendTitle_one": "Dernier jour",
+    "trendTitle_other": "{{count}} derniers jours",
+    "sessions": "Sessions notées",
+    "reports": "Signalements de pollution",
+    "types": {
+      "debris": "Déchets",
+      "chemical": "Chimique",
+      "bacteriological": "Bactériologique"
+    },
+    "healthTitle": "Symptômes signalés après une session ici",
+    "healthReports_one": "Sur {{count}} réponse anonyme",
+    "healthReports_other": "Sur {{count}} réponses anonymes",
+    "healthSuppressed": "Les symptômes s'affichent dès qu'au moins {{count}} surfeurs ont répondu ici (confidentialité).",
+    "symptoms": {
+      "otitis": "Infection de l'oreille",
+      "gastroenteritis": "Troubles digestifs",
+      "skinIrritation": "Irritation de la peau"
+    },
+    "disclaimer": "Consultez les résultats officiels de qualité des eaux de baignade et l'affichage local avant d'aller à l'eau.",
+    "error": "Le signal qualité de l'eau n'est pas disponible pour le moment."
   }
 }

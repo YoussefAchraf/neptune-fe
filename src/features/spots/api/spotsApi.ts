@@ -2,10 +2,11 @@
  * LAYER    features/<name>/api  (transport)
  * ROLE     Spots catalog and forecast (contracts/openapi/spots.yaml): list by map bbox or name search,
  *          spot detail, cached hourly forecast (503 FORECAST_UNAVAILABLE when no data at all); spot suggestions
- *          and their review status (task 014, contracts/openapi/moderation.yaml).
+ *          and their review status (task 014, contracts/openapi/moderation.yaml); the community water-quality
+ *          signal (task 021, spots.yaml 1.2.0).
  */
 import { apiClient } from '@/shared/lib/apiClient';
-import type { IReviewSpot, ISpot, ISpotForecast, ISpotList, ISpotSubmission } from '@/shared/types/spot';
+import type { IReviewSpot, ISpot, ISpotForecast, ISpotList, ISpotSignal, ISpotSignalList, ISpotSubmission } from '@/shared/types/spot';
 
 /** west,south,east,north in degrees. */
 export type Bbox = [number, number, number, number];
@@ -29,6 +30,16 @@ export const spotsApi = {
   async forecast(spotId: string): Promise<ISpotForecast> {
     const { data } = await apiClient.get<ISpotForecast>(`/v1/spots/${encodeURIComponent(spotId)}/forecast`);
     return data;
+  },
+
+  async signals(): Promise<ISpotSignalList> {
+    const { data } = await apiClient.get<ISpotSignalList>('/v1/spots/signals');
+    return data;
+  },
+
+  async signal(spotId: string): Promise<ISpotSignal> {
+    const { data } = await apiClient.get<{ signal: ISpotSignal }>(`/v1/spots/${encodeURIComponent(spotId)}/signal`);
+    return data.signal;
   },
 
   async submit(body: ISpotSubmission): Promise<IReviewSpot> {
