@@ -1,12 +1,310 @@
 {
   "appNameKey": "common:appName",
-  "titleKey": "home:title",
-  "taglineKey": "home:tagline",
-  "introKey": "home:intro",
-  "pillarsTitleKey": "home:pillars.title",
-  "pillars": [
-    { "id": "forecast", "titleKey": "home:pillars.forecast.title", "textKey": "home:pillars.forecast.text" },
-    { "id": "logbook", "titleKey": "home:pillars.logbook.title", "textKey": "home:pillars.logbook.text" },
-    { "id": "ocean", "titleKey": "home:pillars.ocean.title", "textKey": "home:pillars.ocean.text" }
-  ]
+  "overlineKey": "home:hero.overline",
+  "titleKey": "home:hero.title",
+  "leadKey": "home:hero.lead",
+  "getStartedKey": "home:hero.getStarted",
+  "openMapKey": "home:hero.openMap",
+  "freeKey": "home:hero.free",
+  "previewLabelKey": "home:hero.previewLabel",
+  "how": {
+    "overlineKey": "home:how.overline",
+    "titleKey": "home:how.title",
+    "leadKey": "home:how.lead",
+    "steps": [
+      {
+        "id": "forecast",
+        "icon": "wind",
+        "titleKey": "home:how.steps.forecast.title",
+        "textKey": "home:how.steps.forecast.text"
+      },
+      {
+        "id": "surf",
+        "icon": "activity",
+        "titleKey": "home:how.steps.surf.title",
+        "textKey": "home:how.steps.surf.text"
+      },
+      {
+        "id": "log",
+        "icon": "sessions",
+        "titleKey": "home:how.steps.log.title",
+        "textKey": "home:how.steps.log.text"
+      }
+    ],
+    "recordTitleKey": "home:how.recordTitle",
+    "records": [
+      {
+        "id": "time",
+        "icon": "clock",
+        "titleKey": "home:how.records.time.title",
+        "textKey": "home:how.records.time.text"
+      },
+      {
+        "id": "crowd",
+        "icon": "crowd",
+        "titleKey": "home:how.records.crowd.title",
+        "textKey": "home:how.records.crowd.text"
+      },
+      {
+        "id": "products",
+        "icon": "products",
+        "titleKey": "home:how.records.products.title",
+        "textKey": "home:how.records.products.text"
+      },
+      {
+        "id": "pollution",
+        "icon": "pollution",
+        "titleKey": "home:how.records.pollution.title",
+        "textKey": "home:how.records.pollution.text"
+      }
+    ],
+    "privacyTitleKey": "home:how.privacyTitle",
+    "privacyTextKey": "home:how.privacyText",
+    "ctaKey": "home:how.cta"
+  },
+  "why": {
+    "titleKey": "home:why.title",
+    "facts": [
+      {
+        "id": "summer",
+        "icon": "calendar",
+        "titleKey": "home:why.facts.summer.title",
+        "textKey": "home:why.facts.summer.text"
+      },
+      {
+        "id": "yearRound",
+        "icon": "temperature",
+        "titleKey": "home:why.facts.yearRound.title",
+        "textKey": "home:why.facts.yearRound.text"
+      },
+      {
+        "id": "health",
+        "icon": "warning",
+        "titleKey": "home:why.facts.health.title",
+        "textKey": "home:why.facts.health.text"
+      }
+    ]
+  },
+  "orgs": {
+    "overlineKey": "home:orgs.overline",
+    "titleKey": "home:orgs.title",
+    "leadKey": "home:orgs.lead",
+    "soonKey": "home:orgs.soon",
+    "features": [
+      {
+        "id": "analytics",
+        "icon": "activity",
+        "titleKey": "home:orgs.features.analytics.title",
+        "textKey": "home:orgs.features.analytics.text"
+      },
+      {
+        "id": "exports",
+        "icon": "export",
+        "titleKey": "home:orgs.features.exports.title",
+        "textKey": "home:orgs.features.exports.text"
+      },
+      {
+        "id": "team",
+        "icon": "user",
+        "titleKey": "home:orgs.features.team.title",
+        "textKey": "home:orgs.features.team.text"
+      },
+      {
+        "id": "privacy",
+        "icon": "lock",
+        "titleKey": "home:orgs.features.privacy.title",
+        "textKey": "home:orgs.features.privacy.text"
+      }
+    ],
+    "plansTitleKey": "home:orgs.plansTitle",
+    "plans": [
+      {
+        "id": "ngo",
+        "nameKey": "home:orgs.plans.ngo.name",
+        "forKey": "home:orgs.plans.ngo.for",
+        "textKey": "home:orgs.plans.ngo.text"
+      },
+      {
+        "id": "pro",
+        "nameKey": "home:orgs.plans.pro.name",
+        "forKey": "home:orgs.plans.pro.for",
+        "textKey": "home:orgs.plans.pro.text"
+      },
+      {
+        "id": "enterprise",
+        "nameKey": "home:orgs.plans.enterprise.name",
+        "forKey": "home:orgs.plans.enterprise.for",
+        "textKey": "home:orgs.plans.enterprise.text"
+      }
+    ],
+    "watermenFreeKey": "home:orgs.watermenFree",
+    "dashboardLabelKey": "home:orgs.dashboardLabel",
+    "registerKey": "home:orgs.register",
+    "signInKey": "home:orgs.signIn"
+  },
+  "stats": {
+    "titleKey": "home:stats.title",
+    "items": [
+      {
+        "id": "countries",
+        "valueKey": "home:stats.items.countries.value",
+        "labelKey": "home:stats.items.countries.label"
+      },
+      {
+        "id": "forecast",
+        "valueKey": "home:stats.items.forecast.value",
+        "labelKey": "home:stats.items.forecast.label"
+      },
+      {
+        "id": "logging",
+        "valueKey": "home:stats.items.logging.value",
+        "labelKey": "home:stats.items.logging.label"
+      },
+      {
+        "id": "price",
+        "valueKey": "home:stats.items.price.value",
+        "labelKey": "home:stats.items.price.label"
+      }
+    ]
+  },
+  "features": {
+    "overlineKey": "home:features.overline",
+    "titleKey": "home:features.title",
+    "leadKey": "home:features.lead",
+    "soonKey": "home:features.soon",
+    "items": [
+      {
+        "id": "map",
+        "icon": "map",
+        "soon": false,
+        "titleKey": "home:features.items.map.title",
+        "textKey": "home:features.items.map.text"
+      },
+      {
+        "id": "forecast",
+        "icon": "wind",
+        "soon": false,
+        "titleKey": "home:features.items.forecast.title",
+        "textKey": "home:features.items.forecast.text"
+      },
+      {
+        "id": "logbook",
+        "icon": "sessions",
+        "soon": false,
+        "titleKey": "home:features.items.logbook.title",
+        "textKey": "home:features.items.logbook.text"
+      },
+      {
+        "id": "history",
+        "icon": "calendar",
+        "soon": false,
+        "titleKey": "home:features.items.history.title",
+        "textKey": "home:features.items.history.text"
+      },
+      {
+        "id": "health",
+        "icon": "activity",
+        "soon": true,
+        "titleKey": "home:features.items.health.title",
+        "textKey": "home:features.items.health.text"
+      },
+      {
+        "id": "photos",
+        "icon": "pollution",
+        "soon": true,
+        "titleKey": "home:features.items.photos.title",
+        "textKey": "home:features.items.photos.text"
+      }
+    ]
+  },
+  "audiences": {
+    "overlineKey": "home:audiences.overline",
+    "titleKey": "home:audiences.title",
+    "items": [
+      {
+        "id": "watermen",
+        "icon": "user",
+        "titleKey": "home:audiences.items.watermen.title",
+        "textKey": "home:audiences.items.watermen.text"
+      },
+      {
+        "id": "moderators",
+        "icon": "flag",
+        "titleKey": "home:audiences.items.moderators.title",
+        "textKey": "home:audiences.items.moderators.text"
+      },
+      {
+        "id": "organizations",
+        "icon": "admin",
+        "titleKey": "home:audiences.items.organizations.title",
+        "textKey": "home:audiences.items.organizations.text"
+      }
+    ]
+  },
+  "trust": {
+    "overlineKey": "home:trust.overline",
+    "titleKey": "home:trust.title",
+    "items": [
+      {
+        "id": "private",
+        "icon": "lock",
+        "titleKey": "home:trust.items.private.title",
+        "textKey": "home:trust.items.private.text"
+      },
+      {
+        "id": "consent",
+        "icon": "check",
+        "titleKey": "home:trust.items.consent.title",
+        "textKey": "home:trust.items.consent.text"
+      },
+      {
+        "id": "europe",
+        "icon": "spot",
+        "titleKey": "home:trust.items.europe.title",
+        "textKey": "home:trust.items.europe.text"
+      },
+      {
+        "id": "sources",
+        "icon": "info",
+        "titleKey": "home:trust.items.sources.title",
+        "textKey": "home:trust.items.sources.text"
+      }
+    ]
+  },
+  "faq": {
+    "titleKey": "home:faq.title",
+    "items": [
+      {
+        "id": "free",
+        "questionKey": "home:faq.items.free.q",
+        "answerKey": "home:faq.items.free.a"
+      },
+      {
+        "id": "spots",
+        "questionKey": "home:faq.items.spots.q",
+        "answerKey": "home:faq.items.spots.a"
+      },
+      {
+        "id": "forecast",
+        "questionKey": "home:faq.items.forecast.q",
+        "answerKey": "home:faq.items.forecast.a"
+      },
+      {
+        "id": "data",
+        "questionKey": "home:faq.items.data.q",
+        "answerKey": "home:faq.items.data.a"
+      },
+      {
+        "id": "organizations",
+        "questionKey": "home:faq.items.organizations.q",
+        "answerKey": "home:faq.items.organizations.a"
+      }
+    ]
+  },
+  "final": {
+    "titleKey": "home:final.title",
+    "textKey": "home:final.text",
+    "registerKey": "home:hero.getStarted",
+    "mapKey": "home:hero.openMap"
+  }
 }

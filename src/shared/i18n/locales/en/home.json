@@ -1,20 +1,237 @@
 {
-  "title": "Neptune",
-  "tagline": "Check the waves. Log your session. Protect the ocean.",
-  "intro": "Neptune brings swell, wind and tide forecasts for your spots together, and lets you log each session in under a minute. Your logs become year-round data on water quality and exposure for coastal protection.",
-  "pillars": {
-    "title": "What Neptune does",
-    "forecast": {
-      "title": "Forecasts in one place",
-      "text": "Swell, wind, tide trend and water temperature for every spot on one map, before you paddle out."
+  "hero": {
+    "overline": "Citizen science for the ocean",
+    "title": "Check the waves. Log your session. Protect the coast.",
+    "lead": "Neptune puts swell, wind, tide and water temperature for your spots on one map, and turns each session into useful data for coastal protection, in under a minute.",
+    "getStarted": "Get started",
+    "openMap": "Open the map",
+    "free": "Always free for surfers and watermen",
+    "previewLabel": "Preview of the spot map with clusters of surf spots along the Atlantic coast"
+  },
+  "how": {
+    "overline": "How it works",
+    "title": "From forecast to logbook in three steps",
+    "lead": "Neptune fits around your session: a quick look before you paddle out, a few taps when you are back on the beach.",
+    "steps": {
+      "forecast": {
+        "title": "Check the forecast",
+        "text": "Open the map, pick your spot and read the swell height, period and direction, the wind, the tide trend and the water temperature, hour by hour."
+      },
+      "surf": {
+        "title": "Go surf",
+        "text": "Surf, bodyboard, kitesurf, windsurf, paddle or swim: every water sport counts, in summer and in winter."
+      },
+      "log": {
+        "title": "Log it in 45 seconds",
+        "text": "Back on the sand, record your session from your phone. Only the spot and the times are required; everything else is a tap."
+      }
     },
-    "logbook": {
-      "title": "A 45-second logbook",
-      "text": "After the session: spot, times, crowd, products used and visible pollution. Your history stays yours."
+    "recordTitle": "What you record",
+    "records": {
+      "time": {
+        "title": "Time in the water",
+        "text": "Start and end time, so researchers know how long people are exposed to the water, all year round."
+      },
+      "crowd": {
+        "title": "Spot crowd",
+        "text": "Swimmers, surfers and boats around you: fishing, leisure and sailing. Leave it empty if you did not count."
+      },
+      "products": {
+        "title": "Products used",
+        "text": "Sunscreen, moisturizer, make-up and more: their chemical footprint ends up in the sea."
+      },
+      "pollution": {
+        "title": "Visible pollution",
+        "text": "None, low, moderate or high, with the type you saw: debris, chemical or bacteriological."
+      }
     },
-    "ocean": {
-      "title": "Data that protects the water",
-      "text": "Anonymized observations help argue for coastal water monitoring all year, not just in summer."
+    "privacyTitle": "Your logbook stays yours",
+    "privacyText": "Your history is private. Only anonymized observations are shared with coastal organizations, and health questions are always optional and asked only with your explicit consent.",
+    "cta": "Create my free account"
+  },
+  "why": {
+    "title": "Why your sessions matter",
+    "facts": {
+      "summer": {
+        "title": "Monitoring stops after summer",
+        "text": "European rules only require coastal water quality to be checked during the bathing season. Outside it, almost nobody measures."
+      },
+      "yearRound": {
+        "title": "Watermen are in the water all year",
+        "text": "Autumn swells, winter storms, spring sessions: surfers are exposed when no one is testing the water."
+      },
+      "health": {
+        "title": "Surfers get sick",
+        "text": "Surfrider Foundation Europe reports that about one surfer in three has fallen ill after a session. Structured data helps prove the link with water quality."
+      }
     }
+  },
+  "orgs": {
+    "overline": "For organizations",
+    "title": "Year-round coastal data, without paper forms",
+    "lead": "Designed for Surfrider Foundation Europe and for the NGOs, municipalities and water agencies that need reliable data on coastal usage, exposure and pollution.",
+    "soon": "Organization portal launching soon",
+    "dashboardLabel": "Preview of the organization dashboard with key figures and monthly exposure bars",
+    "features": {
+      "analytics": {
+        "title": "Analytics portal",
+        "text": "Maps of observations, seasonal exposure charts, products used and pollution by level and type, filtered by date and spot."
+      },
+      "exports": {
+        "title": "Anonymized exports",
+        "text": "CSV and GeoJSON exports of pseudonymized sessions for your research and advocacy. Every export is logged."
+      },
+      "team": {
+        "title": "Your team",
+        "text": "Invite analysts and administrators, manage seats and keep access limited to your coastal region."
+      },
+      "privacy": {
+        "title": "Privacy by design",
+        "text": "No names or emails in the data. Health figures are only shown aggregated, and small groups are hidden."
+      }
+    },
+    "plansTitle": "Plans for every organization",
+    "plans": {
+      "ngo": {
+        "name": "NGO",
+        "for": "Associations and NGOs",
+        "text": "Free access to the analytics portal and exports for non-profit coastal protection work."
+      },
+      "pro": {
+        "name": "Pro",
+        "for": "Municipalities and local agencies",
+        "text": "Dashboards and exports for your region, with seats for your team."
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "for": "Water agencies and large networks",
+        "text": "Several regions, more seats and support for your data workflows."
+      }
+    },
+    "watermenFree": "Neptune is and stays free for surfers and watermen: organizations fund the platform.",
+    "register": "Create an account",
+    "signIn": "Sign in"
+  },
+  "stats": {
+    "title": "Neptune at a glance",
+    "items": {
+      "countries": {
+        "value": "4",
+        "label": "countries covered: France, Spain, Portugal, UK"
+      },
+      "forecast": {
+        "value": "7 days",
+        "label": "of hourly marine forecast per spot"
+      },
+      "logging": {
+        "value": "45 s",
+        "label": "to log a session"
+      },
+      "price": {
+        "value": "0 €",
+        "label": "for surfers and watermen"
+      }
+    }
+  },
+  "features": {
+    "overline": "The app",
+    "title": "Everything for your sessions, in one place",
+    "lead": "No more switching between five apps before paddling out. Neptune brings the forecast, the map and your logbook together.",
+    "soon": "Soon",
+    "items": {
+      "map": {
+        "title": "Spot map",
+        "text": "A fast map of surf spots with clusters, a search by name or city and a list view that works with a keyboard and screen readers."
+      },
+      "forecast": {
+        "title": "Marine forecast",
+        "text": "Swell height, period and direction, wind and gusts, tide trend and water temperature: now, for the next 24 hours and for 7 days."
+      },
+      "logbook": {
+        "title": "Session logbook",
+        "text": "Spot, times, crowd, products and visible pollution in under a minute. The conditions at the time of your session are saved with it."
+      },
+      "history": {
+        "title": "Your history",
+        "text": "All your sessions grouped by month, with duration, spot and pollution level. Open one to read or edit it."
+      },
+      "health": {
+        "title": "Health check-in",
+        "text": "A short question 24 to 48 hours after a session: otitis, stomach bug, skin irritation or nothing. Only with your explicit consent."
+      },
+      "photos": {
+        "title": "Pollution photos",
+        "text": "Add up to three photos of marine litter or pollution to a session, to document what you saw."
+      }
+    }
+  },
+  "audiences": {
+    "overline": "Who it is for",
+    "title": "One platform, three communities",
+    "items": {
+      "watermen": {
+        "title": "Surfers and watermen",
+        "text": "Surfers, bodyboarders, kitesurfers, windsurfers, paddlers and swimmers who go in the water all year and want one simple app before and after each session."
+      },
+      "moderators": {
+        "title": "Spot moderators",
+        "text": "Trusted local volunteers and surf club leads who review new spots and flagged pollution reports, so the data stays reliable."
+      },
+      "organizations": {
+        "title": "Coastal organizations",
+        "text": "Surfrider Foundation Europe, NGOs, municipalities and water agencies that turn field observations into research and advocacy."
+      }
+    }
+  },
+  "trust": {
+    "overline": "Trust",
+    "title": "Built to respect your data",
+    "items": {
+      "private": {
+        "title": "Private by default",
+        "text": "Your logbook is visible only to you. Organizations receive pseudonymized observations, never your name or email."
+      },
+      "consent": {
+        "title": "Consent first",
+        "text": "Health information is special-category data under the GDPR: it is collected only after an explicit opt-in."
+      },
+      "europe": {
+        "title": "Hosted in Europe",
+        "text": "The application and its database run in Frankfurt, in the European Union."
+      },
+      "sources": {
+        "title": "Open data sources",
+        "text": "Forecasts by Open-Meteo.com and maps by OpenStreetMap contributors, credited on every screen that uses them."
+      }
+    }
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "items": {
+      "free": {
+        "q": "Is Neptune free?",
+        "a": "Yes. Neptune is free for surfers and watermen. Organizations that use the analytics portal fund the platform."
+      },
+      "spots": {
+        "q": "Which spots are on the map?",
+        "a": "A curated list of well-known surf spots in France, Spain, Portugal and the United Kingdom. More spots will be added over time."
+      },
+      "forecast": {
+        "q": "Where does the forecast come from?",
+        "a": "From Open-Meteo marine and weather models. Times are shown in the local time of each spot, and the page says when the data was last updated."
+      },
+      "data": {
+        "q": "Who sees my sessions?",
+        "a": "Only you see your logbook. Coastal organizations only receive pseudonymized data without names or emails, and health data is only shared as aggregates."
+      },
+      "organizations": {
+        "q": "How can my organization join?",
+        "a": "The organization portal is launching soon. Create an account today and your team will be able to join it as soon as it opens."
+      }
+    }
+  },
+  "final": {
+    "title": "Your next session can help protect the coast",
+    "text": "Check the waves, enjoy the water and log what you saw. It takes less than a minute."
   }
 }
