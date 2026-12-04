@@ -1,7 +1,7 @@
 /**
  * LAYER    features/<name>/components/<Thing>/<Thing>.tsx  (STRUCTURE)
  * ROLE     Layout of /org/:orgSlug (task 010): organization name, plan and the caller's role, section links
- *          (Overview, Members; analytics and billing arrive with 011 / 012), then the section page (Outlet).
+ *          (Dashboard - task 011, Members, About; billing arrives with 012), then the section page (Outlet).
  *          Unknown slug and "not a member" both come back 404 from the API: one "not found" state.
  */
 import type { ReactElement } from 'react';
@@ -37,10 +37,13 @@ export function OrgShell(): ReactElement {
       <PageHeader titleRef={titleRef} overline={t(data.overlineKey)} title={org.name} description={description} />
       <nav className={styles.nav} aria-label={t(data.navKey)}>
         <NavLink to={pathTo.organization(org.slug)} end className={linkClass}>
-          {t(data.overviewKey)}
+          {t(data.dashboardKey)}
         </NavLink>
         <NavLink to={pathTo.organizationMembers(org.slug)} className={linkClass}>
           {t(data.membersKey)}
+        </NavLink>
+        <NavLink to={pathTo.organizationAbout(org.slug)} className={linkClass}>
+          {t(data.aboutKey)}
         </NavLink>
       </nav>
       <Outlet />

@@ -1,17 +1,35 @@
 {
-  "plans": { "ngo_free": "NGO (free)", "pro": "Pro", "enterprise": "Enterprise" },
-  "status": { "none": "No subscription", "trialing": "Trial", "active": "Active", "past_due": "Payment overdue", "canceled": "Canceled" },
-  "roles": { "admin": "Admin", "analyst": "Analyst" },
-  "regions": { "all": "Every region", "wholeCountry": "{{country}} (whole country)", "area": "{{country}} - {{area}}" },
+  "plans": {
+    "ngo_free": "NGO (free)",
+    "pro": "Pro",
+    "enterprise": "Enterprise"
+  },
+  "status": {
+    "none": "No subscription",
+    "trialing": "Trial",
+    "active": "Active",
+    "past_due": "Payment overdue",
+    "canceled": "Canceled"
+  },
+  "roles": {
+    "admin": "Admin",
+    "analyst": "Analyst"
+  },
+  "regions": {
+    "all": "Every region",
+    "wholeCountry": "{{country}} (whole country)",
+    "area": "{{country}} - {{area}}"
+  },
   "shell": {
     "overline": "Organization",
     "nav": "Organization sections",
-    "overview": "Overview",
     "members": "Members",
     "notFoundTitle": "Organization not found",
     "notFoundText": "This organization does not exist or you are not one of its members.",
     "description": "{{plan}} plan - you are {{role}}",
-    "descriptionSuperAdmin": "{{plan}} plan - super admin access"
+    "descriptionSuperAdmin": "{{plan}} plan - super admin access",
+    "dashboard": "Dashboard",
+    "about": "About"
   },
   "overview": {
     "title": "At a glance",
@@ -90,5 +108,120 @@
     "saved": "Regions saved.",
     "open": "Open",
     "exports": "Exports"
+  },
+  "products": {
+    "sunscreen": "Sunscreen",
+    "perfume_deodorant": "Perfume / deodorant",
+    "moisturizer": "Moisturizer",
+    "makeup": "Make-up",
+    "fuel": "Fuel",
+    "cigarettes": "Cigarettes",
+    "fertilizers_pesticides": "Fertilizers / pesticides",
+    "paints": "Paints",
+    "other": "Other"
+  },
+  "pollutionLevels": {
+    "none": "None",
+    "low": "Low",
+    "moderate": "Moderate",
+    "high": "High"
+  },
+  "pollutionTypes": {
+    "debris": "Debris",
+    "chemical": "Chemical",
+    "bacteriological": "Bacteriological"
+  },
+  "dashboard": {
+    "filters": {
+      "title": "Period and spot",
+      "presets": "Quick periods",
+      "last30": "Last 30 days",
+      "last90": "Last 90 days",
+      "lastYear": "Last 12 months",
+      "last2Years": "Last 2 years",
+      "from": "From",
+      "to": "To",
+      "spot": "Spot",
+      "allSpots": "All spots in your regions",
+      "rangeError": "Choose an end date after the start date, within 2 years."
+    },
+    "stats": {
+      "label": "Key numbers",
+      "sessions": "Sessions logged",
+      "hours": "Hours in the water",
+      "spots": "Active spots",
+      "contributors": "Contributors"
+    },
+    "crowd": {
+      "title": "Average crowd in the water",
+      "text": "Per session, as reported by the surfers.",
+      "swimmers": "Swimmers",
+      "watermen": "Watermen",
+      "fishingBoats": "Fishing boats",
+      "leisureBoats": "Leisure boats",
+      "sailingBoats": "Sailing boats"
+    },
+    "noValue": "Not reported",
+    "map": {
+      "title": "Where people are in the water",
+      "text": "One circle per spot, sized by sessions. Orange: a quarter or more of its sessions reported moderate or high pollution.",
+      "label": "Map of session activity by spot",
+      "legend": "Sessions",
+      "polluted": "Pollution often reported",
+      "tooltip": "{{name}}: {{sessions}} sessions, {{hours}} h, {{polluted}} with pollution"
+    },
+    "spots": {
+      "caption": "Most active spots",
+      "spot": "Spot",
+      "sessions": "Sessions",
+      "hours": "Hours",
+      "polluted": "With pollution"
+    },
+    "months": {
+      "title": "Sessions per month",
+      "text": "Seasonal exposure: sessions and hours in the water per calendar month (UTC).",
+      "month": "Month",
+      "value_one": "{{count}} session, {{hours}} h",
+      "value_other": "{{count}} sessions, {{hours}} h"
+    },
+    "sessionsHeader": "Sessions",
+    "products": {
+      "title": "Products used",
+      "text": "Sessions where the surfer used each product that day.",
+      "product": "Product"
+    },
+    "pollution": {
+      "title": "Visible pollution",
+      "text": "What surfers saw in the water or on the beach.",
+      "levels": "By level",
+      "types": "By type",
+      "level": "Level",
+      "type": "Type"
+    },
+    "health": {
+      "title": "Health after sessions",
+      "text_one": "Anonymous check-ins from consenting surfers. Months with fewer than {{count}} report are hidden to protect privacy.",
+      "text_other": "Anonymous check-ins from consenting surfers. Months with fewer than {{count}} reports are hidden to protect privacy.",
+      "caption_one": "Check-ins per month (months under {{count}} report hidden)",
+      "caption_other": "Check-ins per month (months under {{count}} reports hidden)",
+      "suppressed_one": "Hidden: fewer than {{count}} report",
+      "suppressed_other": "Hidden: fewer than {{count}} reports",
+      "total": "Total (published months)",
+      "empty": "No health check-ins in this period.",
+      "reports": "Reports",
+      "otitis": "Otitis",
+      "gastroenteritis": "Gastroenteritis",
+      "skinIrritation": "Skin irritation",
+      "none": "No symptoms"
+    },
+    "export": {
+      "title": "Export the data",
+      "text": "Anonymized sessions for this period and spot: a random pseudonym per surfer, times rounded to the hour, no health data. Every export is logged.",
+      "csv": "Download CSV",
+      "geojson": "Download GeoJSON",
+      "done": "Your download has started."
+    },
+    "emptyTitle": "No sessions in this period",
+    "emptyText": "Nobody logged a session at a spot in your regions for these dates. Try a longer period or another spot."
   }
 }

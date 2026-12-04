@@ -19,7 +19,10 @@
     "toLight": "Passer au thème clair",
     "toDark": "Passer au thème sombre",
     "language": "Langue",
-    "languages": { "fr": "Français", "en": "English" }
+    "languages": {
+      "fr": "Français",
+      "en": "English"
+    }
   },
   "shell": {
     "skip": "Aller au contenu",
@@ -83,5 +86,10 @@
     "TIMEOUT": "Le serveur a mis trop de temps à répondre.",
     "unexpected": "Une erreur inattendue est survenue.",
     "reload": "Recharger"
+  },
+  "charts": {
+    "showTable": "Voir les données",
+    "hideTable": "Masquer les données",
+    "empty": "Aucune donnée sur cette période."
   }
 }

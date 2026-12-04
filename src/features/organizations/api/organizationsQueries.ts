@@ -10,6 +10,7 @@ export const organizationKeys = {
   adminList: () => ['organizations', 'admin'] as const,
   detail: (slug: string) => ['organizations', slug] as const,
   members: (slug: string) => ['organizations', slug, 'members'] as const,
+  analytics: (slug: string) => ['organizations', slug, 'analytics'] as const,
 };
 
 export const organizationQueries = {

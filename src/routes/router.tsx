@@ -65,8 +65,9 @@ export const routes: RouteObject[] = [
             path: routePatterns.organization,
             lazy: async () => ({ Component: (await import('@/features/organizations/components/OrgShell/OrgShell')).OrgShell }),
             children: [
-              { index: true, ...page(() => import('@/features/organizations/pages/OrgOverviewPage/OrgOverviewPage')) },
+              { index: true, ...page(() => import('@/features/organizations/pages/OrgDashboardPage/OrgDashboardPage')) },
               { path: routePatterns.organizationMembers, ...page(() => import('@/features/organizations/pages/OrgMembersPage/OrgMembersPage')) },
+              { path: routePatterns.organizationAbout, ...page(() => import('@/features/organizations/pages/OrgOverviewPage/OrgOverviewPage')) },
             ],
           },
           { path: paths.checkIn, ...page(() => import('@/features/health/pages/CheckInPage/CheckInPage')) },

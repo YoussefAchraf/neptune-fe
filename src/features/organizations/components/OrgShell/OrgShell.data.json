@@ -1,7 +1,8 @@
 {
   "overlineKey": "organizations:shell.overline",
   "navKey": "organizations:shell.nav",
-  "overviewKey": "organizations:shell.overview",
+  "dashboardKey": "organizations:shell.dashboard",
+  "aboutKey": "organizations:shell.about",
   "membersKey": "organizations:shell.members",
   "notFoundTitleKey": "organizations:shell.notFoundTitle",
   "notFoundTextKey": "organizations:shell.notFoundText",

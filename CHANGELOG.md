@@ -16,6 +16,12 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Organizations (010): organization space /org/:orgSlug (overview, members with roles, invites with seat limits,
   leave), invite acceptance /org-invite (token kept through sign-in), super admin /admin/organizations (create,
   plan, regions), organization link in the user menu (EN / FR).
+- Organization dashboard (011): /org/:orgSlug shows key numbers, average crowd, an activity map with its spot
+  table, sessions per month, products, pollution and health check-ins (small months hidden) for a period and
+  spot, with CSV / GeoJSON exports; accessible SVG charts with a data table toggle (EN / FR).
+
+### Changed
+- Organization overview (011) moved to /org/:orgSlug/about; the dashboard is the organization home.
 
 ## [0.3.0] - 2026-12-04
 

@@ -40,6 +40,8 @@ describe('OrgShell and overview', () => {
     expect(screen.getByText('1 of 5 used')).toBeInTheDocument();
     expect(screen.getByText('FR - 64')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Members' })).toHaveAttribute('href', '/org/surfrider/members');
+    expect(screen.getByRole('link', { name: 'Dashboard' })).toHaveAttribute('href', '/org/surfrider');
+    expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/org/surfrider/about');
   });
 
   it('answers "not found" to someone outside the organization', async () => {

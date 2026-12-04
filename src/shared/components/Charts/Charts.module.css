@@ -1,0 +1,99 @@
+/* Charts - SVG marks painted by --color-chart-* tokens; labels follow the text tokens (both themes). */
+.figure {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.title {
+  font-weight: 600;
+}
+
+.toggle {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: var(--font-size-200);
+  cursor: pointer;
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.label,
+.value,
+.tick {
+  fill: var(--color-text);
+  font-size: 12px;
+}
+
+.value,
+.tick {
+  fill: var(--color-text-muted);
+}
+
+.axis {
+  stroke: var(--color-border-strong);
+}
+
+.tone1 { fill: var(--color-chart-1); }
+.tone2 { fill: var(--color-chart-2); }
+.tone3 { fill: var(--color-chart-3); }
+.tone4 { fill: var(--color-chart-4); }
+.tone5 { fill: var(--color-chart-5); }
+.tone6 { fill: var(--color-chart-6); }
+.tone7 { fill: var(--color-chart-7); }
+.tone8 { fill: var(--color-chart-8); }
+
+.empty,
+.description {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-200);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-200);
+}
+
+.table th,
+.table td {
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.table td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
