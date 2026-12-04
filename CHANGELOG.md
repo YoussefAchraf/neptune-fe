@@ -9,6 +9,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-04
+
 ### Added
 - New design system and app shell (019): tokens v2 (light, dark, Sun mode, contrast-tested), motion, shared components, responsive sidebar / bottom nav, toasts, theme and language preferences.
 - Account (003, 004): register, email verification, forgot / reset password, account page (profile, security, preferences). See docs/features/auth.md.

@@ -1,8 +1,8 @@
 ---
 feature: sessions
 title: Surf session logbook
-status: in-progress
-since: -
+status: released
+since: 0.2.0
 task: 008
 summary: Log a surf session in under a minute (spot, times, crowd, products, visible pollution, notes), list my sessions by month, read and edit one.
 routes: /sessions [protected], /sessions/new [protected], /sessions/:sessionId [protected], /sessions/:sessionId/edit [protected]
