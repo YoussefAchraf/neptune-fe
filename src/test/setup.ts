@@ -13,6 +13,7 @@ import { resetModerationDb } from './handlers/moderationHandlers';
 import { resetAnalyticsDb } from './handlers/orgAnalyticsHandlers';
 import { resetOrgDb } from './handlers/organizationHandlers';
 import { resetBillingDb } from './handlers/orgBillingHandlers';
+import { resetPhotoDb } from './handlers/photoHandlers';
 import { server } from './server';
 import { i18n } from '@/shared/i18n';
 
@@ -27,6 +28,7 @@ beforeAll(async () => {
   resetAnalyticsDb();
   resetBillingDb();
   resetModerationDb();
+  resetPhotoDb();
 });
 
 afterEach(() => {
@@ -40,6 +42,7 @@ afterEach(() => {
   resetAnalyticsDb();
   resetBillingDb();
   resetModerationDb();
+  resetPhotoDb();
 });
 
 afterAll(() => {

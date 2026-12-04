@@ -16,7 +16,7 @@ export function makeReviewSpot(overrides: Partial<IReviewSpot> = {}): IReviewSpo
 export function makeReviewSession(overrides: Partial<IReviewSession> = {}): IReviewSession {
   return { id: 'report-1', startedAt: '2026-06-01T08:00:00.000Z', endedAt: '2026-06-01T09:00:00.000Z', createdAt: '2026-06-01T09:05:00.000Z',
     pollutionLevel: 'high', pollutionTypes: ['chemical'], notes: 'Oily film near the outlet', reviewStatus: 'unreviewed',
-    spot: { id: 'spot-1', name: 'Grande Plage', city: 'Biarritz', countryCode: 'FR', adminAreaCode: '64' }, ...overrides };
+    spot: { id: 'spot-1', name: 'Grande Plage', city: 'Biarritz', countryCode: 'FR', adminAreaCode: '64' }, photos: [], ...overrides };
 }
 
 interface IModerationDb {

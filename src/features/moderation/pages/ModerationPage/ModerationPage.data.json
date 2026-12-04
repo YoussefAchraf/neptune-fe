@@ -6,8 +6,16 @@
   "noRegionsKey": "moderation:page.noRegions",
   "tabsLabelKey": "moderation:page.tabs",
   "tabs": [
-    { "id": "spots", "labelKey": "moderation:page.tabSpots", "icon": "spot" },
-    { "id": "reports", "labelKey": "moderation:page.tabReports", "icon": "pollution" }
+    {
+      "id": "spots",
+      "labelKey": "moderation:page.tabSpots",
+      "icon": "spot"
+    },
+    {
+      "id": "reports",
+      "labelKey": "moderation:page.tabReports",
+      "icon": "pollution"
+    }
   ],
   "spotsEmptyKey": "moderation:spots.empty",
   "spotsEmptyTextKey": "moderation:spots.emptyText",
@@ -29,5 +37,6 @@
   "noNotesKey": "moderation:reports.noNotes",
   "pollutionKeyPrefix": "sessions:pollution.",
   "pollutionTypeKeyPrefix": "sessions:pollutionTypes.",
-  "loadMoreKey": "moderation:page.loadMore"
+  "loadMoreKey": "moderation:page.loadMore",
+  "photoAltKey": "moderation:reports.photo"
 }

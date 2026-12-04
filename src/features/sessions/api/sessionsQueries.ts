@@ -10,6 +10,7 @@ export const sessionsKeys = {
   all: (userId: string) => ['sessions', userId] as const,
   list: (userId: string) => [...sessionsKeys.all(userId), 'list'] as const,
   detail: (userId: string, sessionId: string) => [...sessionsKeys.all(userId), 'detail', sessionId] as const,
+  photos: (userId: string, sessionId: string) => [...sessionsKeys.all(userId), 'photos', sessionId] as const,
   spot: (spotId: string) => ['sessions-spot', spotId] as const,
   spotSearch: (q: string) => ['sessions-spot-search', q.trim().toLowerCase()] as const,
 };

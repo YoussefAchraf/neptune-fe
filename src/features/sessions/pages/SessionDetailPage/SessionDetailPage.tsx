@@ -1,7 +1,8 @@
 /**
  * LAYER    features/<name>/pages/<Thing>Page
  * ROLE     Session detail (UI-DESIGN 6.6): header (spot, date, badges), key-value sections (time, crowd,
- *          products, pollution, notes) and the forecast copied at logging time. Edit action. Owner only.
+ *          products, pollution, notes), pollution photos (task 015) and the forecast copied at logging time.
+ *          Edit action. Owner only.
  */
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -9,6 +10,7 @@ import data from './SessionDetailPage.data.json';
 import styles from './SessionDetailPage.module.css';
 import { useSessionDetailPage } from './useSessionDetailPage';
 import { COUNT_FIELDS } from '../../api/sessionsApi';
+import { SessionPhotos } from '../../components/SessionPhotos/SessionPhotos';
 import { paths, pathTo } from '@/routes/paths';
 import { Badge, PollutionBadge } from '@/shared/components/Badge/Badge';
 import { ButtonLink } from '@/shared/components/Button/Button';
@@ -127,6 +129,9 @@ export default function SessionDetailPage(): ReactElement {
                 </Badge>
               ))}
             </div>
+          </SectionCard>
+          <SectionCard title={t(data.photosKey)}>
+            <SessionPhotos sessionId={s.id} editable />
           </SectionCard>
           <SectionCard title={t(data.notesKey)}>{s.notes ? <p className={styles.notes}>{s.notes}</p> : <p className={styles.muted}>{t(data.noNotesKey)}</p>}</SectionCard>
         </div>

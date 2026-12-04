@@ -49,7 +49,35 @@ export interface ISessionPage {
   nextCursor: string | null;
 }
 
+/** Pollution photo metadata (task 015, contracts/openapi/photos.yaml). `url` is relative to the API base. */
+export interface ISessionPhoto {
+  id: string;
+  surfSessionId: string;
+  mimeType: 'image/webp' | 'image/jpeg';
+  width: number;
+  height: number;
+  bytes: number;
+  createdAt: string;
+  url: string;
+}
+
 export const sessionsApi = {
+  async photos(sessionId: string): Promise<ISessionPhoto[]> {
+    const { data } = await apiClient.get<{ items: ISessionPhoto[] }>(`/v1/surf-sessions/${encodeURIComponent(sessionId)}/photos`);
+    return data.items;
+  },
+
+  async uploadPhoto(sessionId: string, blob: Blob): Promise<ISessionPhoto> {
+    const { data } = await apiClient.post<{ photo: ISessionPhoto }>(`/v1/surf-sessions/${encodeURIComponent(sessionId)}/photos`, blob, {
+      headers: { 'Content-Type': blob.type },
+    });
+    return data.photo;
+  },
+
+  async deletePhoto(photoId: string): Promise<void> {
+    await apiClient.delete(`/v1/photos/${encodeURIComponent(photoId)}`);
+  },
+
   async create(body: ISessionContent): Promise<ISession> {
     const { data } = await apiClient.post<{ session: ISession }>('/v1/surf-sessions', body);
     return data.session;

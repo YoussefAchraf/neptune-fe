@@ -125,5 +125,21 @@
     "period": "Période",
     "wind": "Vent",
     "water": "Eau"
+  },
+  "photos": {
+    "title": "Photos de pollution",
+    "hint": "Jusqu’à 3 photos de ce que vous avez vu (déchets, mousse, film huileux). Elles sont compressées sur votre téléphone ; la localisation est retirée.",
+    "add": "Ajouter une photo",
+    "remove": "Retirer la photo {{index}}",
+    "alt": "Photo de pollution {{index}}",
+    "uploading": "Compression et envoi...",
+    "full": "{{max}} photos ajoutées - le maximum.",
+    "empty": "Aucune photo pour l’instant.",
+    "errors": {
+      "type": "Choisissez une image JPEG, PNG ou WebP.",
+      "size": "Cette image dépasse 5 Mo.",
+      "decode": "Impossible de lire cette image.",
+      "tooLarge": "Cette image reste trop lourde après compression."
+    }
   }
 }

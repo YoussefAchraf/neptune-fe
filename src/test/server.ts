@@ -11,5 +11,6 @@ import { moderationHandlers } from './handlers/moderationHandlers';
 import { orgAnalyticsHandlers } from './handlers/orgAnalyticsHandlers';
 import { organizationHandlers } from './handlers/organizationHandlers';
 import { orgBillingHandlers } from './handlers/orgBillingHandlers';
+import { photoHandlers } from './handlers/photoHandlers';
 
-export const server = setupServer(...authHandlers, ...moderationHandlers, ...dataHandlers, ...assistantHandlers, ...healthHandlers, ...organizationHandlers, ...orgAnalyticsHandlers, ...orgBillingHandlers);
+export const server = setupServer(...authHandlers, ...moderationHandlers, ...photoHandlers, ...dataHandlers, ...assistantHandlers, ...healthHandlers, ...organizationHandlers, ...orgAnalyticsHandlers, ...orgBillingHandlers);

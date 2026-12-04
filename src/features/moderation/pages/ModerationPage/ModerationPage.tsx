@@ -20,6 +20,7 @@ import { Spinner } from '@/shared/components/Spinner/Spinner';
 import { EmptyState, ErrorState } from '@/shared/components/States/States';
 import { Tabs } from '@/shared/components/Tabs/Tabs';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
+import { env } from '@/shared/lib/env';
 import { formatDate } from '@/shared/lib/format';
 import { regionsToText } from '@/shared/lib/regions';
 import { toast } from '@/shared/lib/toast';
@@ -108,6 +109,15 @@ function ReportQueue(): ReactElement {
                   {report.pollutionTypes.length ? ` - ${report.pollutionTypes.map((type) => t(`${data.pollutionTypeKeyPrefix}${type}`)).join(', ')}` : ''}
                 </span>
                 <span className={styles.notes}>{report.notes ?? t(data.noNotesKey)}</span>
+                {report.photos.length ? (
+                  <span className={styles.photos}>
+                    {report.photos.map((photo, index) => (
+                      <a key={photo.id} href={`${env.apiBaseUrl}${photo.url}`} target="_blank" rel="noreferrer noopener">
+                        <img className={styles.photo} src={`${env.apiBaseUrl}${photo.url}`} alt={t(data.photoAltKey, { index: index + 1 })} loading="lazy" decoding="async" />
+                      </a>
+                    ))}
+                  </span>
+                ) : null}
               </div>
               <div className={styles.actions}>
                 <Button variant="primary" size="sm" icon="check" loading={busy && review.variables.decision === 'validate'} disabled={busy}
