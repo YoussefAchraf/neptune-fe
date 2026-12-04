@@ -1,6 +1,6 @@
 /**
  * LAYER    features/<name>/pages/<Thing>Page
- * ROLE     Account (UI-DESIGN 6.8): tabs Profile | Security | Preferences, synced with ?tab= so a tab can be
+ * ROLE     Account (UI-DESIGN 6.8): tabs Profile | Security | Preferences | Your data (GDPR, task 013), synced with ?tab= so a tab can be
  *          linked and survives a reload. Other features add tabs through `extraTabs` (composed in routes/, since
  *          features never import each other): Health (009). Behind ProtectedRoute: the user is known.
  */
@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
 import data from './AccountPage.data.json';
 import styles from './AccountPage.module.css';
+import { AccountDataPanel } from '../../components/AccountDataPanel/AccountDataPanel';
 import { ChangePasswordForm } from '../../components/ChangePasswordForm/ChangePasswordForm';
 import { ProfileForm } from '../../components/ProfileForm/ProfileForm';
 import { useCurrentUser } from '../../hooks/useCurrentUser';
@@ -76,6 +77,11 @@ export default function AccountPage({ extraTabs = [] }: { extraTabs?: IAccountEx
                 {t(data.privacyTextKey)}
               </Banner>
             </div>
+          ) : null}
+          {tab === 'data' ? (
+            <SectionCard title={t(data.dataTitleKey)} description={t(data.dataTextKey)}>
+              <AccountDataPanel />
+            </SectionCard>
           ) : null}
           {extra ? (
             <SectionCard title={extra.title} description={extra.description}>

@@ -13,6 +13,7 @@ export const paths = {
   forgotPassword: '/forgot-password',
   resetPassword: '/reset-password',
   verifyEmail: '/verify-email',
+  accountDeleted: '/account-deleted',
   sessions: '/sessions',
   newSession: '/sessions/new',
   account: '/account',

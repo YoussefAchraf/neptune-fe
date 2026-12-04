@@ -1,0 +1,7 @@
+{
+  "titleKey": "auth:deleted.title",
+  "introKey": "auth:deleted.intro",
+  "pointsLabelKey": "auth:deleted.pointsLabel",
+  "points": ["auth:deleted.pointSignedOut", "auth:deleted.pointPurge", "auth:deleted.pointSessions", "auth:deleted.pointEmail"],
+  "homeKey": "auth:deleted.home"
+}
