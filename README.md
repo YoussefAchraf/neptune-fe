@@ -95,15 +95,10 @@ Authorization is always enforced by the API; guards only shape the experience.
 <!-- AUTO-GENERATED:CHANGES:START -->
 <!-- Do not edit by hand: written by `npm run docs:readme` from docs/. -->
 
-**Unreleased (merged into dev)**
+**0.2.2 - 2026-12-04**
 
 _Added_
 - Landing page content (019): product overview, key figures, features, audiences, "How it works" (#how),
-
-**0.2.1 - 2026-12-04**
-
-_Fixed_
-- Permissions-Policy allows geolocation for the site itself, so the map "locate me" button works (019).
 
 <!-- AUTO-GENERATED:CHANGES:END -->
 

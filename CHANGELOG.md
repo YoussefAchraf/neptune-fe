@@ -9,6 +9,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-04
+
 ### Added
 - Landing page content (019): product overview, key figures, features, audiences, "How it works" (#how),
   "For organizations" (#organizations) with plans, trust, FAQ and a final call to action (EN / FR).
