@@ -1,9 +1,11 @@
 @import '@/styles/breakpoints.css';
 
-/* SpotDetailPage - forecast first, facts aside on desktop. */
+/* SpotDetailPage - mobile first: forecast, water signal, then facts (2 columns from 480 px); from 1024 px the
+   facts become a sticky aside (one column), wider from 1280 px. The shell provides the side gutters. */
 .page {
   display: grid;
   gap: var(--space-4);
+  min-inline-size: 0;
 }
 
 .layout {
@@ -31,13 +33,31 @@
   white-space: nowrap;
 }
 
+@media (--bp-tablet) {
+  .page {
+    gap: var(--space-5);
+  }
+}
+
 @media (--bp-desktop) {
   .layout {
     grid-template-columns: minmax(0, 1fr) 18rem;
+    gap: var(--space-8);
+  }
+
+  .facts dl {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .facts {
     position: sticky;
     inset-block-start: calc(var(--header-height) + var(--space-6));
+  }
+}
+
+@media (--bp-wide) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    gap: var(--space-10);
   }
 }
