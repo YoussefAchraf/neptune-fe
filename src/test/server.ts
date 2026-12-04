@@ -7,8 +7,9 @@ import { assistantHandlers } from './handlers/assistantHandlers';
 import { authHandlers } from './handlers/authHandlers';
 import { dataHandlers } from './handlers/dataHandlers';
 import { healthHandlers } from './handlers/healthHandlers';
+import { moderationHandlers } from './handlers/moderationHandlers';
 import { orgAnalyticsHandlers } from './handlers/orgAnalyticsHandlers';
 import { organizationHandlers } from './handlers/organizationHandlers';
 import { orgBillingHandlers } from './handlers/orgBillingHandlers';
 
-export const server = setupServer(...authHandlers, ...dataHandlers, ...assistantHandlers, ...healthHandlers, ...organizationHandlers, ...orgAnalyticsHandlers, ...orgBillingHandlers);
+export const server = setupServer(...authHandlers, ...moderationHandlers, ...dataHandlers, ...assistantHandlers, ...healthHandlers, ...organizationHandlers, ...orgAnalyticsHandlers, ...orgBillingHandlers);

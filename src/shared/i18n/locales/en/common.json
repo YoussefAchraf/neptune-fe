@@ -8,7 +8,8 @@
     "increase": "Increase {{label}}",
     "retry": "Try again",
     "dismiss": "Dismiss",
-    "close": "Close"
+    "close": "Close",
+    "cancel": "Cancel"
   },
   "prefs": {
     "theme": "Theme",
@@ -44,7 +45,9 @@
     "account": "Account",
     "admin": "Exports",
     "organizations": "Organizations",
-    "logSession": "Log session"
+    "logSession": "Log session",
+    "moderation": "Moderation",
+    "moderators": "Moderators"
   },
   "footer": {
     "tagline": "Surf forecasts, a 45-second session logbook and anonymized water-quality data for coastal protection.",

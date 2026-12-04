@@ -24,6 +24,8 @@ export interface ISpotMapOptions {
   focus: { lat: number; lng: number; zoom?: number } | null;
   onSelect: (spot: ISpotSummary) => void;
   onBoundsChange: (bbox: Bbox) => void;
+  /** A click on the map background (not a marker): used to pick a suggested spot position (task 014). */
+  onMapClick?: (position: { lat: number; lng: number }) => void;
   classes: ISpotMapClasses;
   attribution: string;
 }
@@ -39,12 +41,12 @@ const DEFAULT_CENTER: L.LatLngTuple = [45.2, -2.2];
 const DEFAULT_ZOOM = 5;
 const CLUSTER_CELL_PX = 56;
 
-export function useSpotMap({ spots, selectedId, focus, onSelect, onBoundsChange, classes, attribution }: ISpotMapOptions): ISpotMapControls {
+export function useSpotMap({ spots, selectedId, focus, onSelect, onBoundsChange, onMapClick, classes, attribution }: ISpotMapOptions): ISpotMapControls {
   const container = useRef<HTMLDivElement | null>(null);
   const map = useRef<L.Map | null>(null);
   const layer = useRef<L.LayerGroup | null>(null);
-  const callbacks = useRef({ onSelect, onBoundsChange });
-  callbacks.current = { onSelect, onBoundsChange };
+  const callbacks = useRef({ onSelect, onBoundsChange, onMapClick });
+  callbacks.current = { onSelect, onBoundsChange, onMapClick };
   const redraw = useRef<() => void>(() => undefined);
 
   useEffect(() => {
@@ -65,6 +67,10 @@ export function useSpotMap({ spots, selectedId, focus, onSelect, onBoundsChange,
       }, 300);
     };
     instance.on('moveend', report);
+    instance.on('click', (event: L.LeafletMouseEvent) => {
+      const position = event.latlng.wrap();
+      callbacks.current.onMapClick?.({ lat: position.lat, lng: position.lng });
+    });
     instance.on('zoomend', () => redraw.current());
     report();
     return () => {

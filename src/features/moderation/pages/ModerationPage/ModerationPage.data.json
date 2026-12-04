@@ -1,0 +1,33 @@
+{
+  "overlineKey": "moderation:page.overline",
+  "titleKey": "moderation:page.title",
+  "allRegionsKey": "moderation:page.allRegions",
+  "regionsKey": "moderation:page.regions",
+  "noRegionsKey": "moderation:page.noRegions",
+  "tabsLabelKey": "moderation:page.tabs",
+  "tabs": [
+    { "id": "spots", "labelKey": "moderation:page.tabSpots", "icon": "spot" },
+    { "id": "reports", "labelKey": "moderation:page.tabReports", "icon": "pollution" }
+  ],
+  "spotsEmptyKey": "moderation:spots.empty",
+  "spotsEmptyTextKey": "moderation:spots.emptyText",
+  "approveKey": "moderation:spots.approve",
+  "rejectKey": "moderation:spots.reject",
+  "approvedKey": "moderation:spots.approved",
+  "rejectedKey": "moderation:spots.rejected",
+  "openMapKey": "moderation:spots.openMap",
+  "spotMetaKey": "moderation:spots.meta",
+  "seabedKeyPrefix": "spots:seabed.",
+  "breakKeyPrefix": "spots:break.",
+  "reportsEmptyKey": "moderation:reports.empty",
+  "reportsEmptyTextKey": "moderation:reports.emptyText",
+  "validateKey": "moderation:reports.validate",
+  "rejectReportKey": "moderation:reports.reject",
+  "validatedKey": "moderation:reports.validated",
+  "rejectedReportKey": "moderation:reports.rejected",
+  "reportedKey": "moderation:reports.reported",
+  "noNotesKey": "moderation:reports.noNotes",
+  "pollutionKeyPrefix": "sessions:pollution.",
+  "pollutionTypeKeyPrefix": "sessions:pollutionTypes.",
+  "loadMoreKey": "moderation:page.loadMore"
+}

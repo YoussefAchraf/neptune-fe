@@ -8,7 +8,8 @@
     "increase": "Augmenter : {{label}}",
     "retry": "Réessayer",
     "dismiss": "Fermer la notification",
-    "close": "Fermer"
+    "close": "Fermer",
+    "cancel": "Annuler"
   },
   "prefs": {
     "theme": "Thème",
@@ -44,7 +45,9 @@
     "account": "Compte",
     "admin": "Exports",
     "organizations": "Organisations",
-    "logSession": "Noter une session"
+    "logSession": "Noter une session",
+    "moderation": "Modération",
+    "moderators": "Modérateurs"
   },
   "footer": {
     "tagline": "Prévisions surf, carnet de sessions en 45 secondes et données anonymisées sur la qualité de l'eau pour protéger le littoral.",

@@ -10,6 +10,9 @@ versions follow [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- Moderation (014): Suggest a spot from the map (dialog, pick on the map, my suggestions with status);
+  /moderation queues of suggested spots and flagged pollution reports (approve / validate / reject);
+  /admin/moderators to assign moderator regions (EN / FR).
 - Health check-ins (009): explicit, versioned consent (Account > Health and /check-in), one check-in per
   recent session with exclusive "No symptoms", a shell banner when check-ins are waiting, and withdrawal with a
   deletion warning; shown only when the backend health feature is on (EN / FR).

@@ -79,5 +79,32 @@
     "reef": "Reef",
     "mixed": "Mixed",
     "unknown": "Unknown"
+  },
+  "suggest": {
+    "open": "Suggest a spot",
+    "title": "Suggest a spot",
+    "description": "Missing spot? Tell us where it is. A moderator of the area checks it before it appears on the map.",
+    "name": "Spot name",
+    "city": "Town",
+    "country": "Country code",
+    "countryHint": "2 letters, e.g. FR",
+    "area": "Area code",
+    "areaHint": "Departement or province, e.g. 64",
+    "lat": "Latitude",
+    "lng": "Longitude",
+    "positionHint": "Type the coordinates or pick the place on the map.",
+    "pick": "Pick on the map",
+    "pickHint": "Click the map where the spot is.",
+    "pickCancel": "Back to the form",
+    "timezone": "Time zone",
+    "invalid": "Check this value",
+    "submit": "Send suggestion",
+    "sent": "Thanks! \"{{name}}\" will appear once a moderator approves it.",
+    "mineTitle": "Your suggestions",
+    "status": {
+      "pending": "Waiting for review",
+      "verified": "On the map",
+      "rejected": "Not accepted"
+    }
   }
 }

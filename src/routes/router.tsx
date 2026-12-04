@@ -12,7 +12,7 @@ import { createBrowserRouter, Outlet } from 'react-router-dom';
 import { paths, routePatterns } from './paths';
 import { RouteError } from './RouteError';
 import { GuestRoute } from './RouteGuards';
-import { AdaptiveShell, AdminOnly, HomeSwitch, MemberShell } from './Shells';
+import { AdaptiveShell, AdminOnly, HomeSwitch, MemberShell, ModeratorOnly } from './Shells';
 import { AssistantLauncher } from '@/features/assistant/components/AssistantLauncher/AssistantLauncher';
 import { ServerGate } from '@/features/server-status/components/ServerGate/ServerGate';
 import NotFoundPage from '@/features/system/pages/NotFoundPage/NotFoundPage';
@@ -82,7 +82,12 @@ export const routes: RouteObject[] = [
             children: [
               { path: paths.admin, ...page(() => import('@/features/admin/pages/AdminExportsPage/AdminExportsPage')) },
               { path: paths.adminOrganizations, ...page(() => import('@/features/organizations/pages/AdminOrganizationsPage/AdminOrganizationsPage')) },
+              { path: paths.adminModerators, ...page(() => import('@/features/moderation/pages/AdminModeratorsPage/AdminModeratorsPage')) },
             ],
+          },
+          {
+            element: <ModeratorOnly fallback={<NotFoundPage />} />,
+            children: [{ path: paths.moderation, ...page(() => import('@/features/moderation/pages/ModerationPage/ModerationPage')) }],
           },
         ],
       },

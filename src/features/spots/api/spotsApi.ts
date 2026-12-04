@@ -1,10 +1,11 @@
 /**
  * LAYER    features/<name>/api  (transport)
  * ROLE     Spots catalog and forecast (contracts/openapi/spots.yaml): list by map bbox or name search,
- *          spot detail, cached hourly forecast (503 FORECAST_UNAVAILABLE when no data at all).
+ *          spot detail, cached hourly forecast (503 FORECAST_UNAVAILABLE when no data at all); spot suggestions
+ *          and their review status (task 014, contracts/openapi/moderation.yaml).
  */
 import { apiClient } from '@/shared/lib/apiClient';
-import type { ISpot, ISpotForecast, ISpotList } from '@/shared/types/spot';
+import type { IReviewSpot, ISpot, ISpotForecast, ISpotList, ISpotSubmission } from '@/shared/types/spot';
 
 /** west,south,east,north in degrees. */
 export type Bbox = [number, number, number, number];
@@ -28,5 +29,15 @@ export const spotsApi = {
   async forecast(spotId: string): Promise<ISpotForecast> {
     const { data } = await apiClient.get<ISpotForecast>(`/v1/spots/${encodeURIComponent(spotId)}/forecast`);
     return data;
+  },
+
+  async submit(body: ISpotSubmission): Promise<IReviewSpot> {
+    const { data } = await apiClient.post<{ spot: IReviewSpot }>('/v1/spots', body);
+    return data.spot;
+  },
+
+  async mySubmissions(): Promise<IReviewSpot[]> {
+    const { data } = await apiClient.get<{ items: IReviewSpot[] }>('/v1/spots/submissions');
+    return data.items;
   },
 };

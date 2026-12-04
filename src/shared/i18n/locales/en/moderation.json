@@ -1,0 +1,54 @@
+{
+  "page": {
+    "overline": "Moderation",
+    "title": "Review queue",
+    "allRegions": "You review every region.",
+    "regions": "You review: {{regions}}.",
+    "noRegions": "No region is assigned to you yet - ask a super admin.",
+    "tabs": "Review queues",
+    "tabSpots": "Suggested spots",
+    "tabReports": "Pollution reports",
+    "loadMore": "Load more"
+  },
+  "spots": {
+    "empty": "No spot to review",
+    "emptyText": "Suggested spots of your regions appear here.",
+    "approve": "Approve",
+    "reject": "Reject",
+    "approved": "{{name}} is now on the map.",
+    "rejected": "{{name}} was rejected.",
+    "openMap": "See the place on OpenStreetMap",
+    "meta": "{{breakType}}, {{seabed}} - {{timezone}} - {{lat}}, {{lng}}"
+  },
+  "reports": {
+    "empty": "No report to review",
+    "emptyText": "Sessions with moderate or high pollution, or chemical / bacteriological pollution, appear here.",
+    "validate": "Validate",
+    "reject": "Reject",
+    "validated": "Report validated.",
+    "rejected": "Report rejected.",
+    "reported": "Session of {{date}} - {{region}}",
+    "noNotes": "No notes."
+  },
+  "admin": {
+    "overline": "Admin",
+    "title": "Moderators",
+    "description": "Moderators approve suggested spots and review pollution reports of their coastal regions.",
+    "addTitle": "Add a moderator",
+    "email": "Email of the account",
+    "regions": "Regions",
+    "regionsHint": "Comma-separated, e.g. FR-64, FR-40, ES-* (* = whole country)",
+    "regionsError": "Use COUNTRY-AREA, e.g. FR-64 or ES-*",
+    "add": "Make moderator",
+    "added": "{{name}} is now a moderator.",
+    "listTitle": "Current moderators",
+    "empty": "No moderator yet",
+    "edit": "Edit regions",
+    "remove": "Remove",
+    "removed": "{{name}} is no longer a moderator.",
+    "editTitle": "Regions of {{name}}",
+    "save": "Save",
+    "saved": "Regions saved.",
+    "tokenNote": "The new role applies at the user's next page load (within 15 minutes)."
+  }
+}

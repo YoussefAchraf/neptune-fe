@@ -18,6 +18,7 @@ export const spotsKeys = {
   search: (q: string) => [...spotsKeys.all, 'search', q.trim().toLowerCase()] as const,
   detail: (spotId: string) => [...spotsKeys.all, 'detail', spotId] as const,
   forecast: (spotId: string) => [...spotsKeys.all, 'forecast', spotId] as const,
+  submissions: (userId: string) => [...spotsKeys.all, 'submissions', userId] as const,
 };
 
 export const spotsQueries = {
