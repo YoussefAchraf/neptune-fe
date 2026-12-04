@@ -52,12 +52,14 @@
 
 .link {
   display: inline-flex;
+  flex: none;
   align-items: center;
   min-block-size: var(--touch-target-min);
   padding-inline: var(--space-3);
   border-radius: var(--radius-md);
   color: var(--color-text-muted);
   font-weight: var(--font-weight-medium);
+  white-space: nowrap;
   text-decoration: none;
 }
 
@@ -77,9 +79,15 @@
 
 .end {
   display: flex;
+  flex: none;
   align-items: center;
   gap: var(--space-2);
   margin-inline-start: auto;
+}
+
+/* Labels never break inside the bar (long French labels: "Se connecter", "Pour les organisations"). */
+.end a {
+  white-space: nowrap;
 }
 
 .desktopOnly {
@@ -203,11 +211,26 @@
   }
 }
 
+/* Laptops (1024-1279 px): a tighter bar so the longest locale fits on one line; roomier from 1280 px. */
 @media (--bp-desktop) {
+  .bar {
+    gap: var(--space-3);
+  }
+
   .nav {
     display: flex;
+    flex: none;
+    gap: var(--space-0-5);
+    margin-inline-start: var(--space-3);
+  }
+
+  .nav .link {
+    padding-inline: var(--space-2);
+    font-size: var(--font-size-200);
+  }
+
+  .end {
     gap: var(--space-1);
-    margin-inline-start: var(--space-6);
   }
 
   .desktopOnly {
@@ -221,5 +244,25 @@
 
   .footerInner {
     grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
+}
+
+@media (--bp-wide) {
+  .bar {
+    gap: var(--space-4);
+  }
+
+  .nav {
+    gap: var(--space-1);
+    margin-inline-start: var(--space-6);
+  }
+
+  .nav .link {
+    padding-inline: var(--space-3);
+    font-size: var(--font-size-300);
+  }
+
+  .end {
+    gap: var(--space-2);
   }
 }
