@@ -2,14 +2,15 @@
  * LAYER    features/<name>/pages/<Thing>Page/use<Thing>Page.ts  (page LOGIC)
  * ROLE     Map state: visible bbox -> spots, name search, the selected spot (kept in ?spot= so it can be
  *          linked and survives a reload), map / list view; "Suggest a spot" (task 014, signed-in users): the
- *          dialog opens at the map centre, and "pick on map" closes it until the next map click.
+ *          dialog opens at the map centre, and "pick on map" closes it until the next map click; spots with
+ *          pollution reports in the last 72 h (task 021) for the marker dot and the list badge.
  */
 import type { UseQueryResult } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import type { Bbox } from '../../api/spotsApi';
 import type { IPosition } from '../../components/SuggestSpotDialog/useSuggestSpotDialog';
-import { useSpot, useSpotSearch, useSpotsInBbox } from '../../hooks/useSpots';
+import { useSpot, useSpotSearch, useSpotSignals, useSpotsInBbox } from '../../hooks/useSpots';
 import { useSessionUser } from '@/shared/hooks/useSessionUser';
 import type { ISpot, ISpotList, ISpotSummary } from '@/shared/types/spot';
 
@@ -28,6 +29,8 @@ export interface IMapPageState {
   canSuggest: boolean;
   suggest: { open: boolean; picking: boolean; position: IPosition | null; start: () => void; pick: () => void; cancelPick: () => void; close: () => void };
   onMapClick: ((position: IPosition) => void) | undefined;
+  /** Spot ids with pollution reports in the last 72 h (task 021); empty while loading or on error. */
+  reportedIds: ReadonlySet<string>;
 }
 
 export function useMapPage(): IMapPageState {
@@ -42,6 +45,8 @@ export function useMapPage(): IMapPageState {
   const linked = useSpot(selectedId ?? '');
   const spots = useMemo(() => area.data?.items ?? [], [area.data]);
   const user = useSessionUser();
+  const signals = useSpotSignals();
+  const reportedIds = useMemo<ReadonlySet<string>>(() => new Set(signals.data?.items.map((item) => item.spotId) ?? []), [signals.data]);
   const [suggestOpen, setSuggestOpen] = useState(false);
   const [picking, setPicking] = useState(false);
   const [position, setPosition] = useState<IPosition | null>(null);
@@ -67,6 +72,7 @@ export function useMapPage(): IMapPageState {
 
   return {
     spots,
+    reportedIds,
     area,
     setBbox,
     query,

@@ -1,0 +1,18 @@
+/* SpotSignalCard - recent-report banner, 30-day figures, optional symptom shares, disclaimer. */
+.body {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-200);
+  font-weight: var(--font-weight-semibold);
+}
+
+.muted {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-200);
+}

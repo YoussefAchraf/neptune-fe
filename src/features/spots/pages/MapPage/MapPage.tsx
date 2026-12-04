@@ -86,7 +86,7 @@ export default function MapPage(): ReactElement {
       </div>
 
       <div className={styles.stage}>
-        <SpotMap spots={page.spots} selectedId={page.selected?.id ?? null} focus={page.focus} onSelect={page.select} onBoundsChange={page.setBbox} onMapClick={page.onMapClick} loading={page.area.isFetching && !page.area.data} />
+        <SpotMap spots={page.spots} selectedId={page.selected?.id ?? null} focus={page.focus} onSelect={page.select} onBoundsChange={page.setBbox} onMapClick={page.onMapClick} reportedIds={page.reportedIds} reportedLabel={t(data.reportedKey)} loading={page.area.isFetching && !page.area.data} />
         {page.view === 'list' ? (
           <section className={styles.listPanel} aria-labelledby="spot-list-title">
             <h2 id="spot-list-title" className={styles.listTitle}>
@@ -105,6 +105,11 @@ export default function MapPage(): ReactElement {
                         <span className={styles.listPlace}>
                           {spot.city}, {spot.countryCode}
                         </span>
+                        {page.reportedIds.has(spot.id) ? (
+                          <Badge tone="warning" icon="pollution" className={styles.listBadge}>
+                            {t(data.reportedKey)}
+                          </Badge>
+                        ) : null}
                       </span>
                       <Icon name="chevronRight" size="sm" />
                     </Link>

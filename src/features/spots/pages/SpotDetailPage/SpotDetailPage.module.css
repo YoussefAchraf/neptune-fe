@@ -12,6 +12,9 @@
 }
 
 .main {
+  display: grid;
+  gap: var(--space-6);
+  align-content: start;
   min-inline-size: 0;
 }
 

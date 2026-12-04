@@ -1,5 +1,6 @@
 {
   "closeKey": "common:ui.close",
   "detailsKey": "spots:preview.details",
-  "logHereKey": "spots:preview.logHere"
+  "logHereKey": "spots:preview.logHere",
+  "reportedKey": "spots:preview.reported"
 }

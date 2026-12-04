@@ -10,6 +10,9 @@ versions follow [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- Water-quality signal (021): warning dot on map markers, list and preview for spots with pollution
+  reports in the last 72 h; "Water quality signal" card on the spot page (30-day reports by type,
+  k-anonymous symptom shares when health is on, official-results disclaimer) (EN / FR).
 - Accessibility and locales (018): axe-core sweep of every route, token contrast test (light / dark / Sun),
   npm run check:locales in verify (en / fr key, placeholder and empty-string parity).
 - Logger draft (017, ADR 0009): the session logger keeps its values on this device per user (debounced),
