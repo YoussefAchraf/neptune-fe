@@ -8,5 +8,6 @@
   "viewKey": "sessions:log.view",
   "anotherKey": "sessions:log.another",
   "mapKey": "sessions:log.backToMap",
-  "photosKey": "sessions:photos.title"
+  "photosKey": "sessions:photos.title",
+  "logbookKey": "sessions:log.logbook"
 }

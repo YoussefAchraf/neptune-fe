@@ -52,6 +52,9 @@ export function UserMenu(): ReactElement | null {
             <MenuItemLink to={paths.sessions} icon="sessions" onNavigate={close}>
               {t(data.sessionsKey)}
             </MenuItemLink>
+            <MenuItemLink to={paths.logbook} icon="activity" onNavigate={close}>
+              {t(data.logbookKey)}
+            </MenuItemLink>
             {user.organization ? (
               <MenuItemLink to={pathTo.organization(user.organization.slug)} icon="crowd" onNavigate={close}>
                 {t(data.organizationKey, { name: user.organization.name })}

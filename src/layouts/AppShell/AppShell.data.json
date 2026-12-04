@@ -21,6 +21,13 @@
       "mobile": true
     },
     {
+      "id": "logbook",
+      "labelKey": "common:nav.logbook",
+      "icon": "activity",
+      "path": "logbook",
+      "mobile": false
+    },
+    {
       "id": "account",
       "labelKey": "common:nav.account",
       "icon": "user",

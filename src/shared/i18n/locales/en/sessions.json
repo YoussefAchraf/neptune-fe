@@ -91,7 +91,8 @@
     "successText": "{{duration}} in the water. Thank you for your contribution!",
     "view": "View session",
     "another": "Log another",
-    "backToMap": "Back to map"
+    "backToMap": "Back to map",
+    "logbook": "See my logbook"
   },
   "edit": {
     "title": "Edit session",
@@ -141,5 +142,29 @@
       "decode": "This image could not be read.",
       "tooLarge": "This image is still too large after compression."
     }
+  },
+  "logbook": {
+    "title": "My logbook",
+    "description": "Your surfing at a glance: every session you log also helps protect the coast.",
+    "statsLabel": "My numbers",
+    "stats": {
+      "sessions": "Sessions",
+      "hours": "Hours in the water",
+      "spots": "Spots surfed",
+      "pollution": "Pollution reports"
+    },
+    "favorite": "Favourite spot:",
+    "since": "Logging since {{date}}",
+    "thisMonth_one": "{{count}} session this month",
+    "thisMonth_other": "{{count}} sessions this month",
+    "monthsTitle": "Sessions per month",
+    "monthsText": "The last 12 months (UTC months).",
+    "month": "Month",
+    "monthValue_one": "{{count}} session, {{hours}} h",
+    "monthValue_other": "{{count}} sessions, {{hours}} h",
+    "recentTitle": "Latest sessions",
+    "all": "All my sessions",
+    "pollutionHint_one": "You reported pollution once: it goes to the regional moderators and, anonymized, to coastal protection groups.",
+    "pollutionHint_other": "You reported pollution {{count}} times: these reports go to the regional moderators and to coastal protection groups, anonymized."
   }
 }

@@ -10,6 +10,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- Logbook (016): /logbook page - my totals, favourite spot, sessions per month (12 months) and latest
+  sessions; linked from the navigation, the account menu and the "Session logged" sheet (EN / FR).
 - Pollution photos (015): up to 3 photos per session, compressed in the browser (1280 px WebP / JPEG,
   EXIF dropped), added from the logger success sheet or the session page; thumbnails in the moderation
   queue; messages for too large / storage full (EN / FR).

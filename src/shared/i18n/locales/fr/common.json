@@ -47,7 +47,8 @@
     "organizations": "Organisations",
     "logSession": "Noter une session",
     "moderation": "Modération",
-    "moderators": "Modérateurs"
+    "moderators": "Modérateurs",
+    "logbook": "Carnet"
   },
   "footer": {
     "tagline": "Prévisions surf, carnet de sessions en 45 secondes et données anonymisées sur la qualité de l'eau pour protéger le littoral.",
