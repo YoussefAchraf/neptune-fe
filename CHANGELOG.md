@@ -9,6 +9,15 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- Responsive layout (024): public pages (spot detail, 404) sit in a centred column with side gutters;
+  the gutter grows to 48 px on wide screens and respects notches (viewport-fit=cover); spot detail spacing
+  per breakpoint (2-column facts on phones / tablets, sticky aside on desktop, wider on wide screens);
+  full-width page actions and swipeable organization tabs on phones; admin forms one field per row on phones;
+  no tap highlight / double-tap delay; print styles.
+- Shells (018): AuthShell tools bar is a header landmark; AppShell sidebar and bottom bar have distinct labels.
+- Organization overview (011) moved to /org/:orgSlug/about; the dashboard is the organization home.
+
 ### Added
 - Advocacy report (023): /org/:slug/report - yearly bathing season vs off-season report (shares,
   comparison table, months, busiest off-season spots, k-anonymous symptoms, method), year selector and
@@ -46,9 +55,6 @@ versions follow [Semantic Versioning](https://semver.org/).
   confirmation, last-admin message), then /account-deleted explains the next steps; sign-in shows
   ACCOUNT_DELETED (EN / FR).
 
-### Changed
-- Shells (018): AuthShell tools bar is a header landmark; AppShell sidebar and bottom bar have distinct labels.
-- Organization overview (011) moved to /org/:orgSlug/about; the dashboard is the organization home.
 
 ## [0.3.0] - 2026-12-04
 

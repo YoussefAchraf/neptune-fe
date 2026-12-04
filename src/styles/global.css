@@ -17,6 +17,11 @@
 
 html {
   text-size-adjust: 100%;
+
+  /* Native-app feel on touch screens (task 024): no grey tap flash (focus and :active styles give feedback),
+     no double-tap zoom delay. Pull-to-refresh is kept. */
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   scroll-padding-top: calc(var(--header-height) + var(--space-4));
   scroll-padding-bottom: calc(var(--bottom-nav-height) + var(--space-4));
 }
@@ -24,6 +29,9 @@ html {
 body {
   margin: 0;
   min-block-size: 100dvh;
+
+  /* Nothing may widen the page past the viewport on a phone (wide tables scroll inside their own box). */
+  overflow-x: clip;
   font-family: var(--font-family-base);
   font-size: var(--font-size-300);
   line-height: var(--line-height-body);

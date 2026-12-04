@@ -1,6 +1,6 @@
 @import '@/styles/breakpoints.css';
 
-/* PageHeader - title scale 700, actions wrap under the title on small screens. */
+/* PageHeader - title scale 700; actions under the title, full width on phones. */
 .header {
   display: grid;
   gap: var(--space-3);
@@ -52,14 +52,23 @@
   color: var(--color-text-muted);
 }
 
+/* Phones (task 024): actions fill the width like a native action bar, side by side when they fit, stacked
+   when they do not; from tablet they hug their content next to the title. */
 .actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
   gap: var(--space-2);
+  inline-size: 100%;
 }
 
 @media (--bp-tablet) {
   .header {
     margin-block-end: var(--space-8);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    inline-size: auto;
   }
 }

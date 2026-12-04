@@ -40,6 +40,21 @@ color tokens. Components never know which theme is active. A manual toggle would
 Usage in a CSS module: `@import '@/styles/breakpoints.css';` then `@media (--bp-tablet) { ... }`
 (`@custom-media`, because CSS variables do not work inside media queries).
 
+## Page layout and spacing (task 024)
+
+- Mobile first: base styles target a 360 px phone; every media query is a min-width `--bp-*`.
+- Shells own the side space. `--page-gutter` grows from 16 px (phones) to 48 px (wide screens) and is never
+  smaller than the safe-area insets (`viewport-fit=cover` in `index.html`). Content columns stop at
+  `--content-max` (75rem) and are centred: AppShell `main`, and PublicShell `main` on every page except
+  the landing and full-bleed routes (`handle: { fullBleed: true }`, e.g. the map), aligned with the header bar.
+- Vertical rhythm: 24 px above content on phones, 32 px from desktop; the bottom leaves room for the bottom
+  navigation (phones) and the home indicator.
+- Phones behave like a native app: page actions fill the width (side by side or stacked), section tabs are a
+  swipeable strip (OrgShell), no tap highlight or double-tap delay, the body never scrolls sideways (wide
+  tables scroll in their own box), touch targets are 44 px.
+- Print (`@media print`): elements with `data-print="hide"` (sidebar, top bar, bottom nav, assistant,
+  section tabs, report toolbar) are dropped and text prints dark on the light canvas.
+
 ## Component anatomy
 
 Every component is four co-located files: `<Thing>.tsx` (structure), `<Thing>.module.css` (presentation,

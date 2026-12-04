@@ -1,3 +1,5 @@
+@import '@/styles/breakpoints.css';
+
 /* AdminOrganizationsPage - create form, then the list of organizations. */
 .page {
   display: grid;
@@ -11,8 +13,14 @@
 
 .formRow {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-3);
+}
+
+/* Mobile first (task 024): one field per row on phones, three side by side from tablet. */
+@media (--bp-tablet) {
+  .formRow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .list {

@@ -3,6 +3,8 @@
  * ROLE     UI-DESIGN 3.2 #1: top bar (logo, Map / How it works / For organizations, language, theme, Sign in,
  *          Get started) that is transparent over the landing hero and turns solid after 8 px of scroll;
  *          on phones the links move into a drawer. Footer with data sources (Open-Meteo, OpenStreetMap).
+ *          Pages other than the landing and full-bleed routes (map) sit in a centred column aligned with the
+ *          header bar: max --content-max, --page-gutter on the sides (task 024).
  */
 import type { ReactElement } from 'react';
 import { useEffect, useState } from 'react';
@@ -87,7 +89,7 @@ export function PublicShell(): ReactElement {
         </div>
       </header>
       <OfflineBanner />
-      <main id={MAIN_ID} tabIndex={-1} className={fullBleed ? `${styles.main} ${styles.fullBleed}` : styles.main}>
+      <main id={MAIN_ID} tabIndex={-1} className={[styles.main, fullBleed ? styles.fullBleed : onLanding ? '' : styles.contained].filter(Boolean).join(' ')}>
         <Outlet />
       </main>
       {fullBleed ? null : (

@@ -93,7 +93,9 @@
   --sidebar-width-collapsed: 72px;
   --content-max: 75rem;
   --content-narrow: 40rem;
-  --page-gutter: clamp(1rem, 0.5rem + 2vw, 2rem);
+
+  /* Side padding of every page: 16 px on phones -> 48 px on wide screens, never inside a notch (task 024). */
+  --page-gutter: max(clamp(1rem, 0.25rem + 2.5vw, 3rem), env(safe-area-inset-left), env(safe-area-inset-right));
 
   /* Motion */
   --duration-instant: 80ms;

@@ -89,7 +89,7 @@ export default function SpotDetailPage(): ReactElement {
         </div>
         <SectionCard title={t(data.factsTitleKey)} className={styles.facts}>
           <KeyValueList
-            columns={1}
+            columns={2}
             items={[
               { id: 'break', label: t(data.breakKey), value: t(`${data.breakKeys}.${s.breakType}`), icon: 'sessions' },
               { id: 'seabed', label: t(data.seabedKey), value: t(`${data.seabedKeys}.${s.seabed}`), icon: 'rock' },

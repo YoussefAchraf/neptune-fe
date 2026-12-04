@@ -63,6 +63,12 @@
   outline: none;
 }
 
+@media (--bp-desktop) {
+  .main:not(.fullBleed) {
+    padding-block: var(--space-8) var(--space-16);
+  }
+}
+
 .fullBleed {
   max-inline-size: none;
   padding: 0;
