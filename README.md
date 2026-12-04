@@ -53,7 +53,7 @@ list read back from it - the proof that the whole chain is configured.
 | Feature | Status | Since | Summary |
 |---|---|---|---|
 | [Data exports](docs/features/admin.md) | released | 0.2.0 | Super admins download pseudonymized surf sessions as CSV for a date range of up to 366 days. |
-| [Neptune home](docs/features/home.md) | released | 0.1.0 | The landing page - what Neptune does for watermen (forecasts, a 45-second logbook) and why the data matters. |
+| [Neptune home](docs/features/home.md) | released | 0.1.0 | The landing page - product overview, key figures, features, how it works (#how), offer for organizations (#organizations), trust, FAQ. |
 | [Sign in and session](docs/features/auth.md) | released | 0.1.0 | Account creation with email verification, sign-in, password reset, a profile and security page, and a session that survives reloads and silently renews. |
 | [Spot map and forecasts](docs/features/spots.md) | released | 0.2.0 | Browse surf spots on a clustered map or a searchable list, open a spot preview, and read its marine forecast (now, 24 hours, 7 days). |
 | [Surf session logbook](docs/features/sessions.md) | released | 0.2.0 | Log a surf session in under a minute (spot, times, crowd, products, visible pollution, notes), list my sessions by month, read and edit one. |
@@ -95,10 +95,10 @@ Authorization is always enforced by the API; guards only shape the experience.
 <!-- AUTO-GENERATED:CHANGES:START -->
 <!-- Do not edit by hand: written by `npm run docs:readme` from docs/. -->
 
-**0.2.1 - 2026-12-04**
+**0.2.2 - 2026-12-04**
 
-_Fixed_
-- Permissions-Policy allows geolocation for the site itself, so the map "locate me" button works (019).
+_Added_
+- Landing page content (019): product overview, key figures, features, audiences, "How it works" (#how),
 
 <!-- AUTO-GENERATED:CHANGES:END -->
 
