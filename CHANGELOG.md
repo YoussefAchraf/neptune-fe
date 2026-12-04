@@ -9,6 +9,13 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- In-app assistant (020): floating "Ask Neptune" bubble opening a chat panel (suggested questions, typed-out
+  answers, spot chips, page links, errors with retry), shown when the backend reports it enabled (EN / FR).
+
+### Fixed
+- ServerGate tests observe the "waking" phase with a longer slow threshold (flaky under load).
+
 ## [0.2.2] - 2026-12-04
 
 ### Added

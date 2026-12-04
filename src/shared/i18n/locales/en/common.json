@@ -75,6 +75,7 @@
     "EMAIL_NOT_VERIFIED": "Confirm your email address first: open the link we sent you.",
     "CONSENT_REQUIRED": "This needs your consent to health-data collection.",
     "FORECAST_UNAVAILABLE": "The forecast is unavailable right now. Try again later.",
+    "ASSISTANT_UNAVAILABLE": "The assistant is unavailable right now. Try again in a moment.",
     "INTERNAL_ERROR": "Something went wrong on our side.",
     "NETWORK_ERROR": "The server could not be reached.",
     "TIMEOUT": "The server took too long to answer.",

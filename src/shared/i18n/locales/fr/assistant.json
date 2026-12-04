@@ -1,0 +1,38 @@
+{
+  "launcher": {
+    "open": "Ouvrir l'assistant Neptune",
+    "short": "Demander à Neptune"
+  },
+  "panel": {
+    "title": "Assistant Neptune",
+    "subtitle": "Spots, prévisions et vos sessions",
+    "close": "Fermer l'assistant",
+    "newChat": "Nouvelle conversation",
+    "thinking": "L'assistant rédige une réponse",
+    "logLabel": "Conversation avec l'assistant"
+  },
+  "welcome": {
+    "title": "Bonjour, comment puis-je vous aider ?",
+    "text": "Posez-moi une question sur les prévisions d'un spot, les spots de Neptune, ou demandez un bilan de vos sessions : temps dans l'eau, spots favoris, pollution signalée.",
+    "guest": "Posez-moi une question sur les prévisions d'un spot, les spots de Neptune ou le fonctionnement de Neptune. Connectez-vous pour obtenir le bilan de vos sessions.",
+    "suggestionsLabel": "Essayez"
+  },
+  "suggestions": {
+    "forecast": "Quelles sont les conditions à Hossegor demain matin ?",
+    "reefs": "Quels spots sont des reef breaks ?",
+    "free": "Neptune est-il gratuit, et qui voit mes données ?",
+    "privacy": "Comment Neptune aide-t-il à protéger le littoral ?",
+    "report": "Fais-moi un bilan de mes sessions",
+    "pollution": "Où ai-je signalé de la pollution ?",
+    "logHow": "Comment enregistrer une session ?"
+  },
+  "input": {
+    "label": "Votre question",
+    "placeholder": "Une question sur un spot, une prévision ou vos sessions...",
+    "send": "Envoyer",
+    "counter_one": "{{count}} caractère restant",
+    "counter_other": "{{count}} caractères restants",
+    "disclaimer": "Les réponses ne portent que sur Neptune et peuvent contenir des erreurs. Ne partagez pas d'informations de santé."
+  },
+  "retry": "Réessayer"
+}

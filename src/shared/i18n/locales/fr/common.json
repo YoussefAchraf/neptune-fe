@@ -75,6 +75,7 @@
     "EMAIL_NOT_VERIFIED": "Confirmez d'abord votre adresse e-mail avec le lien que nous vous avons envoyé.",
     "CONSENT_REQUIRED": "Cette action nécessite votre consentement à la collecte de données de santé.",
     "FORECAST_UNAVAILABLE": "Les prévisions sont indisponibles pour le moment. Réessayez plus tard.",
+    "ASSISTANT_UNAVAILABLE": "L'assistant est indisponible pour le moment. Réessayez dans un instant.",
     "INTERNAL_ERROR": "Un problème est survenu de notre côté.",
     "NETWORK_ERROR": "Le serveur est injoignable.",
     "TIMEOUT": "Le serveur a mis trop de temps à répondre.",

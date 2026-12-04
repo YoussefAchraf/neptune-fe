@@ -8,8 +8,8 @@
 import {
   Activity, ArrowLeft, ArrowRight, Calendar, Check, ChevronDown, ChevronLeft, ChevronRight, CircleAlert, CircleCheck,
   Clock, CloudOff, Compass, Contrast, Download, Droplets, Eye, EyeOff, FileDown, Fish, Flag, Inbox, Info, Languages,
-  LifeBuoy, List, LocateFixed, Lock, LogOut, Mail, Map as MapIcon, MapPin, Menu, Minus, Monitor, Moon, Mountain,
-  Navigation, PanelLeftClose, PanelLeftOpen, Pencil, Plus, RefreshCw, Sailboat, Search, Settings, Shield, Ship,
+  LifeBuoy, List, LocateFixed, Lock, LogOut, Mail, Map as MapIcon, MapPin, Menu, MessageCircle, Minus, Monitor, Moon, Mountain,
+  Navigation, PanelLeftClose, PanelLeftOpen, Pencil, Plus, RefreshCw, Sailboat, Search, SendHorizontal, Settings, Shield, Ship,
   Sparkles, Sun, Thermometer, Timer, TriangleAlert, User, Users, Waves, Wind, X, ZoomIn, ZoomOut,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
@@ -21,6 +21,8 @@ const ICONS = {
   admin: Shield,
   arrowLeft: ArrowLeft,
   arrowRight: ArrowRight,
+  assistant: MessageCircle,
+  sparkles: Sparkles,
   back: ChevronLeft,
   calendar: Calendar,
   check: Check,
@@ -61,6 +63,7 @@ const ICONS = {
   rock: Mountain,
   sailingBoat: Sailboat,
   search: Search,
+  send: SendHorizontal,
   sessions: Waves,
   settings: Settings,
   show: Eye,
