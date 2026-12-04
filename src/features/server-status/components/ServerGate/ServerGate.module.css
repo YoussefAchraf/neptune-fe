@@ -14,7 +14,7 @@
 
 .leaving {
   pointer-events: none;
-  animation: fadeOut var(--duration-slow) var(--ease-standard) forwards;
+  animation: global(fadeOut) var(--duration-slow) var(--ease-standard) forwards;
 }
 
 .content {
@@ -23,7 +23,7 @@
   gap: var(--space-4);
   max-inline-size: 28rem;
   text-align: center;
-  animation: fadeIn var(--duration-slow) var(--ease-standard) var(--duration-base) both;
+  animation: global(fadeIn) var(--duration-slow) var(--ease-standard) var(--duration-base) both;
 }
 
 .pulse {

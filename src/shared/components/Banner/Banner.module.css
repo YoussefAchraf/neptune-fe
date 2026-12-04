@@ -8,7 +8,7 @@
   border: var(--border-width) solid transparent;
   border-inline-start-width: 4px;
   border-radius: var(--radius-md);
-  animation: fadeIn var(--duration-base) var(--ease-decelerate);
+  animation: global(fadeIn) var(--duration-base) var(--ease-decelerate);
 }
 
 .icon {

@@ -149,7 +149,7 @@
 }
 
 .chipCheck {
-  animation: popIn var(--duration-base) var(--ease-spring);
+  animation: global(popIn) var(--duration-base) var(--ease-spring);
 }
 
 .hint {

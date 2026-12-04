@@ -14,7 +14,7 @@
   border-radius: var(--radius-xl) var(--radius-xl) 0 0;
   background: var(--color-surface-raised);
   box-shadow: var(--shadow-lg);
-  animation: slideUp var(--duration-slow) var(--ease-spring);
+  animation: global(slideUp) var(--duration-slow) var(--ease-spring);
 }
 
 .handle {
@@ -68,7 +68,7 @@
     border: var(--border-width) solid var(--color-border);
     border-radius: var(--radius-xl);
     align-content: start;
-    animation-name: slideInRight;
+    animation-name: global(slideInRight);
     animation-timing-function: var(--ease-emphasized);
   }
 

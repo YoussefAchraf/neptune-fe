@@ -67,7 +67,7 @@
   font-size: var(--font-size-200);
   box-shadow: var(--shadow-md);
   white-space: nowrap;
-  animation: riseIn var(--duration-base) var(--ease-decelerate);
+  animation: global(riseIn) var(--duration-base) var(--ease-decelerate);
 }
 
 .stage {
@@ -87,7 +87,7 @@
   padding: calc(var(--control-height-lg) + var(--space-6)) var(--page-gutter) var(--space-4);
   overflow: hidden;
   background: var(--color-bg);
-  animation: fadeIn var(--duration-base) var(--ease-standard);
+  animation: global(fadeIn) var(--duration-base) var(--ease-standard);
 }
 
 .listTitle {

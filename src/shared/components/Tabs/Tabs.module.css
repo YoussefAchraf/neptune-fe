@@ -64,7 +64,7 @@
 .panel {
   min-inline-size: 0;
   border-radius: var(--radius-md);
-  animation: fadeIn var(--duration-base) var(--ease-decelerate);
+  animation: global(fadeIn) var(--duration-base) var(--ease-decelerate);
 }
 
 @media (--bp-desktop) {

@@ -126,7 +126,7 @@
   gap: var(--space-1);
   font-size: var(--font-size-200);
   color: var(--color-danger);
-  animation: fadeIn var(--duration-fast) var(--ease-decelerate);
+  animation: global(fadeIn) var(--duration-fast) var(--ease-decelerate);
 }
 
 .error svg {

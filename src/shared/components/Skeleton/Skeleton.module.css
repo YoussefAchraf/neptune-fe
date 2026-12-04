@@ -4,7 +4,7 @@
   border-radius: var(--radius-sm);
   background: linear-gradient(90deg, var(--color-surface-sunken) 30%, var(--color-shimmer) 50%, var(--color-surface-sunken) 70%);
   background-size: 300% 100%;
-  animation: shimmer 1.4s linear infinite;
+  animation: global(shimmer) 1.4s linear infinite;
 }
 
 .text {

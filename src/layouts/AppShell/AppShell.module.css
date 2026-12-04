@@ -56,7 +56,7 @@
   max-inline-size: var(--content-max);
   margin-inline: auto;
   padding: var(--space-6) var(--page-gutter) calc(var(--bottom-nav-height) + var(--space-10));
-  animation: riseIn var(--duration-base) var(--ease-decelerate);
+  animation: global(riseIn) var(--duration-base) var(--ease-decelerate);
 }
 
 .main:focus {
@@ -133,7 +133,7 @@
   background: var(--color-highlight);
   color: var(--color-on-highlight);
   box-shadow: var(--shadow-md);
-  animation: popIn var(--duration-slow) var(--ease-spring);
+  animation: global(popIn) var(--duration-slow) var(--ease-spring);
   transition:
     transform var(--duration-instant) var(--ease-standard),
     background-color var(--duration-fast) var(--ease-standard);
@@ -259,7 +259,7 @@
     border-radius: 0 var(--radius-full) var(--radius-full) 0;
     background: var(--color-primary);
     content: '';
-    animation: fadeIn var(--duration-base) var(--ease-standard);
+    animation: global(fadeIn) var(--duration-base) var(--ease-standard);
   }
 
   .logButton {
