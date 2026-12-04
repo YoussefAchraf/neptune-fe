@@ -1,0 +1,4 @@
+/* CheckInBanner - a slim notice under the top bar of the signed-in shell. */
+.wrap {
+  padding: var(--space-3) var(--space-4) 0;
+}

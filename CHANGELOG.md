@@ -9,6 +9,11 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Health check-ins (009): explicit, versioned consent (Account > Health and /check-in), one check-in per
+  recent session with exclusive "No symptoms", a shell banner when check-ins are waiting, and withdrawal with a
+  deletion warning; shown only when the backend health feature is on (EN / FR).
+
 ## [0.3.0] - 2026-12-04
 
 ### Added

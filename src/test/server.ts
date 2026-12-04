@@ -6,5 +6,6 @@ import { setupServer } from 'msw/node';
 import { assistantHandlers } from './handlers/assistantHandlers';
 import { authHandlers } from './handlers/authHandlers';
 import { dataHandlers } from './handlers/dataHandlers';
+import { healthHandlers } from './handlers/healthHandlers';
 
-export const server = setupServer(...authHandlers, ...dataHandlers, ...assistantHandlers);
+export const server = setupServer(...authHandlers, ...dataHandlers, ...assistantHandlers, ...healthHandlers);

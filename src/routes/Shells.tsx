@@ -12,6 +12,7 @@ import { paths } from './paths';
 import styles from './RouteGuards.module.css';
 import { UserMenu } from '@/features/auth/components/UserMenu/UserMenu';
 import { useCurrentUser } from '@/features/auth/hooks/useCurrentUser';
+import { CheckInBanner } from '@/features/health/components/CheckInBanner/CheckInBanner';
 import { AppShell } from '@/layouts/AppShell/AppShell';
 import { PublicShell } from '@/layouts/PublicShell/PublicShell';
 import { Spinner } from '@/shared/components/Spinner/Spinner';
@@ -27,7 +28,7 @@ function Pending(): ReactElement {
 export function AdaptiveShell(): ReactElement {
   const { data: user, isPending } = useCurrentUser();
   if (isPending) return <Pending />;
-  return user ? <AppShell role={user.platformRole} userMenu={<UserMenu />} /> : <PublicShell />;
+  return user ? <AppShell role={user.platformRole} userMenu={<UserMenu />} notice={<CheckInBanner />} /> : <PublicShell />;
 }
 
 export function MemberShell(): ReactElement {
@@ -35,7 +36,7 @@ export function MemberShell(): ReactElement {
   const location = useLocation();
   if (isPending) return <Pending />;
   if (!user) return <Navigate to={paths.signIn} replace state={{ from: `${location.pathname}${location.search}` }} />;
-  return <AppShell role={user.platformRole} userMenu={<UserMenu />} />;
+  return <AppShell role={user.platformRole} userMenu={<UserMenu />} notice={<CheckInBanner />} />;
 }
 
 /** "/" : the landing for visitors, the map for signed-in users. */

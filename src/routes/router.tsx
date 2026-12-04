@@ -59,7 +59,8 @@ export const routes: RouteObject[] = [
       {
         element: <MemberShell />,
         children: [
-          { path: paths.account, ...page(() => import('@/features/auth/pages/AccountPage/AccountPage')) },
+          { path: paths.account, ...page(() => import('./AccountRoute').then((module) => ({ default: module.AccountRoute }))) },
+          { path: paths.checkIn, ...page(() => import('@/features/health/pages/CheckInPage/CheckInPage')) },
           { path: paths.sessions, ...page(() => import('@/features/sessions/pages/MySessionsPage/MySessionsPage')) },
           { path: paths.newSession, ...page(() => import('@/features/sessions/pages/LogSessionPage/LogSessionPage')) },
           { path: routePatterns.session, ...page(() => import('@/features/sessions/pages/SessionDetailPage/SessionDetailPage')) },

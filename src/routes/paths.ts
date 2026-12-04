@@ -16,6 +16,7 @@ export const paths = {
   sessions: '/sessions',
   newSession: '/sessions/new',
   account: '/account',
+  checkIn: '/check-in',
   admin: '/admin',
 } as const;
 

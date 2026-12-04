@@ -8,6 +8,7 @@ import { afterAll, afterEach, beforeAll } from 'vitest';
 import { resetAssistantDb } from './handlers/assistantHandlers';
 import { resetAuthDb } from './handlers/authHandlers';
 import { resetDataDb } from './handlers/dataHandlers';
+import { resetHealthDb } from './handlers/healthHandlers';
 import { server } from './server';
 import { i18n } from '@/shared/i18n';
 
@@ -17,6 +18,7 @@ beforeAll(async () => {
   resetAuthDb();
   resetDataDb();
   resetAssistantDb();
+  resetHealthDb();
 });
 
 afterEach(() => {
@@ -25,6 +27,7 @@ afterEach(() => {
   resetAuthDb();
   resetDataDb();
   resetAssistantDb();
+  resetHealthDb();
 });
 
 afterAll(() => {
