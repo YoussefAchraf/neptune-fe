@@ -4,7 +4,8 @@ import { durationMinutes, emptySession, localDate, sessionSchema, toContent } fr
 const NOW = new Date(2026, 6, 1, 10, 7);
 
 function issues(values: Partial<ReturnType<typeof emptySession>>): Record<string, string> {
-  const result = sessionSchema.safeParse({ ...emptySession('spot-1', new Date()), date: localDate(0), startTime: '00:00', endTime: '00:30', ...values });
+  // Yesterday: a fixed time today could still be in the future when the suite runs just after midnight.
+  const result = sessionSchema.safeParse({ ...emptySession('spot-1', new Date()), date: localDate(-1), startTime: '00:00', endTime: '00:30', ...values });
   return result.success ? {} : Object.fromEntries(result.error.issues.map((issue) => [issue.path.join('.'), issue.message]));
 }
 
