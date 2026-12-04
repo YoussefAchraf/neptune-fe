@@ -10,6 +10,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- Accessibility and locales (018): axe-core sweep of every route, token contrast test (light / dark / Sun),
+  npm run check:locales in verify (en / fr key, placeholder and empty-string parity).
 - Logger draft (017, ADR 0009): the session logger keeps its values on this device per user (debounced),
   restores them with a notice and a Discard action, submits only manually; cleared on success and logout.
 - Logbook (016): /logbook page - my totals, favourite spot, sessions per month (12 months) and latest
@@ -37,6 +39,7 @@ versions follow [Semantic Versioning](https://semver.org/).
   ACCOUNT_DELETED (EN / FR).
 
 ### Changed
+- Shells (018): AuthShell tools bar is a header landmark; AppShell sidebar and bottom bar have distinct labels.
 - Organization overview (011) moved to /org/:orgSlug/about; the dashboard is the organization home.
 
 ## [0.3.0] - 2026-12-04

@@ -51,3 +51,19 @@ live in `src/shared/components/` and are created on the second need, not specula
 | Component | Purpose | Status |
 |---|---|---|
 | `Spinner` | Loading indicator (route chunks, lists, buttons) | implemented |
+
+## Accessibility and localization checks (task 018, WCAG 2.2 AA)
+
+- **axe on every route** - `src/test/a11y.test.tsx` renders the real route tree (MSW backend) for each URL,
+  signed out and as a super admin who is also an organization admin, and fails on any axe-core violation.
+  A new route must be added to its tables. Color contrast is off there (jsdom cannot compute it).
+- **Token contrast** - `src/styles/contrast.test.ts` parses `tokens.css` and checks text pairs >= 4.5:1 and UI
+  marks (strong borders, focus ring, chart colors) >= 3:1 in light, dark, Sun light and Sun dark.
+- **Focus** - every `outline: none` sits on a `:focus-visible` rule that draws `--shadow-focus` (or an inset
+  focus-ring shadow), or on a non-interactive focus target (`main`, headings focused after navigation).
+- **Landmarks** - shells use `header`, `main`, `nav` and `aside`; two landmarks of one kind carry different
+  labels (sidebar "Main navigation" vs bottom bar "Quick navigation").
+- **Locales** - `npm run check:locales` (part of `verify`): same namespaces and keys in `en` and `fr`, same
+  `{{placeholders}}` per key, no string empty in one locale only. `<html lang>` follows the active language
+  (`src/shared/i18n/index.ts`); dates and numbers go through `src/shared/lib/format.ts` (Intl, per locale).
+- **Lighthouse** - not part of `verify`; run it by hand on `npm run build && npm run preview` (mobile preset).

@@ -37,7 +37,9 @@
     "how": "How it works",
     "orgs": "For organizations",
     "signIn": "Sign in",
-    "getStarted": "Get started"
+    "getStarted": "Get started",
+    "sidebar": "Sidebar",
+    "bottomNav": "Quick navigation"
   },
   "nav": {
     "map": "Map",

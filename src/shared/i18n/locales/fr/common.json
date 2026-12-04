@@ -37,7 +37,9 @@
     "how": "Comment ça marche",
     "orgs": "Pour les organisations",
     "signIn": "Se connecter",
-    "getStarted": "Commencer"
+    "getStarted": "Commencer",
+    "sidebar": "Barre latérale",
+    "bottomNav": "Navigation rapide"
   },
   "nav": {
     "map": "Carte",
