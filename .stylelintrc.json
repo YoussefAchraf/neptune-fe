@@ -60,7 +60,17 @@
         "message": "Keyframes are camelCase (shared names in src/styles/motion.css)"
       }
     ],
-    "no-descending-specificity": null
+    "no-descending-specificity": null,
+    "declaration-property-value-no-unknown": [
+      true,
+      {
+        "ignoreProperties": {
+          "/^animation(-name)?$/": [
+            "/global[(]/"
+          ]
+        }
+      }
+    ]
   },
   "overrides": [
     {

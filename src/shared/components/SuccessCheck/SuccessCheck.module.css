@@ -6,7 +6,7 @@
 
 .circle {
   transform-origin: center;
-  animation: popIn var(--duration-slow) var(--ease-spring);
+  animation: global(popIn) var(--duration-slow) var(--ease-spring);
 }
 
 .success .circle {
@@ -28,7 +28,7 @@
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 4;
-  animation: drawStroke var(--duration-slower) var(--ease-decelerate) var(--duration-base) forwards;
+  animation: global(drawStroke) var(--duration-slower) var(--ease-decelerate) var(--duration-base) forwards;
 }
 
 .success .check {

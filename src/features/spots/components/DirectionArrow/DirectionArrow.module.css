@@ -11,7 +11,7 @@
   flex: none;
   color: var(--color-primary);
   transform: rotate(var(--rotation));
-  animation: rotateIn var(--duration-slow) var(--ease-decelerate);
+  animation: global(rotateIn) var(--duration-slow) var(--ease-decelerate);
 }
 
 .arrow svg {

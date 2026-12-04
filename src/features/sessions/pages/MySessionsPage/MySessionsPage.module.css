@@ -27,7 +27,7 @@
   display: grid;
   gap: var(--space-3);
   margin: 0;
-  animation: riseIn var(--duration-base) var(--ease-standard);
+  animation: global(riseIn) var(--duration-base) var(--ease-standard);
 }
 
 .more {

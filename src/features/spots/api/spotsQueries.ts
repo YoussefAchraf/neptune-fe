@@ -25,6 +25,6 @@ export const spotsQueries = {
     queryOptions({ queryKey: spotsKeys.bbox(bbox), queryFn: () => spotsApi.listInBbox(roundBbox(bbox)), staleTime: 300_000, placeholderData: keepPreviousData }),
   search: (q: string) =>
     queryOptions({ queryKey: spotsKeys.search(q), queryFn: () => spotsApi.search(q.trim()), staleTime: 300_000, enabled: q.trim().length >= 2 }),
-  detail: (spotId: string) => queryOptions({ queryKey: spotsKeys.detail(spotId), queryFn: () => spotsApi.get(spotId), staleTime: 300_000 }),
-  forecast: (spotId: string) => queryOptions({ queryKey: spotsKeys.forecast(spotId), queryFn: () => spotsApi.forecast(spotId), staleTime: 600_000 }),
+  detail: (spotId: string) => queryOptions({ queryKey: spotsKeys.detail(spotId), queryFn: () => spotsApi.get(spotId), staleTime: 300_000, enabled: spotId.length > 0 }),
+  forecast: (spotId: string) => queryOptions({ queryKey: spotsKeys.forecast(spotId), queryFn: () => spotsApi.forecast(spotId), staleTime: 600_000, enabled: spotId.length > 0 }),
 };

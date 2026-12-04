@@ -77,7 +77,7 @@
   background: var(--color-surface-raised);
   box-shadow: var(--shadow-md);
   list-style: none;
-  animation: scaleIn var(--duration-base) var(--ease-decelerate);
+  animation: global(scaleIn) var(--duration-base) var(--ease-decelerate);
   transform-origin: top center;
 }
 

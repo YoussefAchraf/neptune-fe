@@ -57,7 +57,7 @@
   background: var(--color-primary);
   box-shadow: var(--shadow-sm);
   transition: transform var(--duration-fast) var(--ease-standard);
-  animation: popIn var(--duration-base) var(--ease-spring);
+  animation: global(popIn) var(--duration-base) var(--ease-spring);
 }
 
 .marker:hover span {
@@ -77,7 +77,7 @@
   border: 3px solid var(--color-highlight);
   border-radius: var(--radius-full);
   content: '';
-  animation: pulseRing 600ms var(--ease-decelerate) 2;
+  animation: global(pulseRing) 600ms var(--ease-decelerate) 2;
   opacity: 0;
 }
 
@@ -100,7 +100,7 @@
   font-weight: var(--font-weight-bold);
   font-variant-numeric: var(--font-numeric);
   transition: transform var(--duration-fast) var(--ease-standard);
-  animation: popIn var(--duration-base) var(--ease-spring);
+  animation: global(popIn) var(--duration-base) var(--ease-spring);
 }
 
 .cluster:hover span {
@@ -123,7 +123,7 @@
   background-size: 300% 100%;
   opacity: 0.5;
   pointer-events: none;
-  animation: shimmer 1.4s linear infinite;
+  animation: global(shimmer) 1.4s linear infinite;
 }
 
 .controls {

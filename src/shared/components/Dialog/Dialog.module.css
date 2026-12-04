@@ -15,12 +15,12 @@
 }
 
 .dialog[open] {
-  animation: slideUp var(--duration-slow) var(--ease-emphasized);
+  animation: global(slideUp) var(--duration-slow) var(--ease-emphasized);
 }
 
 .dialog::backdrop {
   background: var(--color-scrim);
-  animation: fadeIn var(--duration-base) var(--ease-standard);
+  animation: global(fadeIn) var(--duration-base) var(--ease-standard);
 }
 
 .panel {
@@ -67,7 +67,7 @@
   }
 
   .dialog[open] {
-    animation: scaleIn var(--duration-slow) var(--ease-emphasized);
+    animation: global(scaleIn) var(--duration-slow) var(--ease-emphasized);
   }
 
   .sm {

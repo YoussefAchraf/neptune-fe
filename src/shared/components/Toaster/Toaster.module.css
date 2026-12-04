@@ -25,7 +25,7 @@
   background: var(--color-surface-raised);
   box-shadow: var(--shadow-lg);
   pointer-events: auto;
-  animation: riseIn var(--duration-base) var(--ease-decelerate);
+  animation: global(riseIn) var(--duration-base) var(--ease-decelerate);
 }
 
 .icon {
@@ -82,7 +82,7 @@
   background: currentcolor;
   opacity: 0.35;
   transform-origin: left;
-  animation: progressShrink 5s linear forwards;
+  animation: global(progressShrink) 5s linear forwards;
 }
 
 .success .progress {
@@ -105,6 +105,6 @@
   }
 
   .toast {
-    animation-name: slideInRight;
+    animation-name: global(slideInRight);
   }
 }

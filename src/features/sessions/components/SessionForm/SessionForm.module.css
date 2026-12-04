@@ -102,7 +102,7 @@
 .durationValue {
   font-weight: var(--font-weight-bold);
   font-variant-numeric: tabular-nums;
-  animation: popIn var(--duration-base) var(--ease-emphasized);
+  animation: global(popIn) var(--duration-base) var(--ease-emphasized);
 }
 
 .hint {

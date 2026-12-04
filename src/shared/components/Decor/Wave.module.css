@@ -10,7 +10,7 @@
 .track {
   inline-size: 200%;
   block-size: 100%;
-  animation: waveDrift 12s linear infinite;
+  animation: global(waveDrift) 12s linear infinite;
 }
 
 .track path {

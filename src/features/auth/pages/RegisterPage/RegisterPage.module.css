@@ -24,5 +24,5 @@
     linear-gradient(to bottom right, transparent calc(50% - 2px), var(--color-primary) calc(50% - 1px), var(--color-primary) calc(50% + 1px), transparent calc(50% + 2px)) left / 50% 100% no-repeat,
     linear-gradient(to bottom left, transparent calc(50% - 2px), var(--color-primary) calc(50% - 1px), var(--color-primary) calc(50% + 1px), transparent calc(50% + 2px)) right / 50% 100% no-repeat,
     var(--color-primary-soft);
-  animation: popIn var(--duration-slow) var(--ease-spring);
+  animation: global(popIn) var(--duration-slow) var(--ease-spring);
 }
