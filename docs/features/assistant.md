@@ -1,8 +1,8 @@
 ---
 feature: assistant
 title: In-app assistant
-status: in-progress
-since: unreleased
+status: released
+since: 0.3.0
 task: 020
 summary: Floating "Ask Neptune" bubble on every screen that opens a chat about spots, forecasts and the user's own sessions.
 routes: every route (floating launcher, shown only when GET /v1/assistant reports enabled)
