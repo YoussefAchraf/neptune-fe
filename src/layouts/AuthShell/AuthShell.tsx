@@ -39,7 +39,7 @@ export function AuthShell(): ReactElement {
         <Wave className={styles.wave} />
       </aside>
       <div className={styles.formSide}>
-        <div className={styles.tools}>
+        <header className={styles.tools}>
           <Link to={paths.home} className={styles.back}>
             <Icon name="arrowLeft" size="sm" />
             {t(data.backKey)}
@@ -48,7 +48,7 @@ export function AuthShell(): ReactElement {
             <LanguageSwitch compact />
             <ThemeToggleButton />
           </div>
-        </div>
+        </header>
         <OfflineBanner />
         <main id={MAIN_ID} tabIndex={-1} className={styles.main}>
           <Outlet />

@@ -122,6 +122,7 @@ Authorization is always enforced by the API; guards only shape the experience.
 **Unreleased (merged into dev)**
 
 _Added_
+- Accessibility and locales (018): axe-core sweep of every route, token contrast test (light / dark / Sun),
 - Logger draft (017, ADR 0009): the session logger keeps its values on this device per user (debounced),
 - Logbook (016): /logbook page - my totals, favourite spot, sessions per month (12 months) and latest
 - Pollution photos (015): up to 3 photos per session, compressed in the browser (1280 px WebP / JPEG,
@@ -132,6 +133,7 @@ _Added_
 - Organization billing (012): /org/:orgSlug/billing with plan, status, seats and regions, offers and checkout
 - Your data (013): Account > Your data downloads the GDPR export and deletes the account (password + typed
 _Changed_
+- Shells (018): AuthShell tools bar is a header landmark; AppShell sidebar and bottom bar have distinct labels.
 - Organization overview (011) moved to /org/:orgSlug/about; the dashboard is the organization home.
 
 **0.3.0 - 2026-12-04**
