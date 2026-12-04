@@ -33,13 +33,15 @@ export interface IAppShellProps {
   role: string;
   /** User menu (top bar, right). */
   userMenu: ReactNode;
+  /** Optional notice under the top bar (e.g. pending health check-ins), supplied by routes/Shells.tsx. */
+  notice?: ReactNode;
 }
 
 function href(item: INavItem): string {
   return paths[item.path as keyof typeof paths] as string;
 }
 
-export function AppShell({ role, userMenu }: IAppShellProps): ReactElement {
+export function AppShell({ role, userMenu, notice }: IAppShellProps): ReactElement {
   const { t } = useTranslation();
   const { sidebarCollapsed, setSidebarCollapsed } = useTheme();
   const fullBleed = useFullBleed();
@@ -98,6 +100,7 @@ export function AppShell({ role, userMenu }: IAppShellProps): ReactElement {
           <div className={styles.topEnd}>{userMenu}</div>
         </header>
         <OfflineBanner />
+        {notice}
         <main id={MAIN_ID} tabIndex={-1} className={fullBleed ? `${styles.main} ${styles.fullBleed}` : styles.main}>
           <Outlet />
         </main>

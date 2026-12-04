@@ -1,0 +1,10 @@
+{
+  "titleKey": "health:page.title",
+  "descriptionKey": "health:page.description",
+  "consentTitleKey": "health:consent.title",
+  "offTitleKey": "health:page.offTitle",
+  "offTextKey": "health:page.offText",
+  "emptyTitleKey": "health:page.emptyTitle",
+  "emptyTextKey": "health:page.emptyText",
+  "sessionsKey": "health:page.sessions"
+}

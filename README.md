@@ -59,6 +59,7 @@ list read back from it - the proof that the whole chain is configured.
 | [Spot map and forecasts](docs/features/spots.md) | released | 0.2.0 | Browse surf spots on a clustered map or a searchable list, open a spot preview, and read its marine forecast (now, 24 hours, 7 days). |
 | [Surf session logbook](docs/features/sessions.md) | released | 0.2.0 | Log a surf session in under a minute (spot, times, crowd, products, visible pollution, notes), list my sessions by month, read and edit one. |
 | [Wake-up splash (server gate)](docs/features/server-status.md) | released | 0.1.0 | An animated splash says the server is waking up; the app appears only when the backend and its database are ready. |
+| [Health check-ins](docs/features/health.md) | in-progress | - | Opt in to health check-ins (explicit, versioned consent), then say after each session whether you had otitis, gastroenteritis or skin irritation; withdraw at any time. |
 
 <!-- AUTO-GENERATED:FEATURES:END -->
 
@@ -74,6 +75,7 @@ Feature pages: [docs/features/](docs/features/). Release history: [CHANGELOG.md]
 | `/` | public | [Neptune home](docs/features/home.md) | released |
 | `/account` | protected | [Sign in and session](docs/features/auth.md) | released |
 | `/admin` | role:super_admin | [Data exports](docs/features/admin.md) | released |
+| `/check-in` | protected | [Health check-ins](docs/features/health.md) | in-progress |
 | `/forgot-password` | guest | [Sign in and session](docs/features/auth.md) | released |
 | `/map` | public | [Spot map and forecasts](docs/features/spots.md) | released |
 | `/register` | guest | [Sign in and session](docs/features/auth.md) | released |
@@ -95,6 +97,11 @@ Authorization is always enforced by the API; guards only shape the experience.
 
 <!-- AUTO-GENERATED:CHANGES:START -->
 <!-- Do not edit by hand: written by `npm run docs:readme` from docs/. -->
+
+**Unreleased (merged into dev)**
+
+_Added_
+- Health check-ins (009): explicit, versioned consent (Account > Health and /check-in), one check-in per
 
 **0.3.0 - 2026-12-04**
 
