@@ -2,6 +2,7 @@
   "overlineKey": "organizations:shell.overline",
   "navKey": "organizations:shell.nav",
   "dashboardKey": "organizations:shell.dashboard",
+  "billingKey": "organizations:shell.billing",
   "aboutKey": "organizations:shell.about",
   "membersKey": "organizations:shell.members",
   "notFoundTitleKey": "organizations:shell.notFoundTitle",

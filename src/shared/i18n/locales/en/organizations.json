@@ -29,7 +29,8 @@
     "description": "{{plan}} plan - you are {{role}}",
     "descriptionSuperAdmin": "{{plan}} plan - super admin access",
     "dashboard": "Dashboard",
-    "about": "About"
+    "about": "About",
+    "billing": "Billing"
   },
   "overview": {
     "title": "At a glance",
@@ -222,6 +223,44 @@
       "done": "Your download has started."
     },
     "emptyTitle": "No sessions in this period",
-    "emptyText": "Nobody logged a session at a spot in your regions for these dates. Try a longer period or another spot."
+    "emptyText": "Nobody logged a session at a spot in your regions for these dates. Try a longer period or another spot.",
+    "pausedTitle": "Dashboard paused",
+    "pausedText": "Your organization subscription has ended. An admin can subscribe again from Billing.",
+    "pausedAction": "Go to billing"
+  },
+  "billing": {
+    "currentTitle": "Your plan",
+    "plan": "Plan",
+    "status": "Subscription",
+    "seats": "Seats",
+    "seatsValue": "{{used}} of {{limit}} used",
+    "regions": "Regions",
+    "regionsAll": "Every region",
+    "regionsValue_one": "Up to {{count}} region",
+    "regionsValue_other": "Up to {{count}} regions",
+    "ngoTitle": "Granted by Neptune",
+    "ngoText": "Your organization uses the NGO plan for free, with every region and 25 seats. Nothing to pay.",
+    "successTitle": "Subscription confirmed",
+    "successText": "Thank you. Your organization is on the {{plan}} plan; the receipt comes by email from the payment provider.",
+    "canceledTitle": "Checkout canceled",
+    "canceledText": "Nothing was charged. You can choose a plan whenever you are ready.",
+    "pausedTitle": "Dashboard and exports paused",
+    "pausedText": "The subscription has ended. Choose a plan to get the dashboard and the exports back; your members and settings are kept.",
+    "pastDueTitle": "Payment overdue",
+    "pastDueText": "The last payment failed. Update the payment method in Manage billing to keep access.",
+    "fakeTitle": "Test mode",
+    "fakeText": "Payments are not configured on this server: choosing a plan activates it at once, without any charge.",
+    "offersTitle": "Choose a plan",
+    "offersText": "Billed monthly through our payment provider. Change or cancel at any time.",
+    "offerSeats_one": "{{count}} seat",
+    "offerSeats_other": "{{count}} seats",
+    "offerRegions_one": "{{count}} region",
+    "offerRegions_other": "{{count}} regions",
+    "offerFeatures": "Dashboard, maps and CSV / GeoJSON exports",
+    "choose": "Choose {{plan}}",
+    "manageTitle": "Manage billing",
+    "manageText": "Payment method, invoices, plan change and cancelation, on the payment provider’s secure page.",
+    "manage": "Manage billing",
+    "adminOnly": "Only organization admins can change the plan."
   }
 }

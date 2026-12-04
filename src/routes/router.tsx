@@ -67,6 +67,7 @@ export const routes: RouteObject[] = [
             children: [
               { index: true, ...page(() => import('@/features/organizations/pages/OrgDashboardPage/OrgDashboardPage')) },
               { path: routePatterns.organizationMembers, ...page(() => import('@/features/organizations/pages/OrgMembersPage/OrgMembersPage')) },
+              { path: routePatterns.organizationBilling, ...page(() => import('@/features/organizations/pages/OrgBillingPage/OrgBillingPage')) },
               { path: routePatterns.organizationAbout, ...page(() => import('@/features/organizations/pages/OrgOverviewPage/OrgOverviewPage')) },
             ],
           },
