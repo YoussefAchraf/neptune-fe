@@ -95,6 +95,11 @@ Authorization is always enforced by the API; guards only shape the experience.
 <!-- AUTO-GENERATED:CHANGES:START -->
 <!-- Do not edit by hand: written by `npm run docs:readme` from docs/. -->
 
+**Unreleased (merged into dev)**
+
+_Fixed_
+- Permissions-Policy allows geolocation for the site itself, so the map "locate me" button works (019).
+
 **0.2.0 - 2026-12-04**
 
 _Added_
