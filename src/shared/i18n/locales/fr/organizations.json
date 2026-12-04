@@ -29,7 +29,8 @@
     "description": "Offre {{plan}} - vous êtes {{role}}",
     "descriptionSuperAdmin": "Offre {{plan}} - accès super admin",
     "dashboard": "Tableau de bord",
-    "about": "À propos"
+    "about": "À propos",
+    "billing": "Facturation"
   },
   "overview": {
     "title": "En bref",
@@ -222,6 +223,44 @@
       "done": "Votre téléchargement a commencé."
     },
     "emptyTitle": "Aucune session sur cette période",
-    "emptyText": "Personne n'a enregistré de session sur un spot de vos régions à ces dates. Essayez une période plus longue ou un autre spot."
+    "emptyText": "Personne n'a enregistré de session sur un spot de vos régions à ces dates. Essayez une période plus longue ou un autre spot.",
+    "pausedTitle": "Tableau de bord suspendu",
+    "pausedText": "L'abonnement de votre organisation est terminé. Un administrateur peut se réabonner depuis Facturation.",
+    "pausedAction": "Aller à la facturation"
+  },
+  "billing": {
+    "currentTitle": "Votre offre",
+    "plan": "Offre",
+    "status": "Abonnement",
+    "seats": "Places",
+    "seatsValue": "{{used}} sur {{limit}} utilisées",
+    "regions": "Régions",
+    "regionsAll": "Toutes les régions",
+    "regionsValue_one": "Jusqu'à {{count}} région",
+    "regionsValue_other": "Jusqu'à {{count}} régions",
+    "ngoTitle": "Offerte par Neptune",
+    "ngoText": "Votre organisation utilise gratuitement l'offre associative, avec toutes les régions et 25 places. Rien à payer.",
+    "successTitle": "Abonnement confirmé",
+    "successText": "Merci. Votre organisation est sur l'offre {{plan}} ; le reçu arrive par e-mail de la part du prestataire de paiement.",
+    "canceledTitle": "Paiement annulé",
+    "canceledText": "Rien n'a été débité. Vous pouvez choisir une offre quand vous le souhaitez.",
+    "pausedTitle": "Tableau de bord et exports suspendus",
+    "pausedText": "L'abonnement est terminé. Choisissez une offre pour retrouver le tableau de bord et les exports ; vos membres et réglages sont conservés.",
+    "pastDueTitle": "Paiement en retard",
+    "pastDueText": "Le dernier paiement a échoué. Mettez à jour le moyen de paiement dans Gérer la facturation pour garder l’accès.",
+    "fakeTitle": "Mode test",
+    "fakeText": "Les paiements ne sont pas configurés sur ce serveur : choisir une offre l'active immédiatement, sans aucun débit.",
+    "offersTitle": "Choisir une offre",
+    "offersText": "Facturation mensuelle via notre prestataire de paiement. Modifiable ou résiliable à tout moment.",
+    "offerSeats_one": "{{count}} place",
+    "offerSeats_other": "{{count}} places",
+    "offerRegions_one": "{{count}} région",
+    "offerRegions_other": "{{count}} régions",
+    "offerFeatures": "Tableau de bord, cartes et exports CSV / GeoJSON",
+    "choose": "Choisir {{plan}}",
+    "manageTitle": "Gérer la facturation",
+    "manageText": "Moyen de paiement, factures, changement d’offre et résiliation, sur la page sécurisée du prestataire.",
+    "manage": "Gérer la facturation",
+    "adminOnly": "Seuls les administrateurs de l'organisation peuvent changer d'offre."
   }
 }

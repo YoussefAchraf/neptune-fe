@@ -19,6 +19,9 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Organization dashboard (011): /org/:orgSlug shows key numbers, average crowd, an activity map with its spot
   table, sessions per month, products, pollution and health check-ins (small months hidden) for a period and
   spot, with CSV / GeoJSON exports; accessible SVG charts with a data table toggle (EN / FR).
+- Organization billing (012): /org/:orgSlug/billing with plan, status, seats and regions, offers and checkout
+  redirect for admins, the billing portal once subscribed, return notices, test-mode notice without payment keys,
+  and a paused dashboard when the subscription is canceled (new code SUBSCRIPTION_INACTIVE) (EN / FR).
 
 ### Changed
 - Organization overview (011) moved to /org/:orgSlug/about; the dashboard is the organization home.

@@ -4,7 +4,8 @@
  *          extract the data". Filters (date range, spot), key numbers, average crowd in the water, the activity
  *          map with its spot table, sessions per month, products used, visible pollution, health check-ins
  *          (months under 5 reports suppressed by the API) and the CSV / GeoJSON exports. Each block loads and
- *          fails on its own.
+ *          fails on its own. A canceled subscription (402 SUBSCRIPTION_INACTIVE, task 012) shows one paused state
+ *          linking to Billing.
  * A11Y     Every chart has a text alternative and a data table toggle; the map has the spot table.
  */
 import type { ReactElement, ReactNode } from 'react';
@@ -15,8 +16,9 @@ import styles from './OrgDashboardPage.module.css';
 import { useOrgDashboardPage } from './useOrgDashboardPage';
 import type { IHealthAnalytics, ISpotAggregate } from '../../api/analyticsApi';
 import { ActivityMap } from '../../components/ActivityMap/ActivityMap';
+import { pathTo } from '@/routes/paths';
 import { Banner } from '@/shared/components/Banner/Banner';
-import { Button } from '@/shared/components/Button/Button';
+import { Button, ButtonLink } from '@/shared/components/Button/Button';
 import { Card, SectionCard } from '@/shared/components/Card/Card';
 import { BarChart, ColumnChart } from '@/shared/components/Charts/Charts';
 import { SelectField, TextField } from '@/shared/components/Field/Field';
@@ -130,6 +132,7 @@ export default function OrgDashboardPage(): ReactElement {
   const locale = i18n.language;
   const sessionsHeader = t(data.sessionsHeaderKey);
   const exportError = page.exporting.error;
+  const paused = summary.error?.code === 'SUBSCRIPTION_INACTIVE';
 
   const download = (format: 'csv' | 'geojson'): void => {
     page.exporting.mutate({ format, range: page.range }, { onSuccess: () => toast.success(t(data.exportDoneKey)) });
@@ -161,7 +164,13 @@ export default function OrgDashboardPage(): ReactElement {
         </div>
       </SectionCard>
 
-      {page.valid ? (
+      {paused ? (
+        <EmptyState icon="lock" title={t(data.pausedTitleKey)} action={<ButtonLink to={pathTo.organizationBilling(orgSlug)} variant="primary">{t(data.pausedActionKey)}</ButtonLink>}>
+          {t(data.pausedTextKey)}
+        </EmptyState>
+      ) : null}
+
+      {page.valid && !paused ? (
         <>
           <Block query={summary}>
             {(value) =>

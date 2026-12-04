@@ -11,6 +11,7 @@ export const organizationKeys = {
   detail: (slug: string) => ['organizations', slug] as const,
   members: (slug: string) => ['organizations', slug, 'members'] as const,
   analytics: (slug: string) => ['organizations', slug, 'analytics'] as const,
+  billing: (slug: string) => ['organizations', slug, 'billing'] as const,
 };
 
 export const organizationQueries = {

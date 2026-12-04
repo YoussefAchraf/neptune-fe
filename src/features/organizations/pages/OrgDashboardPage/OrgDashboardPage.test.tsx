@@ -1,5 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { http, HttpResponse } from 'msw';
 import { Route, Routes } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import OrgDashboardPage from './OrgDashboardPage';
@@ -10,6 +11,7 @@ import { authDb, signInAs } from '@/test/handlers/authHandlers';
 import { analyticsDb } from '@/test/handlers/orgAnalyticsHandlers';
 import { addMembership } from '@/test/handlers/organizationHandlers';
 import { renderWithProviders } from '@/test/renderWithProviders';
+import { server } from '@/test/server';
 
 vi.mock('../../components/ActivityMap/useActivityMap', () => ({ useActivityMap: () => ({ current: null }) }));
 
@@ -105,5 +107,15 @@ describe('OrgDashboardPage', () => {
     const table = within(figure).getByRole('table', { name: 'Products used' });
     expect(within(table).getByRole('rowheader', { name: 'Sunscreen' })).toBeInTheDocument();
     expect(within(table).getByText('25')).toBeInTheDocument();
+  });
+});
+
+describe('OrgDashboardPage with a canceled subscription', () => {
+  it('shows one paused state linking to billing', async () => {
+    server.use(http.get('/api/v1/orgs/:slug/analytics/:section', () => HttpResponse.json({ error: 'canceled', code: 'SUBSCRIPTION_INACTIVE' }, { status: 402 })));
+    renderDashboard();
+    expect(await screen.findByText('Dashboard paused')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Go to billing' })).toHaveAttribute('href', '/org/surfrider/billing');
+    expect(screen.queryByRole('button', { name: 'Download CSV' })).not.toBeInTheDocument();
   });
 });

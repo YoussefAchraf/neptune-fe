@@ -60,6 +60,7 @@ list read back from it - the proof that the whole chain is configured.
 | [Surf session logbook](docs/features/sessions.md) | released | 0.2.0 | Log a surf session in under a minute (spot, times, crowd, products, visible pollution, notes), list my sessions by month, read and edit one. |
 | [Wake-up splash (server gate)](docs/features/server-status.md) | released | 0.1.0 | An animated splash says the server is waking up; the app appears only when the backend and its database are ready. |
 | [Health check-ins](docs/features/health.md) | in-progress | - | Opt in to health check-ins (explicit, versioned consent), then say after each session whether you had otitis, gastroenteritis or skin irritation; withdraw at any time. |
+| [Organization billing](docs/features/billing.md) | in-progress | - | Organization admins choose the pro or enterprise plan and leave for the payment provider's checkout, then manage billing in its portal; members see plan, status, seats and regions. |
 | [Organization dashboard](docs/features/org-analytics.md) | in-progress | - | Organization members read anonymized aggregates of the sessions in their regions (key numbers, crowd, activity map, sessions per month, products, pollution, health check-ins) and download CSV / GeoJSON exports. |
 | [Organizations](docs/features/organizations.md) | in-progress | - | Associations and customers get an organization space - overview, members with roles, email invites with seat limits; super admins create organizations and set their plan and regions. |
 
@@ -85,6 +86,7 @@ Feature pages: [docs/features/](docs/features/). Release history: [CHANGELOG.md]
 | `/org/:orgSlug` | protected | [Organization dashboard](docs/features/org-analytics.md) | in-progress |
 | `/org/:orgSlug/about` | protected | [Organization dashboard](docs/features/org-analytics.md) | in-progress |
 | `/org/:orgSlug/about` | protected | [Organizations](docs/features/organizations.md) | in-progress |
+| `/org/:orgSlug/billing` | protected | [Organization billing](docs/features/billing.md) | in-progress |
 | `/org/:orgSlug/members` | protected | [Organizations](docs/features/organizations.md) | in-progress |
 | `/register` | guest | [Sign in and session](docs/features/auth.md) | released |
 | `/reset-password` | public | [Sign in and session](docs/features/auth.md) | released |
@@ -112,6 +114,7 @@ _Added_
 - Health check-ins (009): explicit, versioned consent (Account > Health and /check-in), one check-in per
 - Organizations (010): organization space /org/:orgSlug (overview, members with roles, invites with seat limits,
 - Organization dashboard (011): /org/:orgSlug shows key numbers, average crowd, an activity map with its spot
+- Organization billing (012): /org/:orgSlug/billing with plan, status, seats and regions, offers and checkout
 _Changed_
 - Organization overview (011) moved to /org/:orgSlug/about; the dashboard is the organization home.
 
