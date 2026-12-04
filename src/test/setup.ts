@@ -9,6 +9,7 @@ import { resetAssistantDb } from './handlers/assistantHandlers';
 import { resetAuthDb } from './handlers/authHandlers';
 import { resetDataDb } from './handlers/dataHandlers';
 import { resetHealthDb } from './handlers/healthHandlers';
+import { resetOrgDb } from './handlers/organizationHandlers';
 import { server } from './server';
 import { i18n } from '@/shared/i18n';
 
@@ -19,6 +20,7 @@ beforeAll(async () => {
   resetDataDb();
   resetAssistantDb();
   resetHealthDb();
+  resetOrgDb();
 });
 
 afterEach(() => {
@@ -28,6 +30,7 @@ afterEach(() => {
   resetDataDb();
   resetAssistantDb();
   resetHealthDb();
+  resetOrgDb();
 });
 
 afterAll(() => {

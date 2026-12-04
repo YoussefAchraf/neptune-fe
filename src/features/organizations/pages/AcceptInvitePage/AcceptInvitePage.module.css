@@ -1,0 +1,17 @@
+/* AcceptInvitePage - one card: explanation, join button, result. */
+.page {
+  display: grid;
+  gap: var(--space-5);
+  max-width: 40rem;
+}
+
+.body {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}

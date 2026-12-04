@@ -1,0 +1,10 @@
+{
+  "titleKey": "organizations:accept.title",
+  "textKey": "organizations:accept.text",
+  "joinKey": "organizations:accept.join",
+  "joinedKey": "organizations:accept.joined",
+  "openKey": "organizations:accept.open",
+  "missingTokenKey": "organizations:accept.missingToken",
+  "errorKeyPrefix": "organizations:accept.",
+  "knownErrors": ["TOKEN_INVALID", "FORBIDDEN", "CONFLICT"]
+}

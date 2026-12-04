@@ -18,6 +18,8 @@ export const paths = {
   account: '/account',
   checkIn: '/check-in',
   admin: '/admin',
+  adminOrganizations: '/admin/organizations',
+  orgInvite: '/org-invite',
 } as const;
 
 /** Patterns with parameters (router only). */
@@ -25,6 +27,8 @@ export const routePatterns = {
   spot: '/spots/:spotId',
   session: '/sessions/:sessionId',
   editSession: '/sessions/:sessionId/edit',
+  organization: '/org/:orgSlug',
+  organizationMembers: '/org/:orgSlug/members',
 } as const;
 
 export const pathTo = {
@@ -34,4 +38,6 @@ export const pathTo = {
   editSession: (sessionId: string): string => `/sessions/${encodeURIComponent(sessionId)}/edit`,
   newSessionAt: (spotId: string): string => `/sessions/new?spot=${encodeURIComponent(spotId)}`,
   accountTab: (tab: string): string => `/account?tab=${encodeURIComponent(tab)}`,
+  organization: (slug: string): string => `/org/${encodeURIComponent(slug)}`,
+  organizationMembers: (slug: string): string => `/org/${encodeURIComponent(slug)}/members`,
 };

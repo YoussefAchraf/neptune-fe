@@ -1,0 +1,5 @@
+/* OrgOverviewPage - key facts, then what the data covers. */
+.page {
+  display: grid;
+  gap: var(--space-5);
+}

@@ -60,6 +60,15 @@ export const routes: RouteObject[] = [
         element: <MemberShell />,
         children: [
           { path: paths.account, ...page(() => import('./AccountRoute').then((module) => ({ default: module.AccountRoute }))) },
+          { path: paths.orgInvite, ...page(() => import('@/features/organizations/pages/AcceptInvitePage/AcceptInvitePage')) },
+          {
+            path: routePatterns.organization,
+            lazy: async () => ({ Component: (await import('@/features/organizations/components/OrgShell/OrgShell')).OrgShell }),
+            children: [
+              { index: true, ...page(() => import('@/features/organizations/pages/OrgOverviewPage/OrgOverviewPage')) },
+              { path: routePatterns.organizationMembers, ...page(() => import('@/features/organizations/pages/OrgMembersPage/OrgMembersPage')) },
+            ],
+          },
           { path: paths.checkIn, ...page(() => import('@/features/health/pages/CheckInPage/CheckInPage')) },
           { path: paths.sessions, ...page(() => import('@/features/sessions/pages/MySessionsPage/MySessionsPage')) },
           { path: paths.newSession, ...page(() => import('@/features/sessions/pages/LogSessionPage/LogSessionPage')) },
@@ -67,7 +76,10 @@ export const routes: RouteObject[] = [
           { path: routePatterns.editSession, ...page(() => import('@/features/sessions/pages/EditSessionPage/EditSessionPage')) },
           {
             element: <AdminOnly fallback={<NotFoundPage />} />,
-            children: [{ path: paths.admin, ...page(() => import('@/features/admin/pages/AdminExportsPage/AdminExportsPage')) }],
+            children: [
+              { path: paths.admin, ...page(() => import('@/features/admin/pages/AdminExportsPage/AdminExportsPage')) },
+              { path: paths.adminOrganizations, ...page(() => import('@/features/organizations/pages/AdminOrganizationsPage/AdminOrganizationsPage')) },
+            ],
           },
         ],
       },

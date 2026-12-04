@@ -6,11 +6,47 @@
   "expandKey": "common:shell.expand",
   "adminSectionKey": "common:shell.adminSection",
   "nav": [
-    { "id": "map", "labelKey": "common:nav.map", "icon": "map", "path": "map", "mobile": true },
-    { "id": "sessions", "labelKey": "common:nav.sessions", "icon": "sessions", "path": "sessions", "mobile": true },
-    { "id": "account", "labelKey": "common:nav.account", "icon": "user", "path": "account", "mobile": true }
+    {
+      "id": "map",
+      "labelKey": "common:nav.map",
+      "icon": "map",
+      "path": "map",
+      "mobile": true
+    },
+    {
+      "id": "sessions",
+      "labelKey": "common:nav.sessions",
+      "icon": "sessions",
+      "path": "sessions",
+      "mobile": true
+    },
+    {
+      "id": "account",
+      "labelKey": "common:nav.account",
+      "icon": "user",
+      "path": "account",
+      "mobile": true
+    }
   ],
   "adminNav": [
-    { "id": "admin", "labelKey": "common:nav.admin", "icon": "admin", "path": "admin", "roles": ["super_admin"] }
+    {
+      "id": "admin",
+      "labelKey": "common:nav.admin",
+      "icon": "admin",
+      "path": "admin",
+      "roles": [
+        "super_admin"
+      ],
+      "end": true
+    },
+    {
+      "id": "organizations",
+      "labelKey": "common:nav.organizations",
+      "icon": "crowd",
+      "path": "adminOrganizations",
+      "roles": [
+        "super_admin"
+      ]
+    }
   ]
 }
