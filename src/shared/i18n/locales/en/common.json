@@ -80,6 +80,7 @@
     "CONSENT_REQUIRED": "This needs your consent to health-data collection.",
     "SEAT_LIMIT_REACHED": "Your organization has no seat left for its plan. Remove a member or a pending invite, or upgrade the plan.",
     "SUBSCRIPTION_INACTIVE": "Your organization subscription has ended. An admin can subscribe again from Billing to get the dashboard and exports back.",
+    "ACCOUNT_DELETED": "This account is being deleted. It can no longer sign in, and its data will be erased within 30 days.",
     "FORECAST_UNAVAILABLE": "The forecast is unavailable right now. Try again later.",
     "ASSISTANT_UNAVAILABLE": "The assistant is unavailable right now. Try again in a moment.",
     "INTERNAL_ERROR": "Something went wrong on our side.",

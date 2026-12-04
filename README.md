@@ -63,6 +63,7 @@ list read back from it - the proof that the whole chain is configured.
 | [Organization billing](docs/features/billing.md) | in-progress | - | Organization admins choose the pro or enterprise plan and leave for the payment provider's checkout, then manage billing in its portal; members see plan, status, seats and regions. |
 | [Organization dashboard](docs/features/org-analytics.md) | in-progress | - | Organization members read anonymized aggregates of the sessions in their regions (key numbers, crowd, activity map, sessions per month, products, pollution, health check-ins) and download CSV / GeoJSON exports. |
 | [Organizations](docs/features/organizations.md) | in-progress | - | Associations and customers get an organization space - overview, members with roles, email invites with seat limits; super admins create organizations and set their plan and regions. |
+| [Your data (export and account deletion)](docs/features/gdpr.md) | in-progress | - | Account > Your data lets a user download everything Neptune holds about them and delete their account with a typed confirmation; an explanation page follows the sign-out. |
 
 <!-- AUTO-GENERATED:FEATURES:END -->
 
@@ -77,6 +78,8 @@ Feature pages: [docs/features/](docs/features/). Release history: [CHANGELOG.md]
 |---|---|---|---|
 | `/` | public | [Neptune home](docs/features/home.md) | released |
 | `/account` | protected | [Sign in and session](docs/features/auth.md) | released |
+| `/account-deleted` | public | [Your data (export and account deletion)](docs/features/gdpr.md) | in-progress |
+| `/account?tab=data` | protected | [Your data (export and account deletion)](docs/features/gdpr.md) | in-progress |
 | `/admin` | role:super_admin | [Data exports](docs/features/admin.md) | released |
 | `/admin/organizations` | role:super_admin | [Organizations](docs/features/organizations.md) | in-progress |
 | `/check-in` | protected | [Health check-ins](docs/features/health.md) | in-progress |
@@ -115,6 +118,7 @@ _Added_
 - Organizations (010): organization space /org/:orgSlug (overview, members with roles, invites with seat limits,
 - Organization dashboard (011): /org/:orgSlug shows key numbers, average crowd, an activity map with its spot
 - Organization billing (012): /org/:orgSlug/billing with plan, status, seats and regions, offers and checkout
+- Your data (013): Account > Your data downloads the GDPR export and deletes the account (password + typed
 _Changed_
 - Organization overview (011) moved to /org/:orgSlug/about; the dashboard is the organization home.
 

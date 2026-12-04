@@ -1,0 +1,39 @@
+/* AccountDataPanel - export block, then the deletion block set apart by a danger border. */
+.panel {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.block {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.danger {
+  padding-block-start: var(--space-5);
+  border-block-start: 1px solid var(--color-border);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-400);
+}
+
+.danger .title {
+  color: var(--color-danger);
+}
+
+.text {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-3);
+  max-inline-size: 28rem;
+}
+
+.action {
+  justify-self: start;
+}

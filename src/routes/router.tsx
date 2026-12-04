@@ -54,6 +54,7 @@ export const routes: RouteObject[] = [
           },
           { path: paths.resetPassword, ...page(() => import('@/features/auth/pages/ResetPasswordPage/ResetPasswordPage')) },
           { path: paths.verifyEmail, ...page(() => import('@/features/auth/pages/VerifyEmailPage/VerifyEmailPage')) },
+          { path: paths.accountDeleted, ...page(() => import('@/features/auth/pages/AccountDeletedPage/AccountDeletedPage')) },
         ],
       },
       {

@@ -22,6 +22,9 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Organization billing (012): /org/:orgSlug/billing with plan, status, seats and regions, offers and checkout
   redirect for admins, the billing portal once subscribed, return notices, test-mode notice without payment keys,
   and a paused dashboard when the subscription is canceled (new code SUBSCRIPTION_INACTIVE) (EN / FR).
+- Your data (013): Account > Your data downloads the GDPR export and deletes the account (password + typed
+  confirmation, last-admin message), then /account-deleted explains the next steps; sign-in shows
+  ACCOUNT_DELETED (EN / FR).
 
 ### Changed
 - Organization overview (011) moved to /org/:orgSlug/about; the dashboard is the organization home.
