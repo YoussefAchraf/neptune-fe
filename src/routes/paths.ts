@@ -29,6 +29,7 @@ export const routePatterns = {
   editSession: '/sessions/:sessionId/edit',
   organization: '/org/:orgSlug',
   organizationMembers: '/org/:orgSlug/members',
+  organizationAbout: '/org/:orgSlug/about',
 } as const;
 
 export const pathTo = {
@@ -40,4 +41,5 @@ export const pathTo = {
   accountTab: (tab: string): string => `/account?tab=${encodeURIComponent(tab)}`,
   organization: (slug: string): string => `/org/${encodeURIComponent(slug)}`,
   organizationMembers: (slug: string): string => `/org/${encodeURIComponent(slug)}/members`,
+  organizationAbout: (slug: string): string => `/org/${encodeURIComponent(slug)}/about`,
 };

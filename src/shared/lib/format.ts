@@ -56,3 +56,19 @@ export function compassPoint(degrees: number): string {
   const points = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
   return points[Math.round((((degrees % 360) + 360) % 360) / 45) % 8] as string;
 }
+
+/** 'YYYY-MM' (UTC month bucket) -> "Mar 26" / "mars 26" for chart axes. */
+export function formatMonthShort(month: string, locale: string): string {
+  return new Intl.DateTimeFormat(locale, { month: 'short', year: '2-digit', timeZone: 'UTC' }).format(new Date(`${month}-01T00:00:00Z`));
+}
+
+/** Local calendar day 'YYYY-MM-DD' of a date. */
+export function isoDay(date: Date): string {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+}
+
+/** Calendar day arithmetic on 'YYYY-MM-DD' (local calendar, DST-safe). */
+export function addDays(day: string, days: number): string {
+  const [y, m, d] = day.split('-').map(Number) as [number, number, number];
+  return isoDay(new Date(y, m - 1, d + days));
+}

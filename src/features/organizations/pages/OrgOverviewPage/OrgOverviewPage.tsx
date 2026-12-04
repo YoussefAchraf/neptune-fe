@@ -1,8 +1,8 @@
 /**
  * LAYER    features/<name>/pages/<Thing>Page
- * ROLE     /org/:orgSlug (task 010): plan, subscription, seats, regions and the caller's role. Rendered inside
- *          OrgShell, which already loaded the organization (same cached query). The analytics dashboard (011)
- *          extends this page.
+ * ROLE     /org/:orgSlug/about (task 010; moved by 011): plan, subscription, seats, regions and the caller's role. Inside
+ *          OrgShell, which already loaded the organization (same cached query). The dashboard (011) is the
+ *          organization home (OrgDashboardPage).
  */
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';

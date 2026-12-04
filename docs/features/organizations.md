@@ -5,7 +5,7 @@ status: in-progress
 since: -
 task: 010
 summary: Associations and customers get an organization space - overview, members with roles, email invites with seat limits; super admins create organizations and set their plan and regions.
-routes: /org/:orgSlug [protected], /org/:orgSlug/members [protected], /org-invite [protected], /admin/organizations [role:super_admin]
+routes: /org/:orgSlug/about [protected], /org/:orgSlug/members [protected], /org-invite [protected], /admin/organizations [role:super_admin]
 ---
 
 # Organizations
@@ -25,7 +25,7 @@ state, like the API's 404.
 
 | Screen (route) | States designed | Notes |
 |---|---|---|
-| `/org/:orgSlug` | loading, not found, error, overview | OrgShell header + section links; analytics (011) and billing (012) extend it |
+| `/org/:orgSlug/about` | loading, not found, error, overview | OrgShell header + section links (Dashboard - see org-analytics.md, Members, About) |
 | `/org/:orgSlug/members` | loading, error, list, admin controls, analyst read-only, remove/leave dialog, invite errors | role select per member (admins), pending invites with revoke |
 | `/org-invite` | missing token, ready, joining, joined, TOKEN_INVALID / FORBIDDEN / CONFLICT | token read from the URL fragment only |
 | `/admin/organizations` | loading, empty, error, list, create errors (slug conflict), regions dialog | admin nav "Organizations" |

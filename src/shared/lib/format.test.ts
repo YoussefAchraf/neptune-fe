@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { compassPoint, formatDuration, formatNumber, zonedParts } from './format';
+import { addDays, compassPoint, formatDuration, formatMonthShort, formatNumber, isoDay, zonedParts } from './format';
 
 describe('format helpers', () => {
   it('formats durations as hours and minutes', () => {
@@ -24,5 +24,17 @@ describe('format helpers', () => {
     expect(compassPoint(44)).toBe('NE');
     expect(compassPoint(270)).toBe('W');
     expect(compassPoint(359)).toBe('N');
+  });
+});
+
+describe('calendar helpers', () => {
+  it('formats a UTC month bucket for an axis', () => {
+    expect(formatMonthShort('2026-03', 'en')).toBe('Mar 26');
+  });
+
+  it('adds days across month and year ends', () => {
+    expect(addDays('2026-12-31', 1)).toBe('2027-01-01');
+    expect(addDays('2026-03-01', -1)).toBe('2026-02-28');
+    expect(isoDay(new Date(2026, 0, 5))).toBe('2026-01-05');
   });
 });

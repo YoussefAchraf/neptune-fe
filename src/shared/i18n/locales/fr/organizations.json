@@ -1,17 +1,35 @@
 {
-  "plans": { "ngo_free": "Association (gratuit)", "pro": "Pro", "enterprise": "Entreprise" },
-  "status": { "none": "Aucun abonnement", "trialing": "Essai", "active": "Actif", "past_due": "Paiement en retard", "canceled": "Résilié" },
-  "roles": { "admin": "Admin", "analyst": "Analyste" },
-  "regions": { "all": "Toutes les régions", "wholeCountry": "{{country}} (tout le pays)", "area": "{{country}} - {{area}}" },
+  "plans": {
+    "ngo_free": "Association (gratuit)",
+    "pro": "Pro",
+    "enterprise": "Entreprise"
+  },
+  "status": {
+    "none": "Aucun abonnement",
+    "trialing": "Essai",
+    "active": "Actif",
+    "past_due": "Paiement en retard",
+    "canceled": "Résilié"
+  },
+  "roles": {
+    "admin": "Admin",
+    "analyst": "Analyste"
+  },
+  "regions": {
+    "all": "Toutes les régions",
+    "wholeCountry": "{{country}} (tout le pays)",
+    "area": "{{country}} - {{area}}"
+  },
   "shell": {
     "overline": "Organisation",
     "nav": "Sections de l’organisation",
-    "overview": "Vue d’ensemble",
     "members": "Membres",
     "notFoundTitle": "Organisation introuvable",
     "notFoundText": "Cette organisation n’existe pas ou vous n’en êtes pas membre.",
     "description": "Offre {{plan}} - vous êtes {{role}}",
-    "descriptionSuperAdmin": "Offre {{plan}} - accès super admin"
+    "descriptionSuperAdmin": "Offre {{plan}} - accès super admin",
+    "dashboard": "Tableau de bord",
+    "about": "À propos"
   },
   "overview": {
     "title": "En bref",
@@ -90,5 +108,120 @@
     "saved": "Régions enregistrées.",
     "open": "Ouvrir",
     "exports": "Exports"
+  },
+  "products": {
+    "sunscreen": "Crème solaire",
+    "perfume_deodorant": "Parfum / déodorant",
+    "moisturizer": "Crème hydratante",
+    "makeup": "Maquillage",
+    "fuel": "Carburant",
+    "cigarettes": "Cigarettes",
+    "fertilizers_pesticides": "Engrais / pesticides",
+    "paints": "Peintures",
+    "other": "Autre"
+  },
+  "pollutionLevels": {
+    "none": "Aucune",
+    "low": "Faible",
+    "moderate": "Modérée",
+    "high": "Forte"
+  },
+  "pollutionTypes": {
+    "debris": "Déchets",
+    "chemical": "Chimique",
+    "bacteriological": "Bactériologique"
+  },
+  "dashboard": {
+    "filters": {
+      "title": "Période et spot",
+      "presets": "Périodes rapides",
+      "last30": "30 derniers jours",
+      "last90": "90 derniers jours",
+      "lastYear": "12 derniers mois",
+      "last2Years": "2 dernières années",
+      "from": "Du",
+      "to": "Au",
+      "spot": "Spot",
+      "allSpots": "Tous les spots de vos régions",
+      "rangeError": "Choisissez une date de fin après la date de début, sur 2 ans au plus."
+    },
+    "stats": {
+      "label": "Chiffres clés",
+      "sessions": "Sessions enregistrées",
+      "hours": "Heures dans l'eau",
+      "spots": "Spots actifs",
+      "contributors": "Contributeurs"
+    },
+    "crowd": {
+      "title": "Fréquentation moyenne dans l'eau",
+      "text": "Par session, selon les surfeurs.",
+      "swimmers": "Baigneurs",
+      "watermen": "Watermen",
+      "fishingBoats": "Bateaux de pêche",
+      "leisureBoats": "Bateaux de plaisance",
+      "sailingBoats": "Voiliers"
+    },
+    "noValue": "Non renseigné",
+    "map": {
+      "title": "Où les pratiquants sont dans l'eau",
+      "text": "Un cercle par spot, proportionnel aux sessions. Orange : au moins un quart de ses sessions signalent une pollution modérée ou forte.",
+      "label": "Carte de l’activité par spot",
+      "legend": "Sessions",
+      "polluted": "Pollution souvent signalée",
+      "tooltip": "{{name}} : {{sessions}} sessions, {{hours}} h, {{polluted}} avec pollution"
+    },
+    "spots": {
+      "caption": "Spots les plus actifs",
+      "spot": "Spot",
+      "sessions": "Sessions",
+      "hours": "Heures",
+      "polluted": "Avec pollution"
+    },
+    "months": {
+      "title": "Sessions par mois",
+      "text": "Exposition saisonnière : sessions et heures dans l'eau par mois calendaire (UTC).",
+      "month": "Mois",
+      "value_one": "{{count}} session, {{hours}} h",
+      "value_other": "{{count}} sessions, {{hours}} h"
+    },
+    "sessionsHeader": "Sessions",
+    "products": {
+      "title": "Produits utilisés",
+      "text": "Sessions où le surfeur a utilisé chaque produit ce jour-là.",
+      "product": "Produit"
+    },
+    "pollution": {
+      "title": "Pollution visible",
+      "text": "Ce que les surfeurs ont vu dans l'eau ou sur la plage.",
+      "levels": "Par niveau",
+      "types": "Par type",
+      "level": "Niveau",
+      "type": "Type"
+    },
+    "health": {
+      "title": "Santé après les sessions",
+      "text_one": "Suivis anonymes des surfeurs consentants. Les mois avec moins de {{count}} réponse sont masqués pour protéger la vie privée.",
+      "text_other": "Suivis anonymes des surfeurs consentants. Les mois avec moins de {{count}} réponses sont masqués pour protéger la vie privée.",
+      "caption_one": "Suivis par mois (mois sous {{count}} réponse masqués)",
+      "caption_other": "Suivis par mois (mois sous {{count}} réponses masqués)",
+      "suppressed_one": "Masqué : moins de {{count}} réponse",
+      "suppressed_other": "Masqué : moins de {{count}} réponses",
+      "total": "Total (mois publiés)",
+      "empty": "Aucun suivi santé sur cette période.",
+      "reports": "Réponses",
+      "otitis": "Otite",
+      "gastroenteritis": "Gastro-entérite",
+      "skinIrritation": "Irritation cutanée",
+      "none": "Aucun symptôme"
+    },
+    "export": {
+      "title": "Exporter les données",
+      "text": "Sessions anonymisées pour cette période et ce spot : un pseudonyme aléatoire par surfeur, heures arrondies, aucune donnée de santé. Chaque export est journalisé.",
+      "csv": "Télécharger le CSV",
+      "geojson": "Télécharger le GeoJSON",
+      "done": "Votre téléchargement a commencé."
+    },
+    "emptyTitle": "Aucune session sur cette période",
+    "emptyText": "Personne n'a enregistré de session sur un spot de vos régions à ces dates. Essayez une période plus longue ou un autre spot."
   }
 }

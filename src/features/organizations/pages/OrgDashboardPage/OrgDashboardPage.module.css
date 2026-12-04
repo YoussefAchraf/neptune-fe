@@ -1,0 +1,137 @@
+@import '@/styles/breakpoints.css';
+
+/* OrgDashboardPage - filters, stat tiles, then one card per block; two columns on desktop where it fits. */
+.page {
+  display: grid;
+  gap: var(--space-5);
+  min-inline-size: 0;
+}
+
+.filters,
+.stack {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.presets,
+.exports {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.exports {
+  margin-block-end: var(--space-3);
+}
+
+.fields {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stat {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.statValue {
+  font-size: var(--font-size-600);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.statLabel,
+.muted,
+.city {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-200);
+}
+
+.muted {
+  margin: 0;
+}
+
+.city {
+  display: block;
+  font-weight: 400;
+}
+
+.mapGrid,
+.twoColumns {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+
+.tableWrap {
+  max-block-size: 26rem;
+  overflow: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-200);
+}
+
+.table th,
+.table td {
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.table tfoot th,
+.table tfoot td {
+  font-weight: 700;
+}
+
+.table td.suppressed {
+  color: var(--color-text-muted);
+  font-style: italic;
+  text-align: left;
+}
+
+.caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (--bp-tablet) {
+  .fields {
+    grid-template-columns: 1fr 1fr 2fr;
+  }
+
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (--bp-desktop) {
+  .mapGrid {
+    grid-template-columns: 3fr 2fr;
+  }
+
+  .twoColumns {
+    grid-template-columns: 1fr 1fr;
+  }
+}
