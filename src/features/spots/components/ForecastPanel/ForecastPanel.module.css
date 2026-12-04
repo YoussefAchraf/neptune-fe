@@ -1,0 +1,328 @@
+@import '@/styles/breakpoints.css';
+
+/* ForecastPanel - data first: big tabular numbers, units always shown. */
+.panel {
+  display: grid;
+  gap: var(--space-6);
+  min-inline-size: 0;
+}
+
+.visuallyHidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.section {
+  display: grid;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+.sectionTitle {
+  font-size: var(--font-size-500);
+}
+
+.now {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(160deg, var(--color-primary-soft), var(--color-surface) 55%);
+  box-shadow: var(--shadow-xs);
+  animation: global(riseIn) var(--duration-base) var(--ease-decelerate);
+}
+
+.nowGrid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.hero {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.heroValue {
+  font-size: var(--font-size-800);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: var(--font-numeric);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text);
+}
+
+.heroUnit {
+  font-size: var(--font-size-500);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
+}
+
+.heroMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-variant-numeric: var(--font-numeric);
+  color: var(--color-text-muted);
+}
+
+.band {
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  font-size: var(--font-size-100);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.metric {
+  display: grid;
+  gap: 2px;
+  align-content: start;
+}
+
+.metricLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-100);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+
+.metricValue {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--font-size-500);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: var(--font-numeric);
+}
+
+.metricSub {
+  margin: 0;
+  font-size: var(--font-size-200);
+  color: var(--color-text-muted);
+}
+
+.strip {
+  display: grid;
+  grid-auto-columns: 4.75rem;
+  grid-auto-flow: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-1) var(--space-1) var(--space-3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+}
+
+.strip:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+  border-radius: var(--radius-md);
+}
+
+.hour {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-2);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  scroll-snap-align: start;
+  font-variant-numeric: var(--font-numeric);
+}
+
+.hour:first-child {
+  border-color: var(--color-primary);
+}
+
+.hourTime {
+  font-size: var(--font-size-100);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
+}
+
+.barTrack {
+  display: flex;
+  align-items: flex-end;
+  inline-size: 14px;
+  block-size: 64px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-sunken);
+  overflow: hidden;
+}
+
+.bar {
+  inline-size: 100%;
+  block-size: var(--bar);
+  min-block-size: 4px;
+  border-radius: var(--radius-full);
+  background: var(--color-seq-3);
+  transform-origin: bottom;
+  animation: global(growBar) var(--duration-slower) var(--ease-decelerate);
+}
+
+.band2 .bar {
+  background: var(--color-seq-4);
+}
+
+.band3 .bar {
+  background: var(--color-seq-5);
+}
+
+.hourValue {
+  font-size: var(--font-size-200);
+  font-weight: var(--font-weight-semibold);
+}
+
+.hourWind {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: var(--font-size-100);
+  color: var(--color-text-muted);
+}
+
+.days {
+  display: grid;
+  margin: 0;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.day {
+  display: grid;
+  grid-template-areas:
+    'name name'
+    'wave wind'
+    'water water';
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  font-variant-numeric: var(--font-numeric);
+}
+
+.day + .day {
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
+.dayName {
+  grid-area: name;
+  font-weight: var(--font-weight-semibold);
+  text-transform: capitalize;
+}
+
+.dayWave,
+.dayWind {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.dayWave {
+  grid-area: wave;
+}
+
+.dayWind {
+  grid-area: wind;
+  color: var(--color-text-muted);
+}
+
+.dayWater {
+  grid-area: water;
+  font-size: var(--font-size-200);
+  color: var(--color-text-subtle);
+}
+
+.attribution {
+  font-size: var(--font-size-200);
+  color: var(--color-text-subtle);
+}
+
+.compact {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.compactNow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.compactValue {
+  font-size: var(--font-size-700);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: var(--font-numeric);
+  letter-spacing: var(--tracking-tight);
+}
+
+.compactMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-variant-numeric: var(--font-numeric);
+  color: var(--color-text-muted);
+}
+
+.compactHours {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.compactHour {
+  display: grid;
+  justify-items: center;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  font-variant-numeric: var(--font-numeric);
+}
+
+@media (--bp-tablet) {
+  .nowGrid {
+    grid-template-columns: minmax(12rem, 1fr) 2fr;
+    align-items: center;
+  }
+
+  .now {
+    padding: var(--space-8);
+  }
+
+  .metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .day {
+    grid-template-areas: 'name wave wind water';
+    grid-template-columns: 2fr 1.5fr 1.5fr 1fr;
+    align-items: center;
+  }
+
+  .dayWater {
+    font-size: inherit;
+    text-align: end;
+  }
+}

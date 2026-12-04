@@ -1,0 +1,103 @@
+/* Menu - popover panel, scale-in from the anchor side. */
+.menu {
+  position: relative;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--touch-target-min);
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.trigger:hover {
+  background: var(--color-surface-sunken);
+}
+
+.trigger:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+.panel {
+  position: absolute;
+  z-index: var(--z-dropdown);
+  display: grid;
+  gap: var(--space-1);
+  inline-size: max-content;
+  min-inline-size: 15rem;
+  max-inline-size: min(20rem, calc(100vw - 2rem));
+  padding: var(--space-2);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-md);
+  animation: global(scaleIn) var(--duration-base) var(--ease-decelerate);
+}
+
+.below {
+  inset-block-start: calc(100% + var(--space-2));
+}
+
+.above {
+  inset-block-end: calc(100% + var(--space-2));
+}
+
+.end {
+  inset-inline-end: 0;
+  transform-origin: top right;
+}
+
+.start {
+  inset-inline-start: 0;
+  transform-origin: top left;
+}
+
+.section {
+  display: grid;
+  gap: var(--space-1);
+  padding-block: var(--space-1);
+}
+
+.section + .section {
+  border-block-start: var(--border-width) solid var(--color-border);
+  padding-block-start: var(--space-2);
+}
+
+.sectionLabel {
+  padding-inline: var(--space-2);
+  font-size: var(--font-size-100);
+  color: var(--color-text-subtle);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  inline-size: 100%;
+  min-block-size: var(--touch-target-min);
+  padding-inline: var(--space-3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text);
+  font-size: var(--font-size-200);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.item:hover {
+  background: var(--color-surface-sunken);
+}
+
+.item:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}

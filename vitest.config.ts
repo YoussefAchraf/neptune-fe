@@ -12,7 +12,8 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
-    css: false,
+    // Stylesheets are stubbed, except those the style guard tests read as text (?raw).
+    css: { include: [/\.css\?raw$/] },
     pool: 'threads',
     passWithNoTests: true,
   },

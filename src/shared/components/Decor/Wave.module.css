@@ -1,0 +1,46 @@
+/* Decor - subtle, token colors, never interactive. */
+.wave {
+  overflow: hidden;
+  inline-size: 100%;
+  block-size: 48px;
+  color: currentcolor;
+  pointer-events: none;
+}
+
+.track {
+  inline-size: 200%;
+  block-size: 100%;
+  animation: global(waveDrift) 12s linear infinite;
+}
+
+.track path {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  opacity: 0.55;
+}
+
+.track .second {
+  opacity: 0.3;
+}
+
+.contours {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+  opacity: var(--pattern-opacity);
+}
+
+.contours ellipse {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

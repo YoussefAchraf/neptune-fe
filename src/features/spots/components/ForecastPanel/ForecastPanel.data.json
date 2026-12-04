@@ -1,0 +1,27 @@
+{
+  "nowTitleKey": "spots:forecast.now",
+  "waveKey": "spots:forecast.wave",
+  "periodKey": "spots:forecast.period",
+  "swellKey": "spots:forecast.swell",
+  "windKey": "spots:forecast.wind",
+  "gustsKey": "spots:forecast.gusts",
+  "waterKey": "spots:forecast.water",
+  "tideKey": "spots:forecast.tide",
+  "tideHintKey": "spots:forecast.tideHint",
+  "updatedKey": "spots:forecast.updated",
+  "staleTitleKey": "spots:forecast.staleTitle",
+  "staleTextKey": "spots:forecast.staleText",
+  "hourlyTitleKey": "spots:forecast.hourly",
+  "dailyTitleKey": "spots:forecast.daily",
+  "dayKey": "spots:forecast.day",
+  "unavailableTitleKey": "spots:forecast.unavailable",
+  "loadingKey": "spots:forecast.loading",
+  "fromKey": "spots:forecast.from",
+  "units": {
+    "m": "spots:units.m",
+    "s": "spots:units.s",
+    "kmh": "spots:units.kmh",
+    "c": "spots:units.c"
+  },
+  "sizeKeys": ["spots:size.flat", "spots:size.small", "spots:size.medium", "spots:size.big"]
+}

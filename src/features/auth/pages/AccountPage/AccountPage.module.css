@@ -1,0 +1,25 @@
+/* AccountPage */
+.page {
+  display: grid;
+}
+
+.stack {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.prefs {
+  display: grid;
+  gap: var(--space-6);
+  max-inline-size: 32rem;
+}
+
+.sun {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.hint {
+  font-size: var(--font-size-200);
+  color: var(--color-text-subtle);
+}

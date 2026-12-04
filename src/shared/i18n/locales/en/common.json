@@ -1,7 +1,67 @@
 {
   "appName": "Neptune",
-  "footer": "Neptune - surf forecasts, session logbook and water-quality data.",
   "loading": "Loading...",
+  "ui": {
+    "showPassword": "Show password",
+    "counter": "{{count}} / {{max}}",
+    "decrease": "Decrease {{label}}",
+    "increase": "Increase {{label}}",
+    "retry": "Try again",
+    "dismiss": "Dismiss",
+    "close": "Close"
+  },
+  "prefs": {
+    "theme": "Theme",
+    "themeSystem": "System",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "sunMode": "Sun mode (high contrast)",
+    "toLight": "Switch to light theme",
+    "toDark": "Switch to dark theme",
+    "language": "Language",
+    "languages": { "fr": "Français", "en": "English" }
+  },
+  "shell": {
+    "skip": "Skip to content",
+    "offline": "You are offline. Pages you already opened still work.",
+    "mainNav": "Main",
+    "publicNav": "Site",
+    "collapse": "Collapse the sidebar",
+    "expand": "Expand the sidebar",
+    "adminSection": "Admin",
+    "menu": "Menu",
+    "how": "How it works",
+    "orgs": "For organizations",
+    "signIn": "Sign in",
+    "getStarted": "Get started"
+  },
+  "nav": {
+    "map": "Map",
+    "sessions": "Sessions",
+    "account": "Account",
+    "admin": "Exports",
+    "logSession": "Log session"
+  },
+  "footer": {
+    "tagline": "Surf forecasts, a 45-second session logbook and anonymized water-quality data for coastal protection.",
+    "product": "Product",
+    "data": "Data sources",
+    "openMeteo": "Weather data by Open-Meteo.com",
+    "osm": "Maps © OpenStreetMap contributors",
+    "rights": "© {{year}} Neptune"
+  },
+  "authShell": {
+    "quote": "Check the waves. Log your session. Protect the coast.",
+    "point1": "Swell, wind and water temperature for your spots",
+    "point2": "Log a session in under 45 seconds",
+    "point3": "Your observations stay anonymous in shared data",
+    "back": "Back to Neptune"
+  },
+  "notFound": {
+    "title": "This spot is not on our map",
+    "text": "The page you are looking for does not exist or has moved.",
+    "home": "Home"
+  },
   "errors": {
     "VALIDATION_FAILED": "Some values are not valid.",
     "UNAUTHENTICATED": "Please sign in again.",
@@ -18,7 +78,7 @@
     "INTERNAL_ERROR": "Something went wrong on our side.",
     "NETWORK_ERROR": "The server could not be reached.",
     "TIMEOUT": "The server took too long to answer.",
-    "unexpected": "Unexpected error.",
+    "unexpected": "Something unexpected happened.",
     "reload": "Reload"
   }
 }

@@ -1,0 +1,7 @@
+{
+  "mapLabelKey": "spots:map.label",
+  "zoomInKey": "spots:map.zoomIn",
+  "zoomOutKey": "spots:map.zoomOut",
+  "locateKey": "spots:map.locate",
+  "attributionHtml": "&copy; <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noreferrer\">OpenStreetMap</a> contributors"
+}

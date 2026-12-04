@@ -1,0 +1,4 @@
+{
+  "retryKey": "common:ui.retry",
+  "unexpectedKey": "common:errors.unexpected"
+}

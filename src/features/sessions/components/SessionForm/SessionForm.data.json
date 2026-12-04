@@ -1,0 +1,33 @@
+{
+  "whereWhenKey": "sessions:form.whereWhen",
+  "spotKey": "sessions:form.spot",
+  "spotPlaceholderKey": "sessions:form.spotPlaceholder",
+  "spotSearchingKey": "sessions:form.spotSearching",
+  "spotNoneKey": "sessions:form.spotNone",
+  "dateKey": "sessions:form.date",
+  "todayKey": "sessions:form.today",
+  "yesterdayKey": "sessions:form.yesterday",
+  "startKey": "sessions:form.start",
+  "endKey": "sessions:form.end",
+  "durationKey": "sessions:form.duration",
+  "crowdKey": "sessions:form.crowd",
+  "crowdNoneKey": "sessions:form.crowdNone",
+  "crowdSummaryKey": "sessions:form.crowdSummary",
+  "crowdHintKey": "sessions:form.crowdHint",
+  "productsKey": "sessions:form.products",
+  "productsHintKey": "sessions:form.productsHint",
+  "productsOtherKey": "sessions:form.productsOther",
+  "pollutionKey": "sessions:form.pollution",
+  "pollutionHintKey": "sessions:form.pollutionHint",
+  "pollutionTypesKey": "sessions:form.pollutionTypes",
+  "notesKey": "sessions:form.notes",
+  "notesHintKey": "sessions:form.notesHint",
+  "errorsKey": "sessions:form.errors",
+  "counts": [
+    { "field": "swimmersCount", "labelKey": "sessions:counts.swimmersCount", "icon": "crowd" },
+    { "field": "watermenCount", "labelKey": "sessions:counts.watermenCount", "icon": "activity" },
+    { "field": "fishingBoatsCount", "labelKey": "sessions:counts.fishingBoatsCount", "icon": "fishingBoat" },
+    { "field": "leisureBoatsCount", "labelKey": "sessions:counts.leisureBoatsCount", "icon": "leisureBoat" },
+    { "field": "sailingBoatsCount", "labelKey": "sessions:counts.sailingBoatsCount", "icon": "sailingBoat" }
+  ]
+}

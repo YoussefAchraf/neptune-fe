@@ -1,0 +1,81 @@
+@import '@/styles/breakpoints.css';
+
+/* ProfileForm - identity header, fields, sticky save bar sliding up when dirty. */
+.form {
+  display: grid;
+  gap: var(--space-5);
+  max-inline-size: 40rem;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.identityText {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.name {
+  font-size: var(--font-size-500);
+  font-weight: var(--font-weight-semibold);
+}
+
+.email {
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.sports {
+  overflow-x: auto;
+}
+
+.sportControl > div {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+}
+
+.saveBar {
+  position: sticky;
+  inset-block-end: calc(var(--bottom-nav-height) + var(--space-3));
+  z-index: var(--z-sticky);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition:
+    opacity var(--duration-base) var(--ease-standard),
+    transform var(--duration-base) var(--ease-standard);
+}
+
+.saveBarVisible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.unsaved {
+  font-weight: var(--font-weight-medium);
+}
+
+.saveActions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+@media (--bp-tablet) {
+  .saveBar {
+    inset-block-end: var(--space-4);
+  }
+}

@@ -1,0 +1,47 @@
+/* SuccessCheck - spring pop + stroke draw. */
+.mark {
+  inline-size: 72px;
+  block-size: 72px;
+}
+
+.circle {
+  transform-origin: center;
+  animation: global(popIn) var(--duration-slow) var(--ease-spring);
+}
+
+.success .circle {
+  fill: var(--color-success-soft);
+  stroke: var(--color-success);
+  stroke-width: 2;
+}
+
+.danger .circle {
+  fill: var(--color-danger-soft);
+  stroke: var(--color-danger);
+  stroke-width: 2;
+}
+
+.check {
+  fill: none;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 4;
+  animation: global(drawStroke) var(--duration-slower) var(--ease-decelerate) var(--duration-base) forwards;
+}
+
+.success .check {
+  stroke: var(--color-success);
+}
+
+.danger .check {
+  stroke: var(--color-danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .check {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+}

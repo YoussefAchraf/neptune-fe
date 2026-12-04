@@ -1,0 +1,67 @@
+/* Empty / error states - calm, centered, always with a next step. */
+.state {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-10) var(--space-4);
+  text-align: center;
+  animation: global(riseIn) var(--duration-base) var(--ease-decelerate);
+}
+
+.compact {
+  padding: var(--space-6) var(--space-4);
+}
+
+.art {
+  inline-size: 120px;
+  block-size: 80px;
+}
+
+.water,
+.waterBack {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-linecap: round;
+  stroke-width: 2.5;
+}
+
+.waterBack {
+  opacity: 0.4;
+}
+
+.ring {
+  fill: var(--color-highlight);
+}
+
+.hole {
+  fill: var(--color-surface);
+}
+
+.iconCircle {
+  display: grid;
+  place-items: center;
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.danger {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.title {
+  font-size: var(--font-size-400);
+  font-weight: var(--font-weight-semibold);
+}
+
+.text {
+  max-inline-size: 42ch;
+  color: var(--color-text-muted);
+}
+
+.action {
+  margin-block-start: var(--space-2);
+}

@@ -1,0 +1,21 @@
+{
+  "nameKey": "auth:account.name",
+  "emailKey": "auth:account.email",
+  "emailHintKey": "auth:account.emailHint",
+  "sportKey": "auth:account.sport",
+  "regionKey": "auth:account.region",
+  "regionHintKey": "auth:account.regionHint",
+  "saveKey": "auth:account.save",
+  "savedKey": "auth:account.saved",
+  "resetKey": "auth:account.discard",
+  "unsavedKey": "auth:account.unsaved",
+  "sports": [
+    { "value": "surf", "labelKey": "auth:sports.surf" },
+    { "value": "bodyboard", "labelKey": "auth:sports.bodyboard" },
+    { "value": "kitesurf", "labelKey": "auth:sports.kitesurf" },
+    { "value": "windsurf", "labelKey": "auth:sports.windsurf" },
+    { "value": "sup", "labelKey": "auth:sports.sup" },
+    { "value": "swim", "labelKey": "auth:sports.swim" },
+    { "value": "other", "labelKey": "auth:sports.other" }
+  ]
+}

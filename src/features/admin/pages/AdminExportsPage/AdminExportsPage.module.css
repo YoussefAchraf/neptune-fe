@@ -1,0 +1,34 @@
+@import '@/styles/breakpoints.css';
+
+/* AdminExportsPage - one card with presets, two dates and the download button. */
+.page {
+  display: grid;
+  gap: var(--space-5);
+  max-inline-size: 44rem;
+}
+
+.form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.dates {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.submit {
+  justify-self: start;
+}
+
+@media (--bp-tablet) {
+  .dates {
+    grid-template-columns: 1fr 1fr;
+  }
+}

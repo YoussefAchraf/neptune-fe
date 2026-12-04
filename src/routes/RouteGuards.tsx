@@ -3,7 +3,7 @@
  * ROLE     Navigation guards built on the auth session (features/auth useCurrentUser):
  *          - ProtectedRoute: signed-in users only; a visitor goes to the sign-in page, which brings them
  *            back afterwards (location.state.from).
- *          - GuestRoute: visitors only (the sign-in page); a signed-in user goes home.
+ *          - GuestRoute: visitors only (sign-in, register, forgot password); a signed-in user goes to the map.
  *          While the session is still unknown (first whoami) both show a spinner instead of guessing.
  * RULES    Guards are UX only: the backend authorizes every request on its own (401/403).
  */
@@ -33,6 +33,6 @@ export function ProtectedRoute(): ReactElement {
 export function GuestRoute(): ReactElement {
   const { data: user, isPending } = useCurrentUser();
   if (isPending) return <Pending />;
-  if (user) return <Navigate to={paths.home} replace />;
+  if (user) return <Navigate to={paths.map} replace />;
   return <Outlet />;
 }

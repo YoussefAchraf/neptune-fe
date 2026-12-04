@@ -1,0 +1,40 @@
+@import '@/styles/breakpoints.css';
+
+/* SpotDetailPage - forecast first, facts aside on desktop. */
+.page {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.main {
+  min-inline-size: 0;
+}
+
+.facts {
+  align-self: start;
+}
+
+.visuallyHidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (--bp-desktop) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+  }
+
+  .facts {
+    position: sticky;
+    inset-block-start: calc(var(--header-height) + var(--space-6));
+  }
+}

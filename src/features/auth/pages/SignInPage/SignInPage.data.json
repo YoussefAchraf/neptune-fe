@@ -1,5 +1,6 @@
 {
   "titleKey": "auth:signIn.title",
   "introKey": "auth:signIn.intro",
-  "appNameKey": "common:appName"
+  "newHereKey": "auth:signIn.newHere",
+  "createKey": "auth:signIn.create"
 }

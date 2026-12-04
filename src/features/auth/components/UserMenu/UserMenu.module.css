@@ -1,47 +1,44 @@
-/* UserMenu - compact header slot; the name truncates on narrow screens. */
-.menu {
-  display: flex;
-  gap: var(--space-3);
-  align-items: center;
-  min-inline-size: 0;
-}
+@import '@/styles/breakpoints.css';
 
-.name {
-  overflow: hidden;
-  color: var(--color-text-muted);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.link,
-.button {
+/* UserMenu - avatar trigger; name + role from tablet. */
+.link {
   display: inline-flex;
   align-items: center;
   min-block-size: var(--touch-target-min);
   padding-inline: var(--space-3);
-  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
+  font-weight: var(--font-weight-medium);
   text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
 }
 
-.link:hover,
-.button:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+.who {
+  display: none;
 }
 
-.button:disabled {
-  opacity: 0.6;
-  cursor: progress;
+.name {
+  font-size: var(--font-size-200);
+  font-weight: var(--font-weight-semibold);
 }
 
-.link:focus-visible,
-.button:focus-visible {
-  outline: var(--focus-ring-width) solid var(--color-focus-ring);
-  outline-offset: 2px;
+.role {
+  font-size: var(--font-size-100);
+  color: var(--color-text-subtle);
+}
+
+.chevron {
+  color: var(--color-text-muted);
+}
+
+.prefs {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-2) var(--space-2);
+}
+
+@media (--bp-tablet) {
+  .who {
+    display: grid;
+    text-align: start;
+    line-height: 1.25;
+  }
 }

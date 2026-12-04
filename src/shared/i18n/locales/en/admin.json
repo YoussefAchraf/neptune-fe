@@ -1,0 +1,20 @@
+{
+  "exports": {
+    "overline": "Admin",
+    "title": "Data exports",
+    "description": "Download surf sessions for analysis.",
+    "cardTitle": "Surf sessions (CSV)",
+    "cardText": "One row per session, users pseudonymized. Up to 366 days per file.",
+    "presets": "Quick ranges",
+    "last30": "Last 30 days",
+    "last90": "Last 90 days",
+    "last365": "Last 12 months",
+    "from": "From",
+    "to": "To (included)",
+    "download": "Download CSV",
+    "done": "Export downloaded.",
+    "rangeError": "Choose an end date after the start date, at most 366 days apart.",
+    "privacyTitle": "Personal data",
+    "privacyText": "Exports never contain emails or names. Every download is recorded in the audit log."
+  }
+}

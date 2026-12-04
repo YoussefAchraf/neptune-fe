@@ -2,27 +2,31 @@
  * LAYER    shared/i18n
  * ROLE     i18next setup: every user-facing string lives in locales/<lang>/<namespace>.json (one namespace
  *          per feature + common). Components render t(key); keys come from their .data.json files.
- * RULES    A key exists in EVERY locale. The detected language is not persisted (no storage writes).
- *          Add a namespace here when a feature adds its locale files.
+ * RULES    A key exists in EVERY locale (locales.test.ts checks it). The detected language is not persisted
+ *          (no storage writes). Add a namespace here when a feature adds its locale files.
  */
 import i18n from 'i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 import { initReactI18next } from 'react-i18next';
 import { env } from '../lib/env';
+import enAdmin from './locales/en/admin.json';
 import enAuth from './locales/en/auth.json';
 import enCommon from './locales/en/common.json';
-import enHello from './locales/en/hello.json';
 import enHome from './locales/en/home.json';
 import enServerStatus from './locales/en/serverStatus.json';
+import enSessions from './locales/en/sessions.json';
+import enSpots from './locales/en/spots.json';
+import frAdmin from './locales/fr/admin.json';
 import frAuth from './locales/fr/auth.json';
 import frCommon from './locales/fr/common.json';
-import frHello from './locales/fr/hello.json';
 import frHome from './locales/fr/home.json';
 import frServerStatus from './locales/fr/serverStatus.json';
+import frSessions from './locales/fr/sessions.json';
+import frSpots from './locales/fr/spots.json';
 
 export const resources = {
-  en: { auth: enAuth, common: enCommon, hello: enHello, home: enHome, serverStatus: enServerStatus },
-  fr: { auth: frAuth, common: frCommon, hello: frHello, home: frHome, serverStatus: frServerStatus },
+  en: { admin: enAdmin, auth: enAuth, common: enCommon, home: enHome, serverStatus: enServerStatus, sessions: enSessions, spots: enSpots },
+  fr: { admin: frAdmin, auth: frAuth, common: frCommon, home: frHome, serverStatus: frServerStatus, sessions: frSessions, spots: frSpots },
 } as const;
 
 void i18n
@@ -32,10 +36,14 @@ void i18n
     resources,
     supportedLngs: ['en', 'fr'],
     fallbackLng: env.defaultLocale,
-    ns: ['auth', 'common', 'hello', 'home', 'serverStatus'],
+    ns: ['admin', 'auth', 'common', 'home', 'serverStatus', 'sessions', 'spots'],
     defaultNS: 'common',
     interpolation: { escapeValue: false },
     detection: { order: ['querystring', 'navigator'], caches: [] },
   });
+
+i18n.on('languageChanged', (lng) => {
+  if (typeof document !== 'undefined') document.documentElement.lang = lng.startsWith('fr') ? 'fr' : 'en';
+});
 
 export { i18n };

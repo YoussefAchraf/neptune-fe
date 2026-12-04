@@ -1,0 +1,20 @@
+{
+  "titleKey": "admin:exports.title",
+  "overlineKey": "admin:exports.overline",
+  "descriptionKey": "admin:exports.description",
+  "cardTitleKey": "admin:exports.cardTitle",
+  "cardTextKey": "admin:exports.cardText",
+  "fromKey": "admin:exports.from",
+  "toKey": "admin:exports.to",
+  "downloadKey": "admin:exports.download",
+  "doneKey": "admin:exports.done",
+  "rangeErrorKey": "admin:exports.rangeError",
+  "presetsKey": "admin:exports.presets",
+  "privacyTitleKey": "admin:exports.privacyTitle",
+  "privacyTextKey": "admin:exports.privacyText",
+  "presets": [
+    { "id": "30", "days": 30, "labelKey": "admin:exports.last30" },
+    { "id": "90", "days": 90, "labelKey": "admin:exports.last90" },
+    { "id": "365", "days": 365, "labelKey": "admin:exports.last365" }
+  ]
+}

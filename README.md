@@ -52,9 +52,11 @@ list read back from it - the proof that the whole chain is configured.
 
 | Feature | Status | Since | Summary |
 |---|---|---|---|
-| [Hello (full-stack template)](docs/features/hello.md) | released | - | Type a name - it travels through nginx to the backend, is stored in PostgreSQL, and the backend answers "hello <name>". |
+| [Data exports](docs/features/admin.md) | released | 0.2.0 | Super admins download pseudonymized surf sessions as CSV for a date range of up to 366 days. |
 | [Neptune home](docs/features/home.md) | released | 0.1.0 | The landing page - what Neptune does for watermen (forecasts, a 45-second logbook) and why the data matters. |
-| [Sign in and session](docs/features/auth.md) | released | 0.1.0 | Email + password sign-in, the signed-in user in the header, a session that survives reloads and silently renews, and sign-out. |
+| [Sign in and session](docs/features/auth.md) | released | 0.1.0 | Account creation with email verification, sign-in, password reset, a profile and security page, and a session that survives reloads and silently renews. |
+| [Spot map and forecasts](docs/features/spots.md) | released | 0.2.0 | Browse surf spots on a clustered map or a searchable list, open a spot preview, and read its marine forecast (now, 24 hours, 7 days). |
+| [Surf session logbook](docs/features/sessions.md) | released | 0.2.0 | Log a surf session in under a minute (spot, times, crowd, products, visible pollution, notes), list my sessions by month, read and edit one. |
 | [Wake-up splash (server gate)](docs/features/server-status.md) | released | 0.1.0 | An animated splash says the server is waking up; the app appears only when the backend and its database are ready. |
 
 <!-- AUTO-GENERATED:FEATURES:END -->
@@ -69,8 +71,19 @@ Feature pages: [docs/features/](docs/features/). Release history: [CHANGELOG.md]
 | Route | Access | Feature | Status |
 |---|---|---|---|
 | `/` | public | [Neptune home](docs/features/home.md) | released |
-| `/hello` | public | [Hello (full-stack template)](docs/features/hello.md) | released |
+| `/account` | protected | [Sign in and session](docs/features/auth.md) | released |
+| `/admin` | role:super_admin | [Data exports](docs/features/admin.md) | released |
+| `/forgot-password` | guest | [Sign in and session](docs/features/auth.md) | released |
+| `/map` | public | [Spot map and forecasts](docs/features/spots.md) | released |
+| `/register` | guest | [Sign in and session](docs/features/auth.md) | released |
+| `/reset-password` | public | [Sign in and session](docs/features/auth.md) | released |
+| `/sessions` | protected | [Surf session logbook](docs/features/sessions.md) | released |
+| `/sessions/:sessionId` | protected | [Surf session logbook](docs/features/sessions.md) | released |
+| `/sessions/:sessionId/edit` | protected | [Surf session logbook](docs/features/sessions.md) | released |
+| `/sessions/new` | protected | [Surf session logbook](docs/features/sessions.md) | released |
 | `/sign-in` | guest | [Sign in and session](docs/features/auth.md) | released |
+| `/spots/:spotId` | public | [Spot map and forecasts](docs/features/spots.md) | released |
+| `/verify-email` | public | [Sign in and session](docs/features/auth.md) | released |
 
 <!-- AUTO-GENERATED:ROUTES:END -->
 
@@ -82,33 +95,22 @@ Authorization is always enforced by the API; guards only shape the experience.
 <!-- AUTO-GENERATED:CHANGES:START -->
 <!-- Do not edit by hand: written by `npm run docs:readme` from docs/. -->
 
-**0.1.0 - 2026-12-03**
+**0.2.0 - 2026-12-04**
 
 _Added_
-- Sign in and session (002): /sign-in page (GuestRoute), header user menu with sign out, session restored on reload (whoami), silent single-flight refresh and CSRF echo in apiClient, ProtectedRoute guard for signed-in screens; error codes TOKEN_INVALID, EMAIL_NOT_VERIFIED, CONSENT_REQUIRED, FORECAST_UNAVAILABLE; shared user type per auth.yaml 2.0.0. See docs/features/auth.md.
-- Neptune home page at `/` (product tagline, introduction, three pillars; fr default, en) (001).
-- Wake-up splash (server gate): an animated splash says the server is waking up; the app mounts only when the backend and its database are ready (free hosting sleeps). See docs/features/server-status.md.
-_Security_
-- Security hardening: GitHub Actions pinned to commit SHAs; README table escaping fixed (CodeQL); SECURITY.md; squash merges into dev. Docker build takes the public VITE_* values from Actions variables.
+- New design system and app shell (019): tokens v2 (light, dark, Sun mode, contrast-tested), motion, shared components, responsive sidebar / bottom nav, toasts, theme and language preferences.
+- Account (003, 004): register, email verification, forgot / reset password, account page (profile, security, preferences). See docs/features/auth.md.
+- Spot map and forecasts (005, 007): clustered Leaflet map, list and search, spot preview, spot page with now / 24 h / 7 days forecast. See docs/features/spots.md.
+- Surf session logbook (008): log, list by month, detail and edit. See docs/features/sessions.md.
+- Admin data exports (008): CSV of pseudonymized sessions for super admins. See docs/features/admin.md.
 _Changed_
-- Rebranded to Neptune (package `neptune-fe`, app name, page title, footer); default locale fr; apiClient timeout 60 s for free-hosting cold starts (ADR 0008); the hello reference page moves to `/hello` and is mounted in dev/test builds only (001).
-- Hello template replaces the placeholders: stack status (frontend / API / database from /api/ready), a name form that POSTs to the backend and shows "hello <name>", and the greetings list read from PostgreSQL; four-file components, TanStack Query, react-hook-form + zod, en/fr.
-- Only necessary infrastructure kept: json-server mock, theme store and unused dependencies (date-fns, lucide-react, motion, zustand, react-query-devtools) removed; dark theme follows prefers-color-scheme.
-- Test runner launched from the canonical path (scripts/run-vitest.mjs): Windows lowercase drive letters broke Vitest; ApiError registered as the TanStack Query error type.
-- README: generated "Latest changes" section from this CHANGELOG; docs/architecture.md rewritten as the folder-by-folder guide.
+- After sign-in the default destination is the map.
 _Fixed_
-- nginx /api and /socket.io proxies send the upstream's own Host (+ TLS SNI, browser host in X-Forwarded-Host): a backend behind a host-routed platform (Render) was unreachable through the frontend.
-- Pilot task 004: session expiry is registered by the auth feature api layer (App.tsx could not import apiClient under the lint rules); SessionGate gets its own file (oxlint only-export-components); NEW-PROJECT renames the index.html title.
-- Pilot task 002: co-located *.test.ts(x) files may import the src/test harness (boundaries file category); Spinner and themeStore headers no longer contradict their CSS / point at a file the agent does not own.
-- First real CI run (pilot project): Trivy action tag v0.36.0; Dependabot targets dev and ignores Node majors; Docker install step failed on the prepare hook (git-hooks.mjs now copied into the image).
-- Lockfiles written on Windows broke npm ci on Linux CI: new `npm run lock:sync` (Linux lockfile via Docker, then npm ci); the pre-push hook checks the lockfile with the CI npm (10.9.8) on every push.
-- nginx runtime image 1.27 -> 1.31-alpine + apk upgrade at build (Trivy gate failed on fixable CRITICAL CVEs).
-- Own .gitattributes (LF everywhere; CHANGELOG union merge) - Windows checkouts no longer rewrite every line.
-- ESLint boundaries: single files classified with file descriptors (plugin 7); no-console enforced in src/; stricter ts-comment rule.
-- Node engine floor 22.22.2 (dev dependencies require it).
-_Added_
-- Git hooks installed by npm install (commit format, no AI attribution, no secrets/.env/BOM, branch naming, CHANGELOG line, lockfile sync, up to date with dev, local pipeline before push) and a unified policy check (no file-wide lint disables, no .only/.skip tests, no BOM).
-- CI: verify on every push to dev (on-dev-push.yml); policy job.
+- Forecast daily min / max no longer returns NaN.
+_Removed_
+- The hello reference feature.
+_Security_
+- CSP img-src allows the OpenStreetMap tile server.
 
 <!-- AUTO-GENERATED:CHANGES:END -->
 

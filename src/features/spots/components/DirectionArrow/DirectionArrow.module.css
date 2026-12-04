@@ -1,0 +1,37 @@
+/* DirectionArrow - rotates from north to the data angle on mount. */
+@property --rotation {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.arrow {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  color: var(--color-primary);
+  transform: rotate(var(--rotation));
+  animation: global(rotateIn) var(--duration-slow) var(--ease-decelerate);
+}
+
+.arrow svg {
+  inline-size: 100%;
+  block-size: 100%;
+  fill: currentcolor;
+}
+
+.sm {
+  inline-size: 14px;
+  block-size: 14px;
+}
+
+.md {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.lg {
+  inline-size: 32px;
+  block-size: 32px;
+}
+

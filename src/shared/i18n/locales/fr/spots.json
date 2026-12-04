@@ -1,0 +1,83 @@
+{
+  "map": {
+    "title": "Carte des spots",
+    "label": "Carte des spots de surf",
+    "zoomIn": "Zoomer",
+    "zoomOut": "Dézoomer",
+    "locate": "Afficher ma position",
+    "search": "Chercher un spot",
+    "searchPlaceholder": "Chercher un spot ou une ville",
+    "searchHint": "Saisissez au moins 2 lettres",
+    "noMatch": "Aucun spot ne correspond",
+    "searching": "Recherche...",
+    "viewList": "Liste",
+    "viewMap": "Carte",
+    "truncated": "Beaucoup de spots ici : zoomez pour tous les voir",
+    "empty": "Aucun spot dans cette zone : dézoomez",
+    "count_one": "{{count}} spot",
+    "count_other": "{{count}} spots",
+    "listTitle": "Spots de cette zone"
+  },
+  "preview": {
+    "details": "Détails",
+    "logHere": "Noter ici"
+  },
+  "forecast": {
+    "now": "Maintenant",
+    "wave": "Vagues",
+    "period": "Période",
+    "swell": "Houle",
+    "wind": "Vent",
+    "gusts": "Rafales {{value}} km/h",
+    "water": "Eau",
+    "tide": "Tendance marée",
+    "tideHint": "Approximatif, pas pour la navigation",
+    "updated": "mis à jour à {{time}}",
+    "staleTitle": "Prévisions non actualisées",
+    "staleText": "Le service météo n'a pas répondu. Données du {{date}} à {{time}}.",
+    "hourly": "Prochaines 24 heures",
+    "daily": "Tendance sur 7 jours",
+    "day": "Jour",
+    "unavailable": "Prévisions momentanément indisponibles",
+    "loading": "Chargement des prévisions...",
+    "from": "Venant du {{dir}}"
+  },
+  "units": {
+    "m": "{{value}} m",
+    "s": "{{value}} s",
+    "kmh": "{{value}} km/h",
+    "c": "{{value}} °C"
+  },
+  "size": {
+    "flat": "Flat",
+    "small": "Petit",
+    "medium": "Moyen",
+    "big": "Gros"
+  },
+  "detail": {
+    "back": "Carte",
+    "log": "Noter une session ici",
+    "viewOnMap": "Voir sur la carte",
+    "facts": "Infos du spot",
+    "break": "Type de vague",
+    "seabed": "Fond",
+    "timezone": "Fuseau horaire",
+    "coords": "Coordonnées",
+    "forecastTitle": "Prévisions",
+    "notFound": "Ce spot n'est pas sur notre carte"
+  },
+  "break": {
+    "beach": "Beach break",
+    "reef": "Reef break",
+    "point": "Point break",
+    "rivermouth": "Embouchure",
+    "other": "Autre"
+  },
+  "seabed": {
+    "sand": "Sable",
+    "rock": "Roche",
+    "reef": "Récif",
+    "mixed": "Mixte",
+    "unknown": "Inconnu"
+  }
+}

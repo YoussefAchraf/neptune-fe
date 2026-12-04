@@ -1,0 +1,137 @@
+@import '@/styles/breakpoints.css';
+
+/* SpotMap - full-bleed canvas, custom markers and clusters (divIcon class names), floating controls. */
+.frame {
+  position: relative;
+  flex: 1;
+  min-block-size: 0;
+  isolation: isolate;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--color-map-bg);
+  font-family: var(--font-family-base);
+}
+
+.canvas :global(.leaflet-control-attribution) {
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-100);
+}
+
+.canvas :global(.leaflet-control-attribution a) {
+  color: var(--color-primary);
+}
+
+.canvas :global(.leaflet-marker-icon:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: 3px;
+  border-radius: var(--radius-full);
+}
+
+:global([data-theme='dark']) .canvas :global(.leaflet-tile-pane) {
+  filter: brightness(0.72) contrast(1.1) saturate(0.8);
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme='light'])) .canvas :global(.leaflet-tile-pane) {
+    filter: brightness(0.72) contrast(1.1) saturate(0.8);
+  }
+}
+
+.marker {
+  display: grid;
+  place-items: center;
+}
+
+.marker span {
+  inline-size: 18px;
+  block-size: 18px;
+  border: 3px solid var(--color-surface);
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--duration-fast) var(--ease-standard);
+  animation: global(popIn) var(--duration-base) var(--ease-spring);
+}
+
+.marker:hover span {
+  transform: scale(1.2);
+}
+
+.markerSelected span {
+  position: relative;
+  inline-size: 24px;
+  block-size: 24px;
+  background: var(--color-highlight);
+}
+
+.markerSelected span::after {
+  position: absolute;
+  inset: -6px;
+  border: 3px solid var(--color-highlight);
+  border-radius: var(--radius-full);
+  content: '';
+  animation: global(pulseRing) 600ms var(--ease-decelerate) 2;
+  opacity: 0;
+}
+
+.cluster {
+  display: grid;
+  place-items: center;
+}
+
+.cluster span {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 3px solid var(--color-surface);
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  box-shadow: var(--shadow-md);
+  color: var(--color-on-primary);
+  font-size: var(--font-size-200);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: var(--font-numeric);
+  transition: transform var(--duration-fast) var(--ease-standard);
+  animation: global(popIn) var(--duration-base) var(--ease-spring);
+}
+
+.cluster:hover span {
+  transform: scale(1.06);
+}
+
+.clusterSm span {
+  font-size: var(--font-size-100);
+}
+
+.clusterLg span {
+  font-size: var(--font-size-300);
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, transparent 30%, var(--color-shimmer) 50%, transparent 70%);
+  background-size: 300% 100%;
+  opacity: 0.5;
+  pointer-events: none;
+  animation: global(shimmer) 1.4s linear infinite;
+}
+
+.controls {
+  position: absolute;
+  inset-inline-end: var(--space-3);
+  inset-block-end: var(--space-6);
+  z-index: var(--z-map-controls);
+  display: grid;
+  gap: var(--space-2);
+}
+

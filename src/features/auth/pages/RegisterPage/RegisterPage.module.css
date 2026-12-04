@@ -1,0 +1,28 @@
+/* RegisterPage - form rhythm and the inbox illustration. */
+.form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.passwordGroup {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.privacy {
+  font-size: var(--font-size-200);
+  color: var(--color-text-subtle);
+}
+
+.envelope {
+  justify-self: center;
+  inline-size: 96px;
+  block-size: 64px;
+  border: 3px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background:
+    linear-gradient(to bottom right, transparent calc(50% - 2px), var(--color-primary) calc(50% - 1px), var(--color-primary) calc(50% + 1px), transparent calc(50% + 2px)) left / 50% 100% no-repeat,
+    linear-gradient(to bottom left, transparent calc(50% - 2px), var(--color-primary) calc(50% - 1px), var(--color-primary) calc(50% + 1px), transparent calc(50% + 2px)) right / 50% 100% no-repeat,
+    var(--color-primary-soft);
+  animation: global(popIn) var(--duration-slow) var(--ease-spring);
+}

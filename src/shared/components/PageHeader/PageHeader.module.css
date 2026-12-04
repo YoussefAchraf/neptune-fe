@@ -1,0 +1,65 @@
+@import '@/styles/breakpoints.css';
+
+/* PageHeader - title scale 700, actions wrap under the title on small screens. */
+.header {
+  display: grid;
+  gap: var(--space-3);
+  margin-block-end: var(--space-6);
+}
+
+.back {
+  display: flex;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.headings {
+  display: grid;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+
+.overline {
+  font-size: var(--font-size-100);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.title {
+  font-size: var(--font-size-700);
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.description {
+  max-inline-size: var(--measure);
+  font-size: var(--font-size-400);
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (--bp-tablet) {
+  .header {
+    margin-block-end: var(--space-8);
+  }
+}

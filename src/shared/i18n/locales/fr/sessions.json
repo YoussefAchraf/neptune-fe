@@ -1,0 +1,129 @@
+{
+  "form": {
+    "whereWhen": "Où et quand",
+    "spot": "Spot",
+    "spotPlaceholder": "Rechercher un spot par nom",
+    "spotSearching": "Recherche...",
+    "spotNone": "Aucun spot ne correspond à ce nom.",
+    "date": "Date",
+    "today": "Aujourd'hui",
+    "yesterday": "Hier",
+    "start": "Début",
+    "end": "Fin",
+    "duration": "Durée",
+    "crowd": "Fréquentation du spot",
+    "crowdNone": "Non compté",
+    "crowdSummary": "{{people}} personnes, {{boats}} bateaux",
+    "crowdHint": "Facultatif. Laissez un compteur vide si vous n'avez pas compté.",
+    "products": "Produits utilisés aujourd'hui",
+    "productsHint": "Ce que vous avez appliqué ou utilisé avant d'aller à l'eau.",
+    "productsOther": "Quel autre produit ?",
+    "pollution": "Pollution visible",
+    "pollutionHint": "Ce que vous avez vu dans l'eau ou sur la plage. Les signalements peuvent être vérifiés par un modérateur.",
+    "pollutionTypes": "Type de pollution",
+    "notes": "Notes",
+    "notesHint": "N'écrivez ni noms, ni numéros de téléphone, ni données de santé ici.",
+    "errors_one": "Corrigez {{count}} champ.",
+    "errors_other": "Corrigez {{count}} champs."
+  },
+  "counts": {
+    "swimmersCount": "Nageurs",
+    "watermenCount": "Surfeurs et riders",
+    "fishingBoatsCount": "Bateaux de pêche",
+    "leisureBoatsCount": "Bateaux de plaisance",
+    "sailingBoatsCount": "Voiliers"
+  },
+  "products": {
+    "sunscreen": "Crème solaire",
+    "perfume_deodorant": "Parfum / déodorant",
+    "moisturizer": "Crème hydratante",
+    "makeup": "Maquillage",
+    "fuel": "Carburant",
+    "cigarettes": "Cigarettes",
+    "fertilizers_pesticides": "Engrais / pesticides",
+    "paints": "Peintures",
+    "other": "Autre"
+  },
+  "pollution": {
+    "none": "Aucune",
+    "low": "Faible",
+    "moderate": "Modérée",
+    "high": "Forte"
+  },
+  "pollutionTypes": {
+    "debris": "Déchets",
+    "chemical": "Chimique",
+    "bacteriological": "Bactériologique"
+  },
+  "review": {
+    "unreviewed": "En cours de vérification",
+    "validated": "Validé",
+    "rejected": "Rejeté"
+  },
+  "validation": {
+    "spotRequired": "Choisissez un spot dans la liste.",
+    "dateRequired": "Choisissez une date.",
+    "timeRequired": "Saisissez une heure (HH:MM).",
+    "endTime": "La session doit durer entre 1 minute et 12 heures, et finir après son début.",
+    "startTime": "Les sessions de plus de 30 jours ne peuvent pas être enregistrées.",
+    "tooOld": "Les sessions de plus de 30 jours ne peuvent pas être enregistrées.",
+    "inFuture": "La session ne peut pas se terminer dans le futur.",
+    "localTime": "Cette heure n'existe pas au spot (changement d'heure).",
+    "pollutionTypes": "Choisissez au moins un type de pollution.",
+    "pollutionLevel": "Choisissez un niveau de pollution.",
+    "productsOther": "Précisez l'autre produit.",
+    "productsUsed": "Vérifiez la liste des produits.",
+    "productsOtherTooLong": "100 caractères maximum.",
+    "notesTooLong": "500 caractères maximum.",
+    "invalid_format": "Format incorrect.",
+    "invalid_type": "Valeur manquante ou de mauvais type.",
+    "invalid_value": "Choisissez une des valeurs proposées.",
+    "too_small": "Valeur trop petite ou trop courte.",
+    "too_big": "Valeur trop grande ou trop longue.",
+    "custom": "Valeur invalide."
+  },
+  "log": {
+    "title": "Enregistrer une session",
+    "description": "Moins d'une minute. Seuls le spot et les horaires sont obligatoires.",
+    "save": "Enregistrer la session",
+    "cancel": "Annuler",
+    "successTitle": "Session enregistrée",
+    "successText": "{{duration}} dans l'eau. Merci pour votre contribution !",
+    "view": "Voir la session",
+    "another": "En enregistrer une autre",
+    "backToMap": "Retour à la carte"
+  },
+  "edit": {
+    "title": "Modifier la session",
+    "save": "Enregistrer les modifications",
+    "saved": "Session mise à jour."
+  },
+  "list": {
+    "title": "Mes sessions",
+    "description": "Votre carnet : toutes les sessions que vous avez enregistrées.",
+    "new": "Enregistrer une session",
+    "loadMore": "Afficher plus",
+    "emptyTitle": "Aucune session pour l'instant",
+    "emptyText": "Enregistrez votre première session après le surf : moins d'une minute, et cela aide à protéger le littoral.",
+    "count_one": "{{count}} session",
+    "count_other": "{{count}} sessions",
+    "unknownSpot": "Spot",
+    "timeRange": "{{start}} - {{end}}"
+  },
+  "detail": {
+    "back": "Mes sessions",
+    "edit": "Modifier",
+    "spotLink": "Prévisions du spot",
+    "date": "Date",
+    "time": "Horaires",
+    "notCounted": "Non compté.",
+    "noProducts": "Aucun produit déclaré.",
+    "noNotes": "Aucune note.",
+    "forecast": "Conditions à ce moment-là",
+    "forecastNone": "Aucune prévision n'était disponible pour cette session.",
+    "wave": "Vagues",
+    "period": "Période",
+    "wind": "Vent",
+    "water": "Eau"
+  }
+}

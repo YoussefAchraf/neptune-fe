@@ -13,7 +13,7 @@ function SignInProbe(): React.ReactElement {
 function renderAt(route: string): void {
   renderWithProviders(
     <Routes>
-      <Route path="/" element={<p>home page</p>} />
+      <Route path="/map" element={<p>map page</p>} />
       <Route element={<GuestRoute />}>
         <Route path="/sign-in" element={<SignInProbe />} />
       </Route>
@@ -37,9 +37,9 @@ describe('route guards', () => {
     expect(await screen.findByText('spots page')).toBeInTheDocument();
   });
 
-  it('sends a signed-in user away from the sign-in page', async () => {
+  it('sends a signed-in user away from the sign-in page, to the map', async () => {
     signInAs();
     renderAt('/sign-in');
-    expect(await screen.findByText('home page')).toBeInTheDocument();
+    expect(await screen.findByText('map page')).toBeInTheDocument();
   });
 });

@@ -1,0 +1,64 @@
+@import '@/styles/breakpoints.css';
+
+/* AuthCard - roomy, single column, max --content-narrow. */
+.card {
+  display: grid;
+  gap: var(--space-6);
+  inline-size: 100%;
+  padding: var(--space-6) var(--space-5);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.head {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.centered {
+  text-align: center;
+}
+
+.centered .head {
+  justify-items: center;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 48px;
+  margin-block-end: var(--space-2);
+  border-radius: var(--radius-lg);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.title {
+  font-size: var(--font-size-600);
+}
+
+.intro {
+  color: var(--color-text-muted);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.footer {
+  padding-block-start: var(--space-4);
+  border-block-start: var(--border-width) solid var(--color-border);
+  font-size: var(--font-size-200);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+@media (--bp-tablet) {
+  .card {
+    padding: var(--space-10);
+  }
+}

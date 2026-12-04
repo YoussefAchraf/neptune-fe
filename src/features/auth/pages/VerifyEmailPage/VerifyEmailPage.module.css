@@ -1,0 +1,6 @@
+/* VerifyEmailPage */
+.mark {
+  display: grid;
+  place-items: center;
+  min-block-size: 80px;
+}

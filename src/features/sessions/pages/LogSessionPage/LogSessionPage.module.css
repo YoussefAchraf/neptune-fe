@@ -1,0 +1,20 @@
+/* LogSessionPage - narrow form column; success sheet centered. */
+.page {
+  display: grid;
+  gap: var(--space-5);
+  max-inline-size: 44rem;
+  margin-inline: auto;
+}
+
+.success {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.successActions {
+  display: grid;
+  gap: var(--space-2);
+  inline-size: 100%;
+}

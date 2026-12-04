@@ -1,0 +1,103 @@
+@import '@/styles/breakpoints.css';
+
+/* Tabs - underline indicator; vertical list on desktop for the responsive variant. */
+.tabs {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.list {
+  display: flex;
+  gap: var(--space-1);
+  overflow-x: auto;
+  border-block-end: var(--border-width) solid var(--color-border);
+  scrollbar-width: none;
+}
+
+.tab {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--touch-target-min);
+  padding-inline: var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: transparent;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.tab::after {
+  position: absolute;
+  inset-inline: var(--space-2);
+  inset-block-end: -1px;
+  block-size: 3px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  content: '';
+  transform: scaleX(0);
+  transition: transform var(--duration-base) var(--ease-standard);
+}
+
+.tab:hover {
+  color: var(--color-text);
+}
+
+.tab[aria-selected='true'] {
+  color: var(--color-primary);
+}
+
+.tab[aria-selected='true']::after {
+  transform: scaleX(1);
+}
+
+.tab:focus-visible,
+.panel:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+.panel {
+  min-inline-size: 0;
+  border-radius: var(--radius-md);
+  animation: global(fadeIn) var(--duration-base) var(--ease-decelerate);
+}
+
+@media (--bp-desktop) {
+  .responsive {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-8);
+  }
+
+  .responsive .list {
+    position: sticky;
+    inset-block-start: calc(var(--header-height) + var(--space-6));
+    flex-direction: column;
+    border-block-end: 0;
+    border-inline-start: var(--border-width) solid var(--color-border);
+  }
+
+  .responsive .tab {
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+
+  .responsive .tab::after {
+    inset: var(--space-2) auto var(--space-2) -1px;
+    inline-size: 3px;
+    block-size: auto;
+    transform: scaleY(0);
+  }
+
+  .responsive .tab[aria-selected='true'] {
+    background: var(--color-primary-soft);
+  }
+
+  .responsive .tab[aria-selected='true']::after {
+    transform: scaleY(1);
+  }
+}
