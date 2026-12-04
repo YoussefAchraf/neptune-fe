@@ -20,6 +20,8 @@ export interface IReviewSession {
   notes: string | null;
   reviewStatus: 'not_flagged' | 'unreviewed' | 'validated' | 'rejected';
   spot: { id: string; name: string; city: string; countryCode: string; adminAreaCode: string };
+  /** Pollution photos (task 015); `url` is relative to the API base. */
+  photos: { id: string; url: string }[];
 }
 
 export interface IPage<T> {

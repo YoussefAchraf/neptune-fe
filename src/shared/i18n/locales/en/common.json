@@ -90,7 +90,9 @@
     "NETWORK_ERROR": "The server could not be reached.",
     "TIMEOUT": "The server took too long to answer.",
     "unexpected": "Something unexpected happened.",
-    "reload": "Reload"
+    "reload": "Reload",
+    "PAYLOAD_TOO_LARGE": "This photo is too large, even after compression. Try another one.",
+    "PHOTO_STORAGE_FULL": "Photos are temporarily unavailable (storage full). Your session is saved."
   },
   "charts": {
     "showTable": "Show data",

@@ -28,7 +28,8 @@
     "validated": "Signalement validé.",
     "rejected": "Signalement refusé.",
     "reported": "Session du {{date}} - {{region}}",
-    "noNotes": "Aucune note."
+    "noNotes": "Aucune note.",
+    "photo": "Photo de pollution {{index}} (ouvre en grand)"
   },
   "admin": {
     "overline": "Admin",

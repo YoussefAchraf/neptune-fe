@@ -7,5 +7,6 @@
   "successTextKey": "sessions:log.successText",
   "viewKey": "sessions:log.view",
   "anotherKey": "sessions:log.another",
-  "mapKey": "sessions:log.backToMap"
+  "mapKey": "sessions:log.backToMap",
+  "photosKey": "sessions:photos.title"
 }

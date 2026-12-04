@@ -28,7 +28,8 @@
     "validated": "Report validated.",
     "rejected": "Report rejected.",
     "reported": "Session of {{date}} - {{region}}",
-    "noNotes": "No notes."
+    "noNotes": "No notes.",
+    "photo": "Pollution photo {{index}} (opens full size)"
   },
   "admin": {
     "overline": "Admin",

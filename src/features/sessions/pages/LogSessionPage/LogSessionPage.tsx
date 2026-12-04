@@ -11,6 +11,7 @@ import data from './LogSessionPage.data.json';
 import styles from './LogSessionPage.module.css';
 import type { ISession } from '../../api/sessionsApi';
 import { SessionForm } from '../../components/SessionForm/SessionForm';
+import { SessionPhotos } from '../../components/SessionPhotos/SessionPhotos';
 import { useCreateSession } from '../../hooks/useSessions';
 import { emptySession, toContent } from '../../sessionSchema';
 import { paths, pathTo } from '@/routes/paths';
@@ -88,6 +89,12 @@ export default function LogSessionPage(): ReactElement {
           <SuccessCheck />
           <p>{saved ? t(data.successTextKey, { duration: formatDuration(saved.durationMinutes) }) : null}</p>
         </div>
+        {saved ? (
+          <section className={styles.photos} aria-label={t(data.photosKey)}>
+            <h3 className={styles.photosTitle}>{t(data.photosKey)}</h3>
+            <SessionPhotos sessionId={saved.id} editable />
+          </section>
+        ) : null}
       </Dialog>
     </div>
   );

@@ -10,6 +10,9 @@ versions follow [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- Pollution photos (015): up to 3 photos per session, compressed in the browser (1280 px WebP / JPEG,
+  EXIF dropped), added from the logger success sheet or the session page; thumbnails in the moderation
+  queue; messages for too large / storage full (EN / FR).
 - Moderation (014): Suggest a spot from the map (dialog, pick on the map, my suggestions with status);
   /moderation queues of suggested spots and flagged pollution reports (approve / validate / reject);
   /admin/moderators to assign moderator regions (EN / FR).

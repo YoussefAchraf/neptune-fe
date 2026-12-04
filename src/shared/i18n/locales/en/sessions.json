@@ -125,5 +125,21 @@
     "period": "Period",
     "wind": "Wind",
     "water": "Water"
+  },
+  "photos": {
+    "title": "Pollution photos",
+    "hint": "Up to 3 photos of what you saw (waste, foam, oily film). They are compressed on your phone; location data is removed.",
+    "add": "Add a photo",
+    "remove": "Remove photo {{index}}",
+    "alt": "Pollution photo {{index}}",
+    "uploading": "Compressing and sending...",
+    "full": "{{max}} photos added - the maximum.",
+    "empty": "No photo yet.",
+    "errors": {
+      "type": "Choose a JPEG, PNG or WebP image.",
+      "size": "This image is larger than 5 MB.",
+      "decode": "This image could not be read.",
+      "tooLarge": "This image is still too large after compression."
+    }
   }
 }
