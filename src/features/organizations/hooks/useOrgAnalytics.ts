@@ -1,12 +1,13 @@
 /**
  * LAYER    features/<name>/hooks
  * ROLE     Organization dashboard data (task 011): one query per block, keyed by organization + range + spot
- *          (blocks load and fail independently), and the export download (object URL + temporary anchor).
+ *          (blocks load and fail independently), and the export download (object URL + temporary anchor); the
+ *          yearly advocacy report (task 023).
  */
 import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query';
 import type { UseMutationResult, UseQueryResult } from '@tanstack/react-query';
 import { analyticsApi } from '../api/analyticsApi';
-import type { ExportFormat, IAnalyticsRange, IAnalyticsSummary, ICountByKey, IHealthAnalytics, IMonthAggregate, ISpotAggregate } from '../api/analyticsApi';
+import type { ExportFormat, IAdvocacyReport, IAnalyticsRange, IAnalyticsSummary, ICountByKey, IHealthAnalytics, IMonthAggregate, ISpotAggregate } from '../api/analyticsApi';
 import { organizationKeys } from '../api/organizationsQueries';
 import type { ApiError } from '@/shared/lib/apiError';
 
@@ -38,6 +39,10 @@ export function useOrgAnalytics(slug: string, range: IAnalyticsRange, enabled = 
     pollution: useSection(slug, 'pollution', range, analyticsApi.pollution, enabled),
     health: useSection(slug, 'health', range, analyticsApi.health, enabled),
   };
+}
+
+export function useAdvocacyReport(slug: string, year: number): UseQueryResult<IAdvocacyReport, ApiError> {
+  return useQuery({ queryKey: [...organizationKeys.analytics(slug), 'advocacy', year], queryFn: () => analyticsApi.advocacy(slug, year), staleTime: 300_000, placeholderData: keepPreviousData }) as UseQueryResult<IAdvocacyReport, ApiError>;
 }
 
 export interface IExportRequest {

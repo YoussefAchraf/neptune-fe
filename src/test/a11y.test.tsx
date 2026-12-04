@@ -44,6 +44,7 @@ const memberRoutes: [string, string][] = [
   ['account', '/account'],
   ['check-in', '/check-in'],
   ['organization dashboard', '/org/surfrider'],
+  ['organization report', '/org/surfrider/report'],
   ['organization members', '/org/surfrider/members'],
   ['organization billing', '/org/surfrider/billing'],
   ['organization about', '/org/surfrider/about'],

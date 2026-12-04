@@ -3,7 +3,8 @@
  * ROLE     Organization analytics and exports (task 011, et-be docs/features/org-analytics.md,
  *          contracts/openapi/analytics.yaml): one GET per dashboard block over [from, to) (ISO days, `to`
  *          exclusive, span <= 731 days) and an optional spot, plus the CSV / GeoJSON downloads (Blob; an error
- *          body is then a Blob too, so its code is recovered from the HTTP status).
+ *          body is then a Blob too, so its code is recovered from the HTTP status); the yearly advocacy report
+ *          (task 023, analytics.yaml 1.1.0): bathing season vs off-season, for a printable / PDF page.
  */
 import { apiClient } from '@/shared/lib/apiClient';
 import { ApiError } from '@/shared/lib/apiError';
@@ -63,6 +64,34 @@ export interface IHealthAnalytics {
   buckets: HealthBucket[];
 }
 
+export interface ISeasonHalf {
+  sessions: number;
+  exposureMinutes: number;
+  contributors: number;
+  pollutionReports: number;
+  types: { debris: number; chemical: number; bacteriological: number };
+}
+
+/** Symptom counts of one half; suppressed under minGroupSize published check-ins (k-anonymity). */
+export type HealthHalf = { suppressed: true } | ({ suppressed: false } & IHealthCounts);
+
+export interface IAdvocacyReport {
+  year: number;
+  organization: { name: string; slug: string };
+  /** null = every region (NGO plan or a super admin without regions). */
+  regions: { countryCode: string; adminAreaCode: string }[] | null;
+  bathingSeason: { firstMonth: number; lastMonth: number };
+  minGroupSize: number;
+  inSeason: ISeasonHalf;
+  offSeason: ISeasonHalf;
+  /** 0..1 (3 decimals), null when nothing was logged. */
+  offSeasonShare: { sessions: number | null; exposure: number | null; pollutionReports: number | null };
+  months: { month: string; inSeason: boolean; sessions: number; exposureMinutes: number; pollutionReports: number }[];
+  topOffSeasonSpots: { name: string; city: string; countryCode: string; sessions: number; exposureMinutes: number; pollutionReports: number }[];
+  health: { inSeason: HealthHalf; offSeason: HealthHalf };
+  generatedAt: string;
+}
+
 export type ExportFormat = 'csv' | 'geojson';
 
 const BY_STATUS: Record<number, ErrorCode> = { 401: 'UNAUTHENTICATED', 403: 'FORBIDDEN', 404: 'NOT_FOUND', 422: 'VALIDATION_FAILED', 429: 'RATE_LIMITED' };
@@ -75,6 +104,8 @@ async function section<T>(slug: string, name: string, range: IAnalyticsRange): P
 }
 
 export const analyticsApi = {
+  advocacy: async (slug: string, year: number): Promise<IAdvocacyReport> =>
+    (await apiClient.get<{ report: IAdvocacyReport }>(`${base(slug)}/analytics/advocacy`, { params: { year } })).data.report,
   summary: async (slug: string, range: IAnalyticsRange): Promise<IAnalyticsSummary> => (await section<{ summary: IAnalyticsSummary }>(slug, 'summary', range)).summary,
   spots: async (slug: string, range: IAnalyticsRange): Promise<ISpotAggregate[]> => (await section<{ items: ISpotAggregate[] }>(slug, 'spots', range)).items,
   exposureByMonth: async (slug: string, range: IAnalyticsRange): Promise<IMonthAggregate[]> => (await section<{ items: IMonthAggregate[] }>(slug, 'exposure-by-month', range)).items,

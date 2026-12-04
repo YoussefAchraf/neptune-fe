@@ -1,0 +1,64 @@
+{
+  "titleKey": "organizations:report.title",
+  "yearKey": "organizations:report.year",
+  "printKey": "organizations:report.print",
+  "printHintKey": "organizations:report.printHint",
+  "headingKey": "organizations:report.heading",
+  "regionsKey": "organizations:report.regions",
+  "allRegionsKey": "organizations:regions.all",
+  "generatedKey": "organizations:report.generated",
+  "seasonKey": "organizations:report.season",
+  "leadKey": "organizations:report.lead",
+  "emptyTitleKey": "organizations:report.emptyTitle",
+  "emptyTextKey": "organizations:report.emptyText",
+  "pausedTitleKey": "organizations:dashboard.pausedTitle",
+  "pausedTextKey": "organizations:dashboard.pausedText",
+  "pausedActionKey": "organizations:dashboard.pausedAction",
+  "sharesLabelKey": "organizations:report.sharesLabel",
+  "shares": {
+    "sessionsKey": "organizations:report.shares.sessions",
+    "exposureKey": "organizations:report.shares.exposure",
+    "pollutionKey": "organizations:report.shares.pollution"
+  },
+  "compareTitleKey": "organizations:report.compareTitle",
+  "compareTextKey": "organizations:report.compareText",
+  "columns": {
+    "measureKey": "organizations:report.columns.measure",
+    "inSeasonKey": "organizations:report.columns.inSeason",
+    "offSeasonKey": "organizations:report.columns.offSeason"
+  },
+  "rows": {
+    "sessionsKey": "organizations:report.rows.sessions",
+    "hoursKey": "organizations:report.rows.hours",
+    "contributorsKey": "organizations:report.rows.contributors",
+    "pollutionKey": "organizations:report.rows.pollution",
+    "debrisKey": "organizations:report.rows.debris",
+    "chemicalKey": "organizations:report.rows.chemical",
+    "bacteriologicalKey": "organizations:report.rows.bacteriological"
+  },
+  "monthsTitleKey": "organizations:report.monthsTitle",
+  "monthsTextKey": "organizations:report.monthsText",
+  "monthKey": "organizations:report.month",
+  "monthValueKey": "organizations:report.monthValue",
+  "monthOffKey": "organizations:report.monthOff",
+  "spotsTitleKey": "organizations:report.spotsTitle",
+  "spotsTextKey": "organizations:report.spotsText",
+  "spotsEmptyKey": "organizations:report.spotsEmpty",
+  "spotColumns": {
+    "spotKey": "organizations:report.spotColumns.spot",
+    "sessionsKey": "organizations:report.spotColumns.sessions",
+    "hoursKey": "organizations:report.spotColumns.hours",
+    "pollutionKey": "organizations:report.spotColumns.pollution"
+  },
+  "healthTitleKey": "organizations:report.healthTitle",
+  "healthTextKey": "organizations:report.healthText",
+  "healthSuppressedKey": "organizations:report.healthSuppressed",
+  "healthReportsKey": "organizations:report.healthReports",
+  "symptoms": {
+    "otitisKey": "organizations:report.symptoms.otitis",
+    "gastroenteritisKey": "organizations:report.symptoms.gastroenteritis",
+    "skinIrritationKey": "organizations:report.symptoms.skinIrritation"
+  },
+  "methodTitleKey": "organizations:report.methodTitle",
+  "methodTextKey": "organizations:report.methodText"
+}

@@ -30,7 +30,8 @@
     "descriptionSuperAdmin": "{{plan}} plan - super admin access",
     "dashboard": "Dashboard",
     "about": "About",
-    "billing": "Billing"
+    "billing": "Billing",
+    "report": "Report"
   },
   "overview": {
     "title": "At a glance",
@@ -262,5 +263,68 @@
     "manageText": "Payment method, invoices, plan change and cancelation, on the payment provider’s secure page.",
     "manage": "Manage billing",
     "adminOnly": "Only organization admins can change the plan."
+  },
+  "report": {
+    "title": "Advocacy report",
+    "year": "Year",
+    "print": "Print / Save as PDF",
+    "printHint": "Choose \"Save as PDF\" in the print dialog.",
+    "heading": "{{year}} report - {{organization}}",
+    "regions": "Regions: {{regions}}",
+    "generated": "Generated on {{date}}",
+    "season": "Bathing season: June to September, when official bathing-water checks run (EU Directive 2006/7/EC).",
+    "lead_one": "{{share}} of the sessions logged by surfers in your regions ({{count}} session, {{hours}} h in the water) happened outside the bathing season - when nobody officially checks the water.",
+    "lead_other": "{{share}} of the sessions logged by surfers in your regions ({{count}} sessions, {{hours}} h in the water) happened outside the bathing season - when nobody officially checks the water.",
+    "emptyTitle": "No session logged in {{year}}",
+    "emptyText": "The report fills in as surfers log sessions at spots in your regions.",
+    "sharesLabel": "Share outside the bathing season",
+    "shares": {
+      "sessions": "of sessions outside the season",
+      "exposure": "of hours in the water outside the season",
+      "pollution": "of pollution reports outside the season"
+    },
+    "compareTitle": "Bathing season vs the rest of the year",
+    "compareText": "Sessions, time in the water, people and pollution reports in each period.",
+    "columns": {
+      "measure": "Measure",
+      "inSeason": "Bathing season (Jun-Sep)",
+      "offSeason": "Off-season (Oct-May)"
+    },
+    "rows": {
+      "sessions": "Sessions",
+      "hours": "Hours in the water",
+      "contributors": "Surfers contributing",
+      "pollution": "Pollution reports",
+      "debris": "Debris",
+      "chemical": "Chemical",
+      "bacteriological": "Bacteriological"
+    },
+    "monthsTitle": "Sessions per month",
+    "monthsText": "Months outside June-September are marked \"off-season\".",
+    "month": "Month",
+    "monthValue_one": "{{count}} session",
+    "monthValue_other": "{{count}} sessions",
+    "monthOff": "off-season",
+    "spotsTitle": "Busiest off-season spots",
+    "spotsText": "Where surfers are in the water when official monitoring has stopped.",
+    "spotsEmpty": "No off-season session this year.",
+    "spotColumns": {
+      "spot": "Spot",
+      "sessions": "Sessions",
+      "hours": "Hours",
+      "pollution": "Pollution reports"
+    },
+    "healthTitle": "Symptoms after surfing",
+    "healthText": "Share of anonymous health check-ins reporting each symptom, per period.",
+    "healthSuppressed": "Not shown: fewer than {{count}} check-ins in this period (privacy).",
+    "healthReports_one": "{{count}} check-in",
+    "healthReports_other": "{{count}} check-ins",
+    "symptoms": {
+      "otitis": "Ear infection",
+      "gastroenteritis": "Stomach upset",
+      "skinIrritation": "Skin irritation"
+    },
+    "methodTitle": "Method",
+    "methodText": "Community data logged by surfers in Neptune, anonymized and aggregated over your regions. Months use UTC. Health figures only cover months with at least {{count}} check-ins. This is citizen science, not an official bathing-water result."
   }
 }

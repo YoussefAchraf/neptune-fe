@@ -122,3 +122,25 @@ a:hover {
     animation: none !important;
   }
 }
+
+/* Print (task 023 advocacy report, "Save as PDF"): app chrome marked data-print="hide" is dropped, the page
+   prints on the light system canvas with dark text, and cards lose their shadows. */
+@media print {
+  [data-print='hide'] {
+    display: none !important;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background: Canvas;
+  }
+
+  /* Ink on paper whatever the screen theme (a dark theme would otherwise print light text on white). */
+  * {
+    color: CanvasText !important;
+    box-shadow: none !important;
+  }
+}

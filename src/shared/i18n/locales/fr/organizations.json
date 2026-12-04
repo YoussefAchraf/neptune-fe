@@ -30,7 +30,8 @@
     "descriptionSuperAdmin": "Offre {{plan}} - accès super admin",
     "dashboard": "Tableau de bord",
     "about": "À propos",
-    "billing": "Facturation"
+    "billing": "Facturation",
+    "report": "Rapport"
   },
   "overview": {
     "title": "En bref",
@@ -262,5 +263,68 @@
     "manageText": "Moyen de paiement, factures, changement d’offre et résiliation, sur la page sécurisée du prestataire.",
     "manage": "Gérer la facturation",
     "adminOnly": "Seuls les administrateurs de l'organisation peuvent changer d'offre."
+  },
+  "report": {
+    "title": "Rapport de plaidoyer",
+    "year": "Année",
+    "print": "Imprimer / Enregistrer en PDF",
+    "printHint": "Choisissez « Enregistrer au format PDF » dans la fenêtre d'impression.",
+    "heading": "Rapport {{year}} - {{organization}}",
+    "regions": "Régions : {{regions}}",
+    "generated": "Généré le {{date}}",
+    "season": "Saison de baignade : de juin à septembre, période des contrôles officiels de l'eau (directive européenne 2006/7/CE).",
+    "lead_one": "{{share}} des sessions notées par les surfeurs de vos régions ({{count}} session, {{hours}} h dans l'eau) ont eu lieu hors saison de baignade - quand personne ne contrôle officiellement l'eau.",
+    "lead_other": "{{share}} des sessions notées par les surfeurs de vos régions ({{count}} sessions, {{hours}} h dans l'eau) ont eu lieu hors saison de baignade - quand personne ne contrôle officiellement l'eau.",
+    "emptyTitle": "Aucune session notée en {{year}}",
+    "emptyText": "Le rapport se remplit à mesure que les surfeurs notent des sessions sur les spots de vos régions.",
+    "sharesLabel": "Part hors saison de baignade",
+    "shares": {
+      "sessions": "des sessions hors saison",
+      "exposure": "des heures dans l'eau hors saison",
+      "pollution": "des signalements de pollution hors saison"
+    },
+    "compareTitle": "Saison de baignade et reste de l'année",
+    "compareText": "Sessions, temps dans l'eau, personnes et signalements de pollution sur chaque période.",
+    "columns": {
+      "measure": "Mesure",
+      "inSeason": "Saison de baignade (juin-sept.)",
+      "offSeason": "Hors saison (oct.-mai)"
+    },
+    "rows": {
+      "sessions": "Sessions",
+      "hours": "Heures dans l'eau",
+      "contributors": "Surfeurs contributeurs",
+      "pollution": "Signalements de pollution",
+      "debris": "Déchets",
+      "chemical": "Chimique",
+      "bacteriological": "Bactériologique"
+    },
+    "monthsTitle": "Sessions par mois",
+    "monthsText": "Les mois hors juin-septembre sont marqués « hors saison ».",
+    "month": "Mois",
+    "monthValue_one": "{{count}} session",
+    "monthValue_other": "{{count}} sessions",
+    "monthOff": "hors saison",
+    "spotsTitle": "Spots les plus fréquentés hors saison",
+    "spotsText": "Là où les surfeurs sont à l'eau quand le suivi officiel s'est arrêté.",
+    "spotsEmpty": "Aucune session hors saison cette année.",
+    "spotColumns": {
+      "spot": "Spot",
+      "sessions": "Sessions",
+      "hours": "Heures",
+      "pollution": "Signalements de pollution"
+    },
+    "healthTitle": "Symptômes après une session",
+    "healthText": "Part des réponses de santé anonymes signalant chaque symptôme, par période.",
+    "healthSuppressed": "Non affiché : moins de {{count}} réponses sur cette période (confidentialité).",
+    "healthReports_one": "{{count}} réponse",
+    "healthReports_other": "{{count}} réponses",
+    "symptoms": {
+      "otitis": "Infection de l'oreille",
+      "gastroenteritis": "Troubles digestifs",
+      "skinIrritation": "Irritation de la peau"
+    },
+    "methodTitle": "Méthode",
+    "methodText": "Données communautaires notées par les surfeurs dans Neptune, anonymisées et agrégées sur vos régions. Les mois sont en UTC. Les chiffres de santé ne couvrent que les mois avec au moins {{count}} réponses. Il s'agit de science participative, pas d'un résultat officiel de qualité des eaux de baignade."
   }
 }
