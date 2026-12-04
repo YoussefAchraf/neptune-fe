@@ -6,23 +6,7 @@
 import { useTranslation } from 'react-i18next';
 import type { IRegion } from '../api/organizationsApi';
 
-const REGION_PATTERN = /^([A-Za-z]{2})-(\*|[A-Za-z0-9-]{1,10})$/;
-
-/** null when any item is malformed; [] for an empty input. */
-export function parseRegions(text: string): IRegion[] | null {
-  const items = text.split(',').map((item) => item.trim()).filter(Boolean);
-  const regions: IRegion[] = [];
-  for (const item of items) {
-    const match = REGION_PATTERN.exec(item);
-    if (!match?.[1] || !match[2]) return null;
-    regions.push({ countryCode: match[1].toUpperCase(), adminAreaCode: match[2].toUpperCase() });
-  }
-  return regions;
-}
-
-export function regionsToText(regions: readonly IRegion[]): string {
-  return regions.map((region) => `${region.countryCode}-${region.adminAreaCode}`).join(', ');
-}
+export { parseRegions, regionsToText } from '@/shared/lib/regions';
 
 export function useRegionLabel(): (regions: readonly IRegion[], plan: string) => string {
   const { t } = useTranslation();

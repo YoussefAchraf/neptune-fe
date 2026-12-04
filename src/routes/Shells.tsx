@@ -4,7 +4,8 @@
  *          never import features:
  *          - AdaptiveShell: public pages (landing, map, spot) - AppShell when signed in, PublicShell otherwise;
  *          - MemberShell: signed-in pages (ProtectedRoute semantics) inside AppShell;
- *          - AdminOnly: super admins only (others get the 404 page - the backend answers 403 anyway).
+ *          - AdminOnly: super admins only (others get the 404 page - the backend answers 403 anyway);
+ *          - ModeratorOnly: moderators and super admins (task 014).
  */
 import type { ReactElement } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
@@ -48,4 +49,9 @@ export function HomeSwitch({ landing }: { landing: ReactElement }): ReactElement
 export function AdminOnly({ fallback }: { fallback: ReactElement }): ReactElement {
   const { data: user } = useCurrentUser();
   return user?.platformRole === 'super_admin' ? <Outlet /> : fallback;
+}
+
+export function ModeratorOnly({ fallback }: { fallback: ReactElement }): ReactElement {
+  const { data: user } = useCurrentUser();
+  return user?.platformRole === 'super_admin' || user?.platformRole === 'moderator' ? <Outlet /> : fallback;
 }

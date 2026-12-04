@@ -20,6 +20,8 @@ export const paths = {
   checkIn: '/check-in',
   admin: '/admin',
   adminOrganizations: '/admin/organizations',
+  adminModerators: '/admin/moderators',
+  moderation: '/moderation',
   orgInvite: '/org-invite',
 } as const;
 

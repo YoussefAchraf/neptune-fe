@@ -50,3 +50,25 @@ export interface ISpotForecast {
   attribution: string;
   hours: IForecastHour[];
 }
+
+export type SpotStatus = 'pending' | 'verified' | 'rejected';
+
+/** A spot as its submitter and moderators see it (task 014, contracts/openapi/moderation.yaml ReviewSpot). */
+export interface IReviewSpot extends ISpot {
+  adminAreaCode: string;
+  status: SpotStatus;
+  createdAt: string;
+}
+
+/** POST /v1/spots body (task 014). */
+export interface ISpotSubmission {
+  name: string;
+  city: string;
+  countryCode: string;
+  adminAreaCode: string;
+  lat: number;
+  lng: number;
+  timezone: string;
+  seabed: Seabed;
+  breakType: BreakType;
+}

@@ -79,5 +79,32 @@
     "reef": "Récif",
     "mixed": "Mixte",
     "unknown": "Inconnu"
+  },
+  "suggest": {
+    "open": "Proposer un spot",
+    "title": "Proposer un spot",
+    "description": "Un spot manque ? Indiquez-nous où il se trouve. Un modérateur de la zone le vérifie avant qu’il apparaisse sur la carte.",
+    "name": "Nom du spot",
+    "city": "Ville",
+    "country": "Code pays",
+    "countryHint": "2 lettres, ex. FR",
+    "area": "Code de zone",
+    "areaHint": "Département ou province, ex. 64",
+    "lat": "Latitude",
+    "lng": "Longitude",
+    "positionHint": "Saisissez les coordonnées ou choisissez le lieu sur la carte.",
+    "pick": "Choisir sur la carte",
+    "pickHint": "Cliquez sur la carte à l’emplacement du spot.",
+    "pickCancel": "Retour au formulaire",
+    "timezone": "Fuseau horaire",
+    "invalid": "Vérifiez cette valeur",
+    "submit": "Envoyer la proposition",
+    "sent": "Merci ! « {{name}} » apparaîtra dès qu’un modérateur l’aura validé.",
+    "mineTitle": "Vos propositions",
+    "status": {
+      "pending": "En attente de vérification",
+      "verified": "Sur la carte",
+      "rejected": "Non retenu"
+    }
   }
 }

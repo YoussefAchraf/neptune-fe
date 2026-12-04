@@ -30,6 +30,16 @@
   ],
   "adminNav": [
     {
+      "id": "moderation",
+      "labelKey": "common:nav.moderation",
+      "icon": "flag",
+      "path": "moderation",
+      "roles": [
+        "moderator",
+        "super_admin"
+      ]
+    },
+    {
       "id": "admin",
       "labelKey": "common:nav.admin",
       "icon": "admin",
@@ -44,6 +54,15 @@
       "labelKey": "common:nav.organizations",
       "icon": "crowd",
       "path": "adminOrganizations",
+      "roles": [
+        "super_admin"
+      ]
+    },
+    {
+      "id": "moderators",
+      "labelKey": "common:nav.moderators",
+      "icon": "user",
+      "path": "adminModerators",
       "roles": [
         "super_admin"
       ]

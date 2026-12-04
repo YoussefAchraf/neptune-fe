@@ -63,6 +63,7 @@ list read back from it - the proof that the whole chain is configured.
 | [Organization billing](docs/features/billing.md) | in-progress | - | Organization admins choose the pro or enterprise plan and leave for the payment provider's checkout, then manage billing in its portal; members see plan, status, seats and regions. |
 | [Organization dashboard](docs/features/org-analytics.md) | in-progress | - | Organization members read anonymized aggregates of the sessions in their regions (key numbers, crowd, activity map, sessions per month, products, pollution, health check-ins) and download CSV / GeoJSON exports. |
 | [Organizations](docs/features/organizations.md) | in-progress | - | Associations and customers get an organization space - overview, members with roles, email invites with seat limits; super admins create organizations and set their plan and regions. |
+| [Spot suggestions and moderation](docs/features/moderation.md) | in-progress | - | Signed-in users suggest a missing spot from the map; moderators review suggested spots and flagged pollution reports of their regions at /moderation; super admins assign moderators at /admin/moderators. |
 | [Your data (export and account deletion)](docs/features/gdpr.md) | in-progress | - | Account > Your data lets a user download everything Neptune holds about them and delete their account with a typed confirmation; an explanation page follows the sign-out. |
 
 <!-- AUTO-GENERATED:FEATURES:END -->
@@ -81,6 +82,7 @@ Feature pages: [docs/features/](docs/features/). Release history: [CHANGELOG.md]
 | `/account-deleted` | public | [Your data (export and account deletion)](docs/features/gdpr.md) | in-progress |
 | `/account?tab=data` | protected | [Your data (export and account deletion)](docs/features/gdpr.md) | in-progress |
 | `/admin` | role:super_admin | [Data exports](docs/features/admin.md) | released |
+| `/admin/moderators` | super_admin | [Spot suggestions and moderation](docs/features/moderation.md) | in-progress |
 | `/admin/organizations` | role:super_admin | [Organizations](docs/features/organizations.md) | in-progress |
 | `/check-in` | protected | [Health check-ins](docs/features/health.md) | in-progress |
 | `/forgot-password` | guest | [Sign in and session](docs/features/auth.md) | released |
@@ -100,6 +102,7 @@ Feature pages: [docs/features/](docs/features/). Release history: [CHANGELOG.md]
 | `/sign-in` | guest | [Sign in and session](docs/features/auth.md) | released |
 | `/spots/:spotId` | public | [Spot map and forecasts](docs/features/spots.md) | released |
 | `/verify-email` | public | [Sign in and session](docs/features/auth.md) | released |
+| `super_admin]` | public | [Spot suggestions and moderation](docs/features/moderation.md) | in-progress |
 
 <!-- AUTO-GENERATED:ROUTES:END -->
 
@@ -114,6 +117,7 @@ Authorization is always enforced by the API; guards only shape the experience.
 **Unreleased (merged into dev)**
 
 _Added_
+- Moderation (014): Suggest a spot from the map (dialog, pick on the map, my suggestions with status);
 - Health check-ins (009): explicit, versioned consent (Account > Health and /check-in), one check-in per
 - Organizations (010): organization space /org/:orgSlug (overview, members with roles, invites with seat limits,
 - Organization dashboard (011): /org/:orgSlug shows key numbers, average crowd, an activity map with its spot

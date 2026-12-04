@@ -1,0 +1,54 @@
+{
+  "page": {
+    "overline": "Modération",
+    "title": "File de vérification",
+    "allRegions": "Vous vérifiez toutes les régions.",
+    "regions": "Vous vérifiez : {{regions}}.",
+    "noRegions": "Aucune région ne vous est attribuée - contactez un super admin.",
+    "tabs": "Files de vérification",
+    "tabSpots": "Spots proposés",
+    "tabReports": "Signalements de pollution",
+    "loadMore": "Voir plus"
+  },
+  "spots": {
+    "empty": "Aucun spot à vérifier",
+    "emptyText": "Les spots proposés dans vos régions apparaissent ici.",
+    "approve": "Valider",
+    "reject": "Refuser",
+    "approved": "{{name}} est maintenant sur la carte.",
+    "rejected": "{{name}} a été refusé.",
+    "openMap": "Voir le lieu sur OpenStreetMap",
+    "meta": "{{breakType}}, {{seabed}} - {{timezone}} - {{lat}}, {{lng}}"
+  },
+  "reports": {
+    "empty": "Aucun signalement à vérifier",
+    "emptyText": "Les sessions avec une pollution modérée ou forte, chimique ou bactériologique, apparaissent ici.",
+    "validate": "Valider",
+    "reject": "Refuser",
+    "validated": "Signalement validé.",
+    "rejected": "Signalement refusé.",
+    "reported": "Session du {{date}} - {{region}}",
+    "noNotes": "Aucune note."
+  },
+  "admin": {
+    "overline": "Admin",
+    "title": "Modérateurs",
+    "description": "Les modérateurs valident les spots proposés et vérifient les signalements de pollution de leurs régions côtières.",
+    "addTitle": "Ajouter un modérateur",
+    "email": "E-mail du compte",
+    "regions": "Régions",
+    "regionsHint": "Séparées par des virgules, ex. FR-64, FR-40, ES-* (* = tout le pays)",
+    "regionsError": "Format PAYS-ZONE, ex. FR-64 ou ES-*",
+    "add": "Nommer modérateur",
+    "added": "{{name}} est maintenant modérateur.",
+    "listTitle": "Modérateurs actuels",
+    "empty": "Aucun modérateur",
+    "edit": "Modifier les régions",
+    "remove": "Retirer",
+    "removed": "{{name}} n’est plus modérateur.",
+    "editTitle": "Régions de {{name}}",
+    "save": "Enregistrer",
+    "saved": "Régions enregistrées.",
+    "tokenNote": "Le nouveau rôle s’applique au prochain chargement de page de l’utilisateur (sous 15 minutes)."
+  }
+}
