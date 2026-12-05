@@ -5,12 +5,16 @@
  *          and a closing call to action. Static content only - no server
  *          data, so it renders as soon as the ServerGate opens. Claims come from PROJECT-BRIEF.md; the
  *          organization portal is labelled as launching soon until it ships.
+ * MOTION   (task 025) Staggered hero entrance on load; sections, cards and previews reveal as they scroll
+ *          into view (useScrollReveal, `data-reveal`, `data-reveal-index` for the stagger); key figures count up;
+ *          the dashboard bars grow when shown. Everything is visible at once under prefers-reduced-motion.
  */
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import data from './HomePage.data.json';
 import styles from './HomePage.module.css';
 import { useHomePage } from './useHomePage';
+import { CountUp } from '../../components/CountUp/CountUp';
 import { paths } from '@/routes/paths';
 import { Badge } from '@/shared/components/Badge/Badge';
 import { ButtonLink } from '@/shared/components/Button/Button';
@@ -18,6 +22,7 @@ import { Contours, Wave } from '@/shared/components/Decor/Wave';
 import { Disclosure } from '@/shared/components/Disclosure/Disclosure';
 import { Icon } from '@/shared/components/Icon/Icon';
 import type { IconName } from '@/shared/components/Icon/Icon';
+import { useScrollReveal } from '@/shared/hooks/useScrollReveal';
 
 const CLUSTERS = [
   { id: 'uk', x: 118, y: 52, r: 13, n: 8 },
@@ -37,8 +42,8 @@ function MapPreview({ label }: { label: string }): ReactElement {
           d="M100 0 L150 0 L160 30 L140 70 L175 95 L200 100 L205 140 L190 175 L200 200 L170 210 L140 205 L100 210 L75 230 L80 270 L70 320 L320 320 L320 0 Z"
         />
         <path className={styles.landSmall} d="M95 20 L130 18 L135 60 L110 75 L92 55 Z" />
-        {CLUSTERS.map((cluster) => (
-          <g key={cluster.id} className={styles.cluster}>
+        {CLUSTERS.map((cluster, index) => (
+          <g key={cluster.id} className={styles.cluster} data-reveal-index={index}>
             <circle cx={cluster.x} cy={cluster.y} r={cluster.r + 6} className={styles.clusterHalo} />
             <circle cx={cluster.x} cy={cluster.y} r={cluster.r} className={styles.clusterDot} />
             <text x={cluster.x} y={cluster.y + 4} textAnchor="middle" className={styles.clusterText}>
@@ -54,7 +59,7 @@ function MapPreview({ label }: { label: string }): ReactElement {
 function DashboardPreview({ label }: { label: string }): ReactElement {
   const bars = [38, 52, 30, 64, 80, 96, 72, 58, 44, 50, 36, 28];
   return (
-    <figure className={styles.dashboard}>
+    <figure className={styles.dashboard} data-reveal="scale">
       <svg viewBox="0 0 320 200" role="img" aria-label={label} className={styles.previewSvg}>
         <rect className={styles.dashFrame} width="320" height="200" rx="16" />
         {[0, 1, 2].map((index) => (
@@ -65,7 +70,7 @@ function DashboardPreview({ label }: { label: string }): ReactElement {
           </g>
         ))}
         {bars.map((height, index) => (
-          <rect key={index} className={index === 5 ? styles.dashBarHot : styles.dashBar} x={20 + index * 24} y={184 - height} width="16" height={height} rx="4" />
+          <rect key={index} data-reveal-index={index} className={index === 5 ? styles.dashBarHot : styles.dashBar} x={20 + index * 24} y={184 - height} width="16" height={height} rx="4" />
         ))}
       </svg>
     </figure>
@@ -87,9 +92,10 @@ function IconItem({ icon, title, text }: { icon: string; title: string; text: st
 export default function HomePage(): ReactElement {
   const { t } = useTranslation();
   useHomePage(data.appNameKey, data.titleKey);
+  const revealRoot = useScrollReveal<HTMLDivElement>();
 
   return (
-    <div className={styles.page}>
+    <div ref={revealRoot} className={styles.page}>
       <section className={styles.hero} aria-labelledby="home-title">
         <Contours className={styles.contours} />
         <div className={styles.heroText}>
@@ -117,9 +123,9 @@ export default function HomePage(): ReactElement {
 
       <section className={styles.stats} aria-label={t(data.stats.titleKey)}>
         <ul className={styles.statList} role="list">
-          {data.stats.items.map((item) => (
-            <li key={item.id} className={styles.stat}>
-              <span className={styles.statValue}>{t(item.valueKey)}</span>
+          {data.stats.items.map((item, index) => (
+            <li key={item.id} className={styles.stat} data-reveal data-reveal-index={index}>
+              <CountUp className={styles.statValue} text={t(item.valueKey)} />
               <span className={styles.statLabel}>{t(item.labelKey)}</span>
             </li>
           ))}
@@ -127,7 +133,7 @@ export default function HomePage(): ReactElement {
       </section>
 
       <section id="features" className={styles.section} aria-labelledby="features-title">
-        <header className={styles.sectionHeader}>
+        <header className={styles.sectionHeader} data-reveal>
           <p className={styles.overline}>{t(data.features.overlineKey)}</p>
           <h2 id="features-title" className={styles.sectionTitle}>
             {t(data.features.titleKey)}
@@ -135,8 +141,8 @@ export default function HomePage(): ReactElement {
           <p className={styles.sectionLead}>{t(data.features.leadKey)}</p>
         </header>
         <ul className={styles.featureGrid} role="list">
-          {data.features.items.map((feature) => (
-            <li key={feature.id} className={styles.item}>
+          {data.features.items.map((feature, index) => (
+            <li key={feature.id} className={styles.item} data-reveal data-reveal-index={index}>
               {feature.soon ? (
                 <span className={styles.soon}>
                   <Badge tone="info">{t(data.features.soonKey)}</Badge>
@@ -149,15 +155,15 @@ export default function HomePage(): ReactElement {
       </section>
 
       <section className={styles.section} aria-labelledby="audiences-title">
-        <header className={styles.sectionHeader}>
+        <header className={styles.sectionHeader} data-reveal>
           <p className={styles.overline}>{t(data.audiences.overlineKey)}</p>
           <h2 id="audiences-title" className={styles.sectionTitle}>
             {t(data.audiences.titleKey)}
           </h2>
         </header>
         <ul className={styles.audiences} role="list">
-          {data.audiences.items.map((audience) => (
-            <li key={audience.id} className={styles.audience}>
+          {data.audiences.items.map((audience, index) => (
+            <li key={audience.id} className={styles.audience} data-reveal data-reveal-index={index}>
               <IconItem icon={audience.icon} title={t(audience.titleKey)} text={t(audience.textKey)} />
             </li>
           ))}
@@ -165,7 +171,7 @@ export default function HomePage(): ReactElement {
       </section>
 
       <section id="how" tabIndex={-1} className={styles.section} aria-labelledby="how-title">
-        <header className={styles.sectionHeader}>
+        <header className={styles.sectionHeader} data-reveal>
           <p className={styles.overline}>{t(data.how.overlineKey)}</p>
           <h2 id="how-title" className={styles.sectionTitle}>
             {t(data.how.titleKey)}
@@ -174,7 +180,7 @@ export default function HomePage(): ReactElement {
         </header>
         <ol className={styles.steps} role="list">
           {data.how.steps.map((step, index) => (
-            <li key={step.id} className={styles.step}>
+            <li key={step.id} className={styles.step} data-reveal data-reveal-index={index}>
               <span className={styles.stepNumber} aria-hidden="true">
                 {index + 1}
               </span>
@@ -182,15 +188,15 @@ export default function HomePage(): ReactElement {
             </li>
           ))}
         </ol>
-        <h3 className={styles.subTitle}>{t(data.how.recordTitleKey)}</h3>
+        <h3 className={styles.subTitle} data-reveal>{t(data.how.recordTitleKey)}</h3>
         <ul className={styles.grid} role="list">
-          {data.how.records.map((record) => (
-            <li key={record.id} className={styles.item}>
+          {data.how.records.map((record, index) => (
+            <li key={record.id} className={styles.item} data-reveal data-reveal-index={index}>
               <IconItem icon={record.icon} title={t(record.titleKey)} text={t(record.textKey)} />
             </li>
           ))}
         </ul>
-        <div className={styles.callout}>
+        <div className={styles.callout} data-reveal>
           <span className={styles.itemIcon} aria-hidden="true">
             <Icon name="lock" />
           </span>
@@ -204,14 +210,14 @@ export default function HomePage(): ReactElement {
         </div>
       </section>
 
-      <section className={styles.band} aria-labelledby="why-title">
+      <section className={styles.band} aria-labelledby="why-title" data-reveal="scale">
         <div className={styles.bandInner}>
           <h2 id="why-title" className={styles.bandTitle}>
             {t(data.why.titleKey)}
           </h2>
           <ul className={styles.facts} role="list">
-            {data.why.facts.map((fact) => (
-              <li key={fact.id} className={styles.fact}>
+            {data.why.facts.map((fact, index) => (
+              <li key={fact.id} className={styles.fact} data-reveal data-reveal-index={index + 1}>
                 <IconItem icon={fact.icon} title={t(fact.titleKey)} text={t(fact.textKey)} />
               </li>
             ))}
@@ -221,7 +227,7 @@ export default function HomePage(): ReactElement {
 
       <section id="organizations" tabIndex={-1} className={styles.section} aria-labelledby="orgs-title">
         <div className={styles.orgsIntro}>
-          <header className={styles.sectionHeader}>
+          <header className={styles.sectionHeader} data-reveal>
             <p className={styles.overline}>{t(data.orgs.overlineKey)}</p>
             <h2 id="orgs-title" className={styles.sectionTitle}>
               {t(data.orgs.titleKey)}
@@ -234,23 +240,23 @@ export default function HomePage(): ReactElement {
           <DashboardPreview label={t(data.orgs.dashboardLabelKey)} />
         </div>
         <ul className={styles.grid} role="list">
-          {data.orgs.features.map((feature) => (
-            <li key={feature.id} className={styles.item}>
+          {data.orgs.features.map((feature, index) => (
+            <li key={feature.id} className={styles.item} data-reveal data-reveal-index={index}>
               <IconItem icon={feature.icon} title={t(feature.titleKey)} text={t(feature.textKey)} />
             </li>
           ))}
         </ul>
-        <h3 className={styles.subTitle}>{t(data.orgs.plansTitleKey)}</h3>
+        <h3 className={styles.subTitle} data-reveal>{t(data.orgs.plansTitleKey)}</h3>
         <ul className={styles.plans} role="list">
-          {data.orgs.plans.map((plan) => (
-            <li key={plan.id} className={plan.id === 'ngo' ? `${styles.plan} ${styles.planFeatured}` : styles.plan}>
+          {data.orgs.plans.map((plan, index) => (
+            <li key={plan.id} className={plan.id === 'ngo' ? `${styles.plan} ${styles.planFeatured}` : styles.plan} data-reveal data-reveal-index={index}>
               <h4 className={styles.planName}>{t(plan.nameKey)}</h4>
               <p className={styles.planFor}>{t(plan.forKey)}</p>
               <p className={styles.itemText}>{t(plan.textKey)}</p>
             </li>
           ))}
         </ul>
-        <div className={styles.callout}>
+        <div className={styles.callout} data-reveal>
           <span className={styles.itemIcon} aria-hidden="true">
             <Icon name="user" />
           </span>
@@ -265,15 +271,15 @@ export default function HomePage(): ReactElement {
       </section>
 
       <section className={styles.section} aria-labelledby="trust-title">
-        <header className={styles.sectionHeader}>
+        <header className={styles.sectionHeader} data-reveal>
           <p className={styles.overline}>{t(data.trust.overlineKey)}</p>
           <h2 id="trust-title" className={styles.sectionTitle}>
             {t(data.trust.titleKey)}
           </h2>
         </header>
         <ul className={styles.grid} role="list">
-          {data.trust.items.map((item) => (
-            <li key={item.id} className={styles.item}>
+          {data.trust.items.map((item, index) => (
+            <li key={item.id} className={styles.item} data-reveal data-reveal-index={index}>
               <IconItem icon={item.icon} title={t(item.titleKey)} text={t(item.textKey)} />
             </li>
           ))}
@@ -281,19 +287,21 @@ export default function HomePage(): ReactElement {
       </section>
 
       <section className={styles.faq} aria-labelledby="faq-title">
-        <h2 id="faq-title" className={styles.sectionTitle}>
+        <h2 id="faq-title" className={styles.sectionTitle} data-reveal>
           {t(data.faq.titleKey)}
         </h2>
         <div className={styles.faqList}>
-          {data.faq.items.map((item) => (
-            <Disclosure key={item.id} title={t(item.questionKey)}>
-              <p className={styles.itemText}>{t(item.answerKey)}</p>
-            </Disclosure>
+          {data.faq.items.map((item, index) => (
+            <div key={item.id} data-reveal data-reveal-index={index}>
+              <Disclosure title={t(item.questionKey)}>
+                <p className={styles.itemText}>{t(item.answerKey)}</p>
+              </Disclosure>
+            </div>
           ))}
         </div>
       </section>
 
-      <section className={styles.final} aria-labelledby="final-title">
+      <section className={styles.final} aria-labelledby="final-title" data-reveal="scale">
         <Contours className={styles.contours} />
         <h2 id="final-title" className={styles.bandTitle}>
           {t(data.final.titleKey)}
