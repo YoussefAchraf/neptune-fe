@@ -1,0 +1,68 @@
+@import '@/styles/breakpoints.css';
+
+/* ActivityMap - fixed-height canvas, circle markers (SVG paths painted by chart tokens), inline legend. */
+.wrap {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.canvas {
+  block-size: 20rem;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-map-bg);
+  font-family: var(--font-family-base);
+  isolation: isolate;
+}
+
+.canvas :global(.leaflet-control-attribution) {
+  padding: 2px var(--space-2);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-100);
+}
+
+.canvas :global(.leaflet-control-attribution a) {
+  color: var(--color-primary);
+}
+
+.marker {
+  fill: var(--color-chart-1);
+  fill-opacity: 0.6;
+  stroke: var(--color-chart-1);
+  stroke-width: 2;
+}
+
+.polluted {
+  fill: var(--color-chart-4);
+  stroke: var(--color-chart-4);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-200);
+}
+
+.swatch {
+  display: inline-block;
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  border-radius: 50%;
+  background: var(--color-chart-1);
+}
+
+.swatchPolluted {
+  margin-inline-start: var(--space-3);
+  background: var(--color-chart-4);
+}
+
+@media (--bp-desktop) {
+  .canvas {
+    block-size: 26rem;
+  }
+}

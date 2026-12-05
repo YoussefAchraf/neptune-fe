@@ -1,0 +1,15 @@
+{
+  "titleKey": "organizations:overview.title",
+  "planKey": "organizations:overview.plan",
+  "statusKey": "organizations:overview.status",
+  "seatsKey": "organizations:overview.seats",
+  "seatsValueKey": "organizations:overview.seatsValue",
+  "regionsKey": "organizations:overview.regions",
+  "myRoleKey": "organizations:overview.myRole",
+  "dataTitleKey": "organizations:overview.dataTitle",
+  "dataTextKey": "organizations:overview.dataText",
+  "planKeyPrefix": "organizations:plans.",
+  "statusKeyPrefix": "organizations:status.",
+  "roleKeyPrefix": "organizations:roles.",
+  "superAdminKey": "auth:roles.super_admin"
+}

@@ -91,7 +91,12 @@
     "successText": "{{duration}} in the water. Thank you for your contribution!",
     "view": "View session",
     "another": "Log another",
-    "backToMap": "Back to map"
+    "backToMap": "Back to map",
+    "logbook": "See my logbook",
+    "draftRestored": "Draft restored",
+    "draftRestoredText": "Saved on this device at {{time}}. Nothing is sent until you press \"Save session\".",
+    "draftDiscard": "Discard draft",
+    "draftSaved": "Draft saved on this device - it stays here until you save the session or sign out."
   },
   "edit": {
     "title": "Edit session",
@@ -125,5 +130,55 @@
     "period": "Period",
     "wind": "Wind",
     "water": "Water"
+  },
+  "photos": {
+    "title": "Pollution photos",
+    "hint": "Up to 3 photos of what you saw (waste, foam, oily film). They are compressed on your phone; location data is removed.",
+    "add": "Add a photo",
+    "remove": "Remove photo {{index}}",
+    "alt": "Pollution photo {{index}}",
+    "uploading": "Compressing and sending...",
+    "full": "{{max}} photos added - the maximum.",
+    "empty": "No photo yet.",
+    "errors": {
+      "type": "Choose a JPEG, PNG or WebP image.",
+      "size": "This image is larger than 5 MB.",
+      "decode": "This image could not be read.",
+      "tooLarge": "This image is still too large after compression."
+    }
+  },
+  "logbook": {
+    "title": "My logbook",
+    "description": "Your surfing at a glance: every session you log also helps protect the coast.",
+    "statsLabel": "My numbers",
+    "stats": {
+      "sessions": "Sessions",
+      "hours": "Hours in the water",
+      "spots": "Spots surfed",
+      "pollution": "Pollution reports"
+    },
+    "favorite": "Favourite spot:",
+    "since": "Logging since {{date}}",
+    "thisMonth_one": "{{count}} session this month",
+    "thisMonth_other": "{{count}} sessions this month",
+    "monthsTitle": "Sessions per month",
+    "monthsText": "The last 12 months (UTC months).",
+    "month": "Month",
+    "monthValue_one": "{{count}} session, {{hours}} h",
+    "monthValue_other": "{{count}} sessions, {{hours}} h",
+    "recentTitle": "Latest sessions",
+    "all": "All my sessions",
+    "pollutionHint_one": "You reported pollution once: it goes to the regional moderators and, anonymized, to coastal protection groups.",
+    "pollutionHint_other": "You reported pollution {{count}} times: these reports go to the regional moderators and to coastal protection groups, anonymized.",
+    "offSeason": {
+      "title": "Outside the bathing season",
+      "description": "Official water checks run only from June to September. What you log the rest of the year fills that gap.",
+      "impact_one": "You logged {{count}} session and {{hours}} h in the water outside the bathing season - data no official monitoring collects.",
+      "impact_other": "You logged {{count}} sessions and {{hours}} h in the water outside the bathing season - data no official monitoring collects.",
+      "none": "All your sessions so far were in the bathing season (June to September). Sessions from October to May are the ones nobody else records.",
+      "sessions": "Off-season sessions",
+      "hours": "Off-season hours",
+      "share": "Share of my sessions"
+    }
   }
 }

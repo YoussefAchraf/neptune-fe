@@ -1,13 +1,13 @@
 /**
  * LAYER    features/<name>/hooks
- * ROLE     Session data for pages: my sessions (keyset pages), one session, create, update, and the spot
+ * ROLE     Session data for pages: my sessions (keyset pages), my logbook summary, one session, create, update, and the spot
  *          lookups the logger needs. Cache keys are scoped by the signed-in user id (read from the cache).
- *          A saved session refreshes the list and seeds its detail entry (no extra GET).
+ *          A saved session refreshes the list and the summary and seeds its detail entry (no extra GET).
  */
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { InfiniteData, UseInfiniteQueryResult, UseMutationResult, UseQueryResult } from '@tanstack/react-query';
 import { sessionsApi } from '../api/sessionsApi';
-import type { ISession, ISessionContent, ISessionPage } from '../api/sessionsApi';
+import type { ILogbookSummary, ISession, ISessionContent, ISessionPage } from '../api/sessionsApi';
 import { sessionsKeys, sessionsQueries } from '../api/sessionsQueries';
 import { useSessionUser } from '@/shared/hooks/useSessionUser';
 import type { ApiError } from '@/shared/lib/apiError';
@@ -19,6 +19,10 @@ function useUserId(): string {
 
 export function useMySessions(): UseInfiniteQueryResult<InfiniteData<ISessionPage, string | null>, ApiError> {
   return useInfiniteQuery({ ...sessionsQueries.list(useUserId()) }) as UseInfiniteQueryResult<InfiniteData<ISessionPage, string | null>, ApiError>;
+}
+
+export function useLogbookSummary(): UseQueryResult<ILogbookSummary, ApiError> {
+  return useQuery({ ...sessionsQueries.summary(useUserId()) }) as UseQueryResult<ILogbookSummary, ApiError>;
 }
 
 export function useSession(sessionId: string): UseQueryResult<ISession, ApiError> {
@@ -41,6 +45,7 @@ export function useCreateSession(): UseMutationResult<ISession, ApiError, ISessi
     onSuccess: (session) => {
       queryClient.setQueryData(sessionsKeys.detail(userId, session.id), session);
       void queryClient.invalidateQueries({ queryKey: sessionsKeys.list(userId) });
+      void queryClient.invalidateQueries({ queryKey: sessionsKeys.summary(userId) });
     },
   });
 }
@@ -53,6 +58,7 @@ export function useUpdateSession(sessionId: string): UseMutationResult<ISession,
     onSuccess: (session) => {
       queryClient.setQueryData(sessionsKeys.detail(userId, session.id), session);
       void queryClient.invalidateQueries({ queryKey: sessionsKeys.list(userId) });
+      void queryClient.invalidateQueries({ queryKey: sessionsKeys.summary(userId) });
     },
   });
 }

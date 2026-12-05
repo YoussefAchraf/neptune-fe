@@ -1,14 +1,15 @@
 /**
  * LAYER    features/<name>/components/<Thing>/<Thing>.tsx
  * ROLE     Selected spot on the map (UI-DESIGN 6.3): bottom sheet on phones, 400 px side panel on desktop.
- *          Name, place, a compact forecast (now + 3 hours), "Details" and "Log here".
+ *          Name, place, recent pollution reports (task 021), a compact forecast (now + 3 hours), "Details"
+ *          and "Log here".
  */
 import type { ReactElement } from 'react';
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import data from './SpotPreview.data.json';
 import styles from './SpotPreview.module.css';
-import { useSpot } from '../../hooks/useSpots';
+import { useSpot, useSpotSignals } from '../../hooks/useSpots';
 import { ForecastPanel } from '../ForecastPanel/ForecastPanel';
 import { pathTo } from '@/routes/paths';
 import { Badge } from '@/shared/components/Badge/Badge';
@@ -20,6 +21,8 @@ import type { ISpotSummary } from '@/shared/types/spot';
 export function SpotPreview({ spot, onClose }: { spot: ISpotSummary; onClose: () => void }): ReactElement {
   const { t } = useTranslation();
   const detail = useSpot(spot.id);
+  const signals = useSpotSignals();
+  const recent = signals.data?.items.find((item) => item.spotId === spot.id);
   const heading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -40,6 +43,11 @@ export function SpotPreview({ spot, onClose }: { spot: ISpotSummary; onClose: ()
         </div>
         <IconButton icon="close" label={t(data.closeKey)} onClick={onClose} />
       </div>
+      {recent && signals.data ? (
+        <Badge tone="warning" icon="pollution" className={styles.reported}>
+          {t(data.reportedKey, { count: recent.reports, hours: signals.data.recentHours })}
+        </Badge>
+      ) : null}
       {detail.data ? <ForecastPanel spotId={spot.id} timeZone={detail.data.timezone} compact /> : <Skeleton variant="block" />}
       <div className={styles.actions}>
         <ButtonLink to={pathTo.spot(spot.id)} variant="secondary" iconEnd="arrowRight">

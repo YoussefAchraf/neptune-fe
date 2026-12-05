@@ -16,11 +16,14 @@
     "empty": "No spots in this area - zoom out",
     "count_one": "{{count}} spot",
     "count_other": "{{count}} spots",
-    "listTitle": "Spots in this area"
+    "listTitle": "Spots in this area",
+    "reportedMarker": "pollution reported recently"
   },
   "preview": {
     "details": "Details",
-    "logHere": "Log here"
+    "logHere": "Log here",
+    "reported_one": "{{count}} pollution report in the last {{hours}} h",
+    "reported_other": "{{count}} pollution reports in the last {{hours}} h"
   },
   "forecast": {
     "now": "Now",
@@ -79,5 +82,61 @@
     "reef": "Reef",
     "mixed": "Mixed",
     "unknown": "Unknown"
+  },
+  "suggest": {
+    "open": "Suggest a spot",
+    "title": "Suggest a spot",
+    "description": "Missing spot? Tell us where it is. A moderator of the area checks it before it appears on the map.",
+    "name": "Spot name",
+    "city": "Town",
+    "country": "Country code",
+    "countryHint": "2 letters, e.g. FR",
+    "area": "Area code",
+    "areaHint": "Departement or province, e.g. 64",
+    "lat": "Latitude",
+    "lng": "Longitude",
+    "positionHint": "Type the coordinates or pick the place on the map.",
+    "pick": "Pick on the map",
+    "pickHint": "Click the map where the spot is.",
+    "pickCancel": "Back to the form",
+    "timezone": "Time zone",
+    "invalid": "Check this value",
+    "submit": "Send suggestion",
+    "sent": "Thanks! \"{{name}}\" will appear once a moderator approves it.",
+    "mineTitle": "Your suggestions",
+    "status": {
+      "pending": "Waiting for review",
+      "verified": "On the map",
+      "rejected": "Not accepted"
+    }
+  },
+  "signal": {
+    "title": "Water quality signal",
+    "description": "What surfers reported here. Community data, not an official bathing-water test.",
+    "recent_one": "{{count}} pollution report in the last {{hours}} h",
+    "recent_other": "{{count}} pollution reports in the last {{hours}} h",
+    "latest": "Latest report: {{time}}",
+    "clear": "No pollution reported in the last {{hours}} h",
+    "clearText": "Spotted something in the water? Report it when you log your session.",
+    "trendTitle_one": "Last day",
+    "trendTitle_other": "Last {{count}} days",
+    "sessions": "Sessions logged",
+    "reports": "Pollution reports",
+    "types": {
+      "debris": "Debris",
+      "chemical": "Chemical",
+      "bacteriological": "Bacteriological"
+    },
+    "healthTitle": "Symptoms reported after surfing here",
+    "healthReports_one": "Based on {{count}} anonymous check-in",
+    "healthReports_other": "Based on {{count}} anonymous check-ins",
+    "healthSuppressed": "Symptom figures appear once at least {{count}} surfers have checked in here (privacy).",
+    "symptoms": {
+      "otitis": "Ear infection",
+      "gastroenteritis": "Stomach upset",
+      "skinIrritation": "Skin irritation"
+    },
+    "disclaimer": "Check the official bathing-water results and local signs before going in.",
+    "error": "The water quality signal is not available right now."
   }
 }

@@ -1,7 +1,8 @@
 /**
  * LAYER    features/<name>/pages/<Thing>Page
  * ROLE     Spot detail (UI-DESIGN 6.4): header (name, city, country code badge, break type and seabed badges,
- *          "Log a session here" + "View on map"), forecast panel, spot facts. Public page.
+ *          "Log a session here" + "View on map"), forecast panel, community water-quality signal (task 021),
+ *          spot facts. Public page.
  */
 import type { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -9,6 +10,7 @@ import { useParams } from 'react-router-dom';
 import data from './SpotDetailPage.data.json';
 import styles from './SpotDetailPage.module.css';
 import { ForecastPanel } from '../../components/ForecastPanel/ForecastPanel';
+import { SpotSignalCard } from '../../components/SpotSignalCard/SpotSignalCard';
 import { useSpot } from '../../hooks/useSpots';
 import { paths, pathTo } from '@/routes/paths';
 import { Badge } from '@/shared/components/Badge/Badge';
@@ -83,10 +85,11 @@ export default function SpotDetailPage(): ReactElement {
         <div className={styles.main}>
           <h2 className={styles.visuallyHidden}>{t(data.forecastTitleKey)}</h2>
           <ForecastPanel spotId={s.id} timeZone={s.timezone} />
+          <SpotSignalCard spotId={s.id} timeZone={s.timezone} />
         </div>
         <SectionCard title={t(data.factsTitleKey)} className={styles.facts}>
           <KeyValueList
-            columns={1}
+            columns={2}
             items={[
               { id: 'break', label: t(data.breakKey), value: t(`${data.breakKeys}.${s.breakType}`), icon: 'sessions' },
               { id: 'seabed', label: t(data.seabedKey), value: t(`${data.seabedKeys}.${s.seabed}`), icon: 'rock' },

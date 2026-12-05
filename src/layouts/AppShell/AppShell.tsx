@@ -11,7 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import data from './AppShell.data.json';
 import styles from './AppShell.module.css';
-import { MAIN_ID, OfflineBanner, SkipLink, useFullBleed } from '../ShellParts/ShellParts';
+import { HomeLink, MAIN_ID, OfflineBanner, SkipLink, useFullBleed, useLandingRoute } from '../ShellParts/ShellParts';
 import { paths } from '@/routes/paths';
 import { Icon } from '@/shared/components/Icon/Icon';
 import type { IconName } from '@/shared/components/Icon/Icon';
@@ -26,6 +26,8 @@ interface INavItem {
   path: string;
   roles?: string[];
   mobile?: boolean;
+  /** Active only on the exact path (a parent path such as /admin). */
+  end?: boolean;
 }
 
 export interface IAppShellProps {
@@ -33,23 +35,26 @@ export interface IAppShellProps {
   role: string;
   /** User menu (top bar, right). */
   userMenu: ReactNode;
+  /** Optional notice under the top bar (e.g. pending health check-ins), supplied by routes/Shells.tsx. */
+  notice?: ReactNode;
 }
 
 function href(item: INavItem): string {
   return paths[item.path as keyof typeof paths] as string;
 }
 
-export function AppShell({ role, userMenu }: IAppShellProps): ReactElement {
+export function AppShell({ role, userMenu, notice }: IAppShellProps): ReactElement {
   const { t } = useTranslation();
   const { sidebarCollapsed, setSidebarCollapsed } = useTheme();
   const fullBleed = useFullBleed();
+  const landing = useLandingRoute();
   const nav = data.nav as INavItem[];
   const adminNav = (data.adminNav as INavItem[]).filter((item) => !item.roles || item.roles.includes(role));
   const navClass = ({ isActive }: { isActive: boolean }): string => (isActive ? `${styles.navLink} ${styles.active}` : styles.navLink);
 
   const renderItem = (item: INavItem): ReactElement => (
     <li key={item.id}>
-      <NavLink to={href(item)} className={navClass} title={sidebarCollapsed ? t(item.labelKey) : undefined}>
+      <NavLink to={href(item)} end={item.end} className={navClass} title={sidebarCollapsed ? t(item.labelKey) : undefined}>
         <Icon name={item.icon as IconName} />
         <span className={styles.navLabel}>{t(item.labelKey)}</span>
       </NavLink>
@@ -59,10 +64,10 @@ export function AppShell({ role, userMenu }: IAppShellProps): ReactElement {
   return (
     <div className={sidebarCollapsed ? `${styles.shell} ${styles.collapsed}` : styles.shell}>
       <SkipLink />
-      <aside className={styles.sidebar}>
-        <Link to={paths.map} className={styles.brand}>
+      <aside className={styles.sidebar} aria-label={t(data.sidebarLabelKey)} data-print="hide">
+        <HomeLink className={styles.brand}>
           <Logo compact={sidebarCollapsed} name={t(data.appNameKey)} />
-        </Link>
+        </HomeLink>
         <Link to={paths.newSession} className={styles.logButton}>
           <Icon name="plus" />
           <span className={styles.navLabel}>{t(data.logSessionKey)}</span>
@@ -91,23 +96,24 @@ export function AppShell({ role, userMenu }: IAppShellProps): ReactElement {
       </aside>
 
       <div className={styles.column}>
-        <header className={styles.topBar}>
-          <Link to={paths.map} className={styles.topBrand}>
+        <header className={styles.topBar} data-print="hide">
+          <HomeLink className={styles.topBrand}>
             <Logo name={t(data.appNameKey)} />
-          </Link>
+          </HomeLink>
           <div className={styles.topEnd}>{userMenu}</div>
         </header>
         <OfflineBanner />
-        <main id={MAIN_ID} tabIndex={-1} className={fullBleed ? `${styles.main} ${styles.fullBleed}` : styles.main}>
+        {notice}
+        <main id={MAIN_ID} tabIndex={-1} className={[styles.main, fullBleed ? styles.fullBleed : landing ? styles.landing : ''].filter(Boolean).join(' ')}>
           <Outlet />
         </main>
       </div>
 
-      <nav aria-label={t(data.mainNavLabelKey)} className={styles.bottomNav}>
+      <nav aria-label={t(data.bottomNavLabelKey)} className={styles.bottomNav} data-print="hide">
         <ul role="list" className={styles.bottomList}>
           {nav.slice(0, 2).map((item) => (
             <li key={item.id}>
-              <NavLink to={href(item)} className={({ isActive }) => (isActive ? `${styles.bottomLink} ${styles.bottomActive}` : styles.bottomLink)}>
+              <NavLink to={href(item)} end={item.end} className={({ isActive }) => (isActive ? `${styles.bottomLink} ${styles.bottomActive}` : styles.bottomLink)}>
                 <Icon name={item.icon as IconName} />
                 <span>{t(item.labelKey)}</span>
               </NavLink>
@@ -120,7 +126,7 @@ export function AppShell({ role, userMenu }: IAppShellProps): ReactElement {
           </li>
           {nav.slice(2).map((item) => (
             <li key={item.id}>
-              <NavLink to={href(item)} className={({ isActive }) => (isActive ? `${styles.bottomLink} ${styles.bottomActive}` : styles.bottomLink)}>
+              <NavLink to={href(item)} end={item.end} className={({ isActive }) => (isActive ? `${styles.bottomLink} ${styles.bottomActive}` : styles.bottomLink)}>
                 <Icon name={item.icon as IconName} />
                 <span>{t(item.labelKey)}</span>
               </NavLink>
@@ -128,7 +134,7 @@ export function AppShell({ role, userMenu }: IAppShellProps): ReactElement {
           ))}
           {adminNav.map((item) => (
             <li key={item.id}>
-              <NavLink to={href(item)} className={({ isActive }) => (isActive ? `${styles.bottomLink} ${styles.bottomActive}` : styles.bottomLink)}>
+              <NavLink to={href(item)} end={item.end} className={({ isActive }) => (isActive ? `${styles.bottomLink} ${styles.bottomActive}` : styles.bottomLink)}>
                 <Icon name={item.icon as IconName} />
                 <span>{t(item.labelKey)}</span>
               </NavLink>

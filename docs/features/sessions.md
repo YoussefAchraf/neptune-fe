@@ -3,7 +3,7 @@ feature: sessions
 title: Surf session logbook
 status: released
 since: 0.2.0
-task: 008
+task: 008, 017
 summary: Log a surf session in under a minute (spot, times, crowd, products, visible pollution, notes), list my sessions by month, read and edit one.
 routes: /sessions [protected], /sessions/new [protected], /sessions/:sessionId [protected], /sessions/:sessionId/edit [protected]
 ---
@@ -46,6 +46,18 @@ backend converts them). The detail shows the forecast copied when the session wa
 Keys are scoped by user id (`['sessions', userId, ...]`). A create or update seeds the detail entry and
 invalidates the list. Spot lookups are cached for one hour and shared by every row of a spot.
 
+## Logger draft (task 017, ADR 0009)
+
+- One draft per signed-in user in localStorage, key `neptune:surfSessionDraft:v1:<userId>`, shape
+  `{ version: 1, savedAt, values }` validated on read (any other version or shape is removed).
+- Saved 500 ms after each user change (`SessionForm` `onChange`), flushed on unmount and right before a
+  submit; restored when the logger opens with a "Draft restored" banner and a "Discard draft" action
+  (a `?spot=` in the URL wins for the spot). The user always submits manually - nothing is resent.
+- Removed after a successful submit, on "Discard draft", and on logout, password reset and account
+  deletion (`clearSessionDrafts` in `src/shared/lib/sessionDraftStorage.ts`, called by features/auth).
+- Only the logger form values: no health data, photos, tokens or server data. No service worker or
+  IndexedDB (ADR 0001 stands).
+
 ## Testing
 
-`sessionSchema.test.ts`, `LogSessionPage.test.tsx`, `MySessionsPage.test.tsx` (MSW `dataHandlers`).
+`sessionSchema.test.ts`, `hooks/useSessionDraft.test.ts`, `LogSessionPage.test.tsx` (draft save / restore / discard / failed submit / other user), `MySessionsPage.test.tsx` (MSW `dataHandlers`).

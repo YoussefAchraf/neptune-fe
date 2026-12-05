@@ -1,0 +1,17 @@
+{
+  "titleKey": "health:consent.title",
+  "introKey": "health:consent.intro",
+  "pointsKeys": ["health:consent.point1", "health:consent.point2", "health:consent.point3", "health:consent.point4"],
+  "versionKey": "health:consent.version",
+  "checkboxKey": "health:consent.checkbox",
+  "grantKey": "health:consent.grant",
+  "grantedTitleKey": "health:consent.grantedTitle",
+  "grantedTextKey": "health:consent.grantedText",
+  "withdrawKey": "health:consent.withdraw",
+  "withdrawTitleKey": "health:consent.withdrawTitle",
+  "withdrawTextKey": "health:consent.withdrawText",
+  "withdrawConfirmKey": "health:consent.withdrawConfirm",
+  "cancelKey": "health:consent.cancel",
+  "withdrawnKey": "health:consent.withdrawn",
+  "grantedToastKey": "health:consent.grantedToast"
+}

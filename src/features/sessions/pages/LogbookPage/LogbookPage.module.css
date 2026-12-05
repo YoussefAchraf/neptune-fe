@@ -1,0 +1,70 @@
+/* LogbookPage - personal stats cards, monthly columns and the latest sessions. */
+.page {
+  display: grid;
+  gap: var(--space-5);
+  max-inline-size: 56rem;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: global(riseIn) var(--duration-base) var(--ease-standard);
+}
+
+.stat {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.statValue {
+  font-size: var(--font-size-600);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.statLabel,
+.highlights {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-200);
+}
+
+.highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.highlights strong {
+  color: var(--color-text);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (--bp-tablet) {
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.offSeason {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.impact {
+  margin: 0;
+  font-size: var(--font-size-300);
+}

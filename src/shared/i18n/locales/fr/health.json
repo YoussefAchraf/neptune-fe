@@ -1,0 +1,52 @@
+{
+  "consent": {
+    "title": "Suivi santé",
+    "intro": "Neptune peut vous demander, après chaque session, si vous avez eu des symptômes (oreilles, ventre ou peau). Croisés avec la qualité de l’eau, des totaux anonymes aident des associations comme Surfrider à repérer les spots pollués.",
+    "point1": "Ce que nous collectons : une réponse par session (otite, gastro-entérite, irritation de la peau ou aucun symptôme), de 12 heures à 7 jours après.",
+    "point2": "Qui la voit : vous seul. Les organisations ne voient que des totaux anonymes d’au moins 5 sessions.",
+    "point3": "Rappels : un e-mail le lendemain d’une session, seulement tant que vous consentez.",
+    "point4": "Vous pouvez retirer votre consentement à tout moment : toutes vos réponses passées sont alors supprimées.",
+    "version": "Version du texte de consentement {{version}}",
+    "checkbox": "J’accepte de partager mon suivi santé dans ces conditions.",
+    "grant": "J’accepte",
+    "grantedTitle": "Le suivi santé est activé",
+    "grantedText": "Après chaque session, vous pouvez nous dire comment vous vous sentiez. Seuls des totaux anonymes quittent votre compte.",
+    "withdraw": "Retirer mon consentement",
+    "withdrawTitle": "Retirer votre consentement santé ?",
+    "withdrawText": "Toutes vos réponses santé seront supprimées et nous ne vous poserons plus la question.",
+    "withdrawConfirm": "Retirer et supprimer",
+    "cancel": "Annuler",
+    "withdrawn": "Consentement retiré. Vos réponses santé ont été supprimées.",
+    "grantedToast": "Merci. Le suivi santé est activé."
+  },
+  "checkIn": {
+    "question": "Comment vous sentiez-vous après votre session à {{spot}} le {{date}} ?",
+    "hint": "Sélectionnez chaque symptôme ressenti, ou « Aucun symptôme ».",
+    "submit": "Envoyer ma réponse",
+    "thanks": "Merci, votre réponse est enregistrée."
+  },
+  "symptoms": {
+    "otitis": "Infection de l’oreille (otite)",
+    "gastroenteritis": "Troubles digestifs (gastro-entérite)",
+    "skin_irritation": "Irritation de la peau",
+    "none": "Aucun symptôme"
+  },
+  "banner": {
+    "title_one": "1 suivi santé vous attend",
+    "title_other": "{{count}} suivis santé vous attendent",
+    "text": "Comment vous sentiez-vous après votre session à {{spot}} ?",
+    "action": "Répondre"
+  },
+  "page": {
+    "title": "Suivi santé",
+    "description": "Dites-nous comment vous vous sentiez après vos dernières sessions. Cela prend quelques secondes.",
+    "offTitle": "Le suivi santé n’est pas disponible",
+    "offText": "Cette fonctionnalité n’est pas encore activée.",
+    "emptyTitle": "Tout est à jour",
+    "emptyText": "Aucun suivi en attente. Nous vous demanderons après votre prochaine session.",
+    "sessions": "Mes sessions"
+  },
+  "account": {
+    "tab": "Santé"
+  }
+}

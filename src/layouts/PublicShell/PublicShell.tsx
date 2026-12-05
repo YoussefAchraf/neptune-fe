@@ -3,6 +3,8 @@
  * ROLE     UI-DESIGN 3.2 #1: top bar (logo, Map / How it works / For organizations, language, theme, Sign in,
  *          Get started) that is transparent over the landing hero and turns solid after 8 px of scroll;
  *          on phones the links move into a drawer. Footer with data sources (Open-Meteo, OpenStreetMap).
+ *          Pages other than the landing and full-bleed routes (map) sit in a centred column aligned with the
+ *          header bar: max --content-max, --page-gutter on the sides (task 024).
  */
 import type { ReactElement } from 'react';
 import { useEffect, useState } from 'react';
@@ -10,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import data from './PublicShell.data.json';
 import styles from './PublicShell.module.css';
-import { MAIN_ID, OfflineBanner, SkipLink, useFullBleed } from '../ShellParts/ShellParts';
+import { HomeLink, MAIN_ID, OfflineBanner, SkipLink, useFullBleed } from '../ShellParts/ShellParts';
 import { paths } from '@/routes/paths';
 import { ButtonLink } from '@/shared/components/Button/Button';
 import { IconButton } from '@/shared/components/IconButton/IconButton';
@@ -49,9 +51,9 @@ export function PublicShell(): ReactElement {
       <SkipLink />
       <header className={[styles.header, scrolled || !onLanding || menuOpen ? styles.solid : ''].filter(Boolean).join(' ')}>
         <div className={styles.bar}>
-          <Link to={paths.home} className={styles.brand}>
+          <HomeLink className={styles.brand}>
             <Logo name={t(data.appNameKey)} />
-          </Link>
+          </HomeLink>
           <nav aria-label={t(data.navLabelKey)} className={styles.nav}>
             {links}
           </nav>
@@ -87,14 +89,16 @@ export function PublicShell(): ReactElement {
         </div>
       </header>
       <OfflineBanner />
-      <main id={MAIN_ID} tabIndex={-1} className={fullBleed ? `${styles.main} ${styles.fullBleed}` : styles.main}>
+      <main id={MAIN_ID} tabIndex={-1} className={[styles.main, fullBleed ? styles.fullBleed : onLanding ? '' : styles.contained].filter(Boolean).join(' ')}>
         <Outlet />
       </main>
       {fullBleed ? null : (
         <footer className={styles.footer}>
           <div className={styles.footerInner}>
             <div className={styles.footerBrand}>
-              <Logo name={t(data.appNameKey)} />
+              <HomeLink className={styles.brand}>
+                <Logo name={t(data.appNameKey)} />
+              </HomeLink>
               <p className={styles.footerTagline}>{t(data.footer.taglineKey)}</p>
             </div>
             <div className={styles.footerCol}>

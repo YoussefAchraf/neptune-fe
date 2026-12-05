@@ -1,0 +1,52 @@
+@import '@/styles/breakpoints.css';
+
+/* OrgBillingPage - notices, current plan, then offers side by side (tablet+) or the portal card. */
+.page {
+  display: grid;
+  gap: var(--space-5);
+  max-inline-size: 56rem;
+}
+
+.offers {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.offer {
+  display: grid;
+  gap: var(--space-3);
+  block-size: 100%;
+  align-content: start;
+}
+
+.offerTitle {
+  margin: 0;
+  font-size: var(--font-size-500);
+}
+
+.facts {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-inline-start: var(--space-5);
+  color: var(--color-text-muted);
+}
+
+.action {
+  justify-self: start;
+}
+
+.muted {
+  margin: var(--space-3) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-200);
+}
+
+@media (--bp-tablet) {
+  .offers {
+    grid-template-columns: 1fr 1fr;
+  }
+}

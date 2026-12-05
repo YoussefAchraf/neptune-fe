@@ -1,7 +1,7 @@
 /**
  * LAYER    features/<name>/components/<Thing>/<Thing>.tsx  (STRUCTURE - JSX only)
  * ROLE     Header slot (passed to the shells by routes/router.tsx): avatar + name + role opening a menu with
- *          Account, My sessions, preferences (theme, Sun mode, language) and Sign out; a sign-in link for
+ *          Account, My sessions, the organization (when the user has one, task 010), preferences (theme, Sun mode, language) and Sign out; a sign-in link for
  *          visitors. No email shown in the header (UI-DESIGN 3.2).
  */
 import type { ReactElement } from 'react';
@@ -10,7 +10,7 @@ import { Link } from 'react-router-dom';
 import data from './UserMenu.data.json';
 import styles from './UserMenu.module.css';
 import { useUserMenu } from './useUserMenu';
-import { paths } from '@/routes/paths';
+import { paths, pathTo } from '@/routes/paths';
 import { Avatar } from '@/shared/components/Avatar/Avatar';
 import { Icon } from '@/shared/components/Icon/Icon';
 import { Menu, MenuItemButton, MenuItemLink, MenuSection } from '@/shared/components/Menu/Menu';
@@ -52,6 +52,14 @@ export function UserMenu(): ReactElement | null {
             <MenuItemLink to={paths.sessions} icon="sessions" onNavigate={close}>
               {t(data.sessionsKey)}
             </MenuItemLink>
+            <MenuItemLink to={paths.logbook} icon="activity" onNavigate={close}>
+              {t(data.logbookKey)}
+            </MenuItemLink>
+            {user.organization ? (
+              <MenuItemLink to={pathTo.organization(user.organization.slug)} icon="crowd" onNavigate={close}>
+                {t(data.organizationKey, { name: user.organization.name })}
+              </MenuItemLink>
+            ) : null}
           </MenuSection>
           <MenuSection label={t(data.preferencesKey)}>
             <div className={styles.prefs}>

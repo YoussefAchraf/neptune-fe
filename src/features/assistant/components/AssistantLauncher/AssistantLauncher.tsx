@@ -35,6 +35,7 @@ export function AssistantLauncher(): ReactElement | null {
         aria-expanded={state.open}
         aria-label={t(data.openKey)}
         hidden={state.open}
+        data-print="hide"
       >
         <span className={styles.launcherIcon}>
           <Icon name="assistant" size="lg" />

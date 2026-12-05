@@ -1,0 +1,13 @@
+/* CheckInPage - header, then the consent card or one card per pending check-in. */
+.page {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

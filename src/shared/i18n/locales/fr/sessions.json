@@ -91,7 +91,12 @@
     "successText": "{{duration}} dans l'eau. Merci pour votre contribution !",
     "view": "Voir la session",
     "another": "En enregistrer une autre",
-    "backToMap": "Retour à la carte"
+    "backToMap": "Retour à la carte",
+    "logbook": "Voir mon carnet",
+    "draftRestored": "Brouillon restauré",
+    "draftRestoredText": "Enregistré sur cet appareil à {{time}}. Rien n'est envoyé tant que vous n'appuyez pas sur « Enregistrer la session ».",
+    "draftDiscard": "Supprimer le brouillon",
+    "draftSaved": "Brouillon enregistré sur cet appareil : il y reste jusqu'à l'enregistrement de la session ou la déconnexion."
   },
   "edit": {
     "title": "Modifier la session",
@@ -125,5 +130,55 @@
     "period": "Période",
     "wind": "Vent",
     "water": "Eau"
+  },
+  "photos": {
+    "title": "Photos de pollution",
+    "hint": "Jusqu’à 3 photos de ce que vous avez vu (déchets, mousse, film huileux). Elles sont compressées sur votre téléphone ; la localisation est retirée.",
+    "add": "Ajouter une photo",
+    "remove": "Retirer la photo {{index}}",
+    "alt": "Photo de pollution {{index}}",
+    "uploading": "Compression et envoi...",
+    "full": "{{max}} photos ajoutées - le maximum.",
+    "empty": "Aucune photo pour l’instant.",
+    "errors": {
+      "type": "Choisissez une image JPEG, PNG ou WebP.",
+      "size": "Cette image dépasse 5 Mo.",
+      "decode": "Impossible de lire cette image.",
+      "tooLarge": "Cette image reste trop lourde après compression."
+    }
+  },
+  "logbook": {
+    "title": "Mon carnet",
+    "description": "Votre surf en un coup d'œil : chaque session enregistrée aide aussi à protéger le littoral.",
+    "statsLabel": "Mes chiffres",
+    "stats": {
+      "sessions": "Sessions",
+      "hours": "Heures à l'eau",
+      "spots": "Spots surfés",
+      "pollution": "Signalements de pollution"
+    },
+    "favorite": "Spot favori :",
+    "since": "Carnet commencé le {{date}}",
+    "thisMonth_one": "{{count}} session ce mois-ci",
+    "thisMonth_other": "{{count}} sessions ce mois-ci",
+    "monthsTitle": "Sessions par mois",
+    "monthsText": "Les 12 derniers mois (mois UTC).",
+    "month": "Mois",
+    "monthValue_one": "{{count}} session, {{hours}} h",
+    "monthValue_other": "{{count}} sessions, {{hours}} h",
+    "recentTitle": "Dernières sessions",
+    "all": "Toutes mes sessions",
+    "pollutionHint_one": "Vous avez signalé une pollution : le signalement est transmis aux modérateurs de la région et, anonymisé, aux associations de protection du littoral.",
+    "pollutionHint_other": "Vous avez signalé {{count}} pollutions : ces signalements sont transmis aux modérateurs de la région et, anonymisés, aux associations de protection du littoral.",
+    "offSeason": {
+      "title": "Hors saison de baignade",
+      "description": "Les contrôles officiels de l'eau n'ont lieu que de juin à septembre. Ce que vous notez le reste de l'année comble ce manque.",
+      "impact_one": "Vous avez noté {{count}} session et {{hours}} h dans l'eau hors saison de baignade - des données qu'aucun suivi officiel ne collecte.",
+      "impact_other": "Vous avez noté {{count}} sessions et {{hours}} h dans l'eau hors saison de baignade - des données qu'aucun suivi officiel ne collecte.",
+      "none": "Toutes vos sessions ont eu lieu pendant la saison de baignade (juin à septembre). Les sessions d'octobre à mai sont celles que personne d'autre n'enregistre.",
+      "sessions": "Sessions hors saison",
+      "hours": "Heures hors saison",
+      "share": "Part de mes sessions"
+    }
   }
 }

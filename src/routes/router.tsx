@@ -12,7 +12,7 @@ import { createBrowserRouter, Outlet } from 'react-router-dom';
 import { paths, routePatterns } from './paths';
 import { RouteError } from './RouteError';
 import { GuestRoute } from './RouteGuards';
-import { AdaptiveShell, AdminOnly, HomeSwitch, MemberShell } from './Shells';
+import { AdaptiveShell, AdminOnly, HomeSwitch, MemberShell, ModeratorOnly } from './Shells';
 import { AssistantLauncher } from '@/features/assistant/components/AssistantLauncher/AssistantLauncher';
 import { ServerGate } from '@/features/server-status/components/ServerGate/ServerGate';
 import NotFoundPage from '@/features/system/pages/NotFoundPage/NotFoundPage';
@@ -35,7 +35,7 @@ export const routes: RouteObject[] = [
       {
         element: <AdaptiveShell />,
         children: [
-          { index: true, lazy: async () => { const Landing = (await import('@/features/home/pages/HomePage/HomePage')).default; return { element: <HomeSwitch landing={<Landing />} /> }; } },
+          { index: true, lazy: async () => { const Landing = (await import('@/features/home/pages/HomePage/HomePage')).default; return { element: <HomeSwitch landing={<Landing />} /> }; }, handle: { landing: true } },
           { path: paths.map, ...page(() => import('@/features/spots/pages/MapPage/MapPage')), handle: { fullBleed: true } },
           { path: routePatterns.spot, ...page(() => import('@/features/spots/pages/SpotDetailPage/SpotDetailPage')) },
           { path: '*', element: <NotFoundPage /> },
@@ -54,19 +54,42 @@ export const routes: RouteObject[] = [
           },
           { path: paths.resetPassword, ...page(() => import('@/features/auth/pages/ResetPasswordPage/ResetPasswordPage')) },
           { path: paths.verifyEmail, ...page(() => import('@/features/auth/pages/VerifyEmailPage/VerifyEmailPage')) },
+          { path: paths.accountDeleted, ...page(() => import('@/features/auth/pages/AccountDeletedPage/AccountDeletedPage')) },
         ],
       },
       {
         element: <MemberShell />,
         children: [
-          { path: paths.account, ...page(() => import('@/features/auth/pages/AccountPage/AccountPage')) },
+          { path: paths.account, ...page(() => import('./AccountRoute').then((module) => ({ default: module.AccountRoute }))) },
+          { path: paths.orgInvite, ...page(() => import('@/features/organizations/pages/AcceptInvitePage/AcceptInvitePage')) },
+          {
+            path: routePatterns.organization,
+            lazy: async () => ({ Component: (await import('@/features/organizations/components/OrgShell/OrgShell')).OrgShell }),
+            children: [
+              { index: true, ...page(() => import('@/features/organizations/pages/OrgDashboardPage/OrgDashboardPage')) },
+              { path: routePatterns.organizationMembers, ...page(() => import('@/features/organizations/pages/OrgMembersPage/OrgMembersPage')) },
+              { path: routePatterns.organizationReport, ...page(() => import('@/features/organizations/pages/OrgReportPage/OrgReportPage')) },
+              { path: routePatterns.organizationBilling, ...page(() => import('@/features/organizations/pages/OrgBillingPage/OrgBillingPage')) },
+              { path: routePatterns.organizationAbout, ...page(() => import('@/features/organizations/pages/OrgOverviewPage/OrgOverviewPage')) },
+            ],
+          },
+          { path: paths.checkIn, ...page(() => import('@/features/health/pages/CheckInPage/CheckInPage')) },
           { path: paths.sessions, ...page(() => import('@/features/sessions/pages/MySessionsPage/MySessionsPage')) },
+          { path: paths.logbook, ...page(() => import('@/features/sessions/pages/LogbookPage/LogbookPage')) },
           { path: paths.newSession, ...page(() => import('@/features/sessions/pages/LogSessionPage/LogSessionPage')) },
           { path: routePatterns.session, ...page(() => import('@/features/sessions/pages/SessionDetailPage/SessionDetailPage')) },
           { path: routePatterns.editSession, ...page(() => import('@/features/sessions/pages/EditSessionPage/EditSessionPage')) },
           {
             element: <AdminOnly fallback={<NotFoundPage />} />,
-            children: [{ path: paths.admin, ...page(() => import('@/features/admin/pages/AdminExportsPage/AdminExportsPage')) }],
+            children: [
+              { path: paths.admin, ...page(() => import('@/features/admin/pages/AdminExportsPage/AdminExportsPage')) },
+              { path: paths.adminOrganizations, ...page(() => import('@/features/organizations/pages/AdminOrganizationsPage/AdminOrganizationsPage')) },
+              { path: paths.adminModerators, ...page(() => import('@/features/moderation/pages/AdminModeratorsPage/AdminModeratorsPage')) },
+            ],
+          },
+          {
+            element: <ModeratorOnly fallback={<NotFoundPage />} />,
+            children: [{ path: paths.moderation, ...page(() => import('@/features/moderation/pages/ModerationPage/ModerationPage')) }],
           },
         ],
       },

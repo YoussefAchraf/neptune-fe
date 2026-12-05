@@ -14,6 +14,8 @@ import type { ISpotSummary } from '@/shared/types/spot';
 export interface ISpotMapClasses {
   marker: string;
   markerSelected: string;
+  /** Added to markers of spots with recent pollution reports (task 021). */
+  markerReported: string;
   cluster: string;
   clusterSizes: Record<'sm' | 'md' | 'lg', string>;
 }
@@ -24,6 +26,12 @@ export interface ISpotMapOptions {
   focus: { lat: number; lng: number; zoom?: number } | null;
   onSelect: (spot: ISpotSummary) => void;
   onBoundsChange: (bbox: Bbox) => void;
+  /** A click on the map background (not a marker): used to pick a suggested spot position (task 014). */
+  onMapClick?: (position: { lat: number; lng: number }) => void;
+  /** Spots with pollution reports in the last 72 h (task 021): drawn with a warning dot. */
+  reportedIds?: ReadonlySet<string>;
+  /** Appended to the marker title of a reported spot (the dot is never the only cue). */
+  reportedLabel?: string;
   classes: ISpotMapClasses;
   attribution: string;
 }
@@ -39,12 +47,12 @@ const DEFAULT_CENTER: L.LatLngTuple = [45.2, -2.2];
 const DEFAULT_ZOOM = 5;
 const CLUSTER_CELL_PX = 56;
 
-export function useSpotMap({ spots, selectedId, focus, onSelect, onBoundsChange, classes, attribution }: ISpotMapOptions): ISpotMapControls {
+export function useSpotMap({ spots, selectedId, focus, onSelect, onBoundsChange, onMapClick, reportedIds, reportedLabel = '', classes, attribution }: ISpotMapOptions): ISpotMapControls {
   const container = useRef<HTMLDivElement | null>(null);
   const map = useRef<L.Map | null>(null);
   const layer = useRef<L.LayerGroup | null>(null);
-  const callbacks = useRef({ onSelect, onBoundsChange });
-  callbacks.current = { onSelect, onBoundsChange };
+  const callbacks = useRef({ onSelect, onBoundsChange, onMapClick });
+  callbacks.current = { onSelect, onBoundsChange, onMapClick };
   const redraw = useRef<() => void>(() => undefined);
 
   useEffect(() => {
@@ -65,6 +73,10 @@ export function useSpotMap({ spots, selectedId, focus, onSelect, onBoundsChange,
       }, 300);
     };
     instance.on('moveend', report);
+    instance.on('click', (event: L.LeafletMouseEvent) => {
+      const position = event.latlng.wrap();
+      callbacks.current.onMapClick?.({ lat: position.lat, lng: position.lng });
+    });
     instance.on('zoomend', () => redraw.current());
     report();
     return () => {
@@ -89,9 +101,11 @@ export function useSpotMap({ spots, selectedId, focus, onSelect, onBoundsChange,
       if (!first) continue;
       if (cluster.items.length === 1) {
         const selected = first.spot.id === selectedId;
+        const reported = reportedIds?.has(first.spot.id) === true;
+        const className = [classes.marker, selected ? classes.markerSelected : '', reported ? classes.markerReported : ''].filter(Boolean).join(' ');
         const marker = L.marker([first.spot.lat, first.spot.lng], {
-          icon: L.divIcon({ className: selected ? `${classes.marker} ${classes.markerSelected}` : classes.marker, iconSize: [28, 28], html: '<span></span>' }),
-          title: `${first.spot.name}, ${first.spot.city}`,
+          icon: L.divIcon({ className, iconSize: [28, 28], html: '<span></span>' }),
+          title: reported && reportedLabel ? `${first.spot.name}, ${first.spot.city} - ${reportedLabel}` : `${first.spot.name}, ${first.spot.city}`,
           alt: first.spot.name,
           keyboard: true,
           riseOnHover: true,
@@ -115,7 +129,7 @@ export function useSpotMap({ spots, selectedId, focus, onSelect, onBoundsChange,
         group.addLayer(marker);
       }
     }
-  }, [spots, selectedId, classes]);
+  }, [spots, selectedId, reportedIds, reportedLabel, classes]);
 
   useEffect(() => {
     redraw.current = draw;

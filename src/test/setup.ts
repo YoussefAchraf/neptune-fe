@@ -8,6 +8,12 @@ import { afterAll, afterEach, beforeAll } from 'vitest';
 import { resetAssistantDb } from './handlers/assistantHandlers';
 import { resetAuthDb } from './handlers/authHandlers';
 import { resetDataDb } from './handlers/dataHandlers';
+import { resetHealthDb } from './handlers/healthHandlers';
+import { resetModerationDb } from './handlers/moderationHandlers';
+import { resetAnalyticsDb } from './handlers/orgAnalyticsHandlers';
+import { resetOrgDb } from './handlers/organizationHandlers';
+import { resetBillingDb } from './handlers/orgBillingHandlers';
+import { resetPhotoDb } from './handlers/photoHandlers';
 import { server } from './server';
 import { i18n } from '@/shared/i18n';
 
@@ -17,6 +23,12 @@ beforeAll(async () => {
   resetAuthDb();
   resetDataDb();
   resetAssistantDb();
+  resetHealthDb();
+  resetOrgDb();
+  resetAnalyticsDb();
+  resetBillingDb();
+  resetModerationDb();
+  resetPhotoDb();
 });
 
 afterEach(() => {
@@ -25,6 +37,12 @@ afterEach(() => {
   resetAuthDb();
   resetDataDb();
   resetAssistantDb();
+  resetHealthDb();
+  resetOrgDb();
+  resetAnalyticsDb();
+  resetBillingDb();
+  resetModerationDb();
+  resetPhotoDb();
 });
 
 afterAll(() => {
