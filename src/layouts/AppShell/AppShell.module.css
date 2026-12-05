@@ -351,3 +351,11 @@
     padding: 0;
   }
 }
+
+/* The landing for a signed-in user (task 026): the page owns its column and gutters; room is kept for the
+   bottom navigation on phones. */
+.main.landing {
+  max-inline-size: none;
+  padding-inline: 0;
+  padding-block-start: 0;
+}

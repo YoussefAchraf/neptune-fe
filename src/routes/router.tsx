@@ -35,7 +35,7 @@ export const routes: RouteObject[] = [
       {
         element: <AdaptiveShell />,
         children: [
-          { index: true, lazy: async () => { const Landing = (await import('@/features/home/pages/HomePage/HomePage')).default; return { element: <HomeSwitch landing={<Landing />} /> }; } },
+          { index: true, lazy: async () => { const Landing = (await import('@/features/home/pages/HomePage/HomePage')).default; return { element: <HomeSwitch landing={<Landing />} /> }; }, handle: { landing: true } },
           { path: paths.map, ...page(() => import('@/features/spots/pages/MapPage/MapPage')), handle: { fullBleed: true } },
           { path: routePatterns.spot, ...page(() => import('@/features/spots/pages/SpotDetailPage/SpotDetailPage')) },
           { path: '*', element: <NotFoundPage /> },

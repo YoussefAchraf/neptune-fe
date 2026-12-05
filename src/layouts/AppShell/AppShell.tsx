@@ -11,7 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import data from './AppShell.data.json';
 import styles from './AppShell.module.css';
-import { MAIN_ID, OfflineBanner, SkipLink, useFullBleed } from '../ShellParts/ShellParts';
+import { HomeLink, MAIN_ID, OfflineBanner, SkipLink, useFullBleed, useLandingRoute } from '../ShellParts/ShellParts';
 import { paths } from '@/routes/paths';
 import { Icon } from '@/shared/components/Icon/Icon';
 import type { IconName } from '@/shared/components/Icon/Icon';
@@ -47,6 +47,7 @@ export function AppShell({ role, userMenu, notice }: IAppShellProps): ReactEleme
   const { t } = useTranslation();
   const { sidebarCollapsed, setSidebarCollapsed } = useTheme();
   const fullBleed = useFullBleed();
+  const landing = useLandingRoute();
   const nav = data.nav as INavItem[];
   const adminNav = (data.adminNav as INavItem[]).filter((item) => !item.roles || item.roles.includes(role));
   const navClass = ({ isActive }: { isActive: boolean }): string => (isActive ? `${styles.navLink} ${styles.active}` : styles.navLink);
@@ -64,9 +65,9 @@ export function AppShell({ role, userMenu, notice }: IAppShellProps): ReactEleme
     <div className={sidebarCollapsed ? `${styles.shell} ${styles.collapsed}` : styles.shell}>
       <SkipLink />
       <aside className={styles.sidebar} aria-label={t(data.sidebarLabelKey)} data-print="hide">
-        <Link to={paths.map} className={styles.brand}>
+        <HomeLink className={styles.brand}>
           <Logo compact={sidebarCollapsed} name={t(data.appNameKey)} />
-        </Link>
+        </HomeLink>
         <Link to={paths.newSession} className={styles.logButton}>
           <Icon name="plus" />
           <span className={styles.navLabel}>{t(data.logSessionKey)}</span>
@@ -96,14 +97,14 @@ export function AppShell({ role, userMenu, notice }: IAppShellProps): ReactEleme
 
       <div className={styles.column}>
         <header className={styles.topBar} data-print="hide">
-          <Link to={paths.map} className={styles.topBrand}>
+          <HomeLink className={styles.topBrand}>
             <Logo name={t(data.appNameKey)} />
-          </Link>
+          </HomeLink>
           <div className={styles.topEnd}>{userMenu}</div>
         </header>
         <OfflineBanner />
         {notice}
-        <main id={MAIN_ID} tabIndex={-1} className={fullBleed ? `${styles.main} ${styles.fullBleed}` : styles.main}>
+        <main id={MAIN_ID} tabIndex={-1} className={[styles.main, fullBleed ? styles.fullBleed : landing ? styles.landing : ''].filter(Boolean).join(' ')}>
           <Outlet />
         </main>
       </div>

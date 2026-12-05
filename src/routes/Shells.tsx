@@ -40,10 +40,9 @@ export function MemberShell(): ReactElement {
   return <AppShell role={user.platformRole} userMenu={<UserMenu />} notice={<CheckInBanner />} />;
 }
 
-/** "/" : the landing for visitors, the map for signed-in users. */
+/** "/" : the landing for everyone (task 026: the logo always leads there); signing in still lands on the map. */
 export function HomeSwitch({ landing }: { landing: ReactElement }): ReactElement {
-  const { data: user } = useCurrentUser();
-  return user ? <Navigate to={paths.map} replace /> : landing;
+  return landing;
 }
 
 export function AdminOnly({ fallback }: { fallback: ReactElement }): ReactElement {
