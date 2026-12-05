@@ -86,7 +86,7 @@ as props from `router.tsx`. Same three/four-file anatomy as components. Boilerpl
 ### Outside `src/`
 | Path | Contains |
 |---|---|
-| `docker/nginx/` | `default.conf.template` (serves the SPA, proxies `/api` to `BACKEND_UPSTREAM` with the upstream Host + SNI) + `security-headers.conf` (CSP and friends) |
+| `docker/nginx/` | `default.conf.template` (serves the SPA, proxies `/api` to `BACKEND_UPSTREAM` with the upstream Host + SNI, sends command-line clients to the backend text screens `/v1/terminal`, task 028) + `security-headers.conf` (CSP and friends) |
 | `Dockerfile` | build stage (Vite) -> unprivileged nginx runtime |
 | `scripts/` | git hooks, policy check, README generator, Linux lockfile sync, Vitest launcher |
 | `docs/` | this guide, configuration, design system, `features/<feature>.md` (feed the README) |

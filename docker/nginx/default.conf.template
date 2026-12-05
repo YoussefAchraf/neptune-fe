@@ -9,6 +9,22 @@
 #   /socket.io/* -> ${BACKEND_UPSTREAM}        (optional Realtime module; websocket upgrade)
 #   /assets/*    -> hashed build output, cached for 1 year
 #   everything else -> index.html (SPA fallback), never cached
+#   command-line clients (task 028) -> ${BACKEND_UPSTREAM}/v1/terminal/<path> (text screens, see below)
+
+# Terminal version (task 028, contracts/openapi/terminal.yaml): a command-line client - User-Agent curl, wget,
+# HTTPie, xh, PowerShell or none - that does NOT accept text/html gets the text screens of the backend instead of
+# the web app. Browsers always send text/html in Accept, so they keep the web app on the same URLs.
+# Same rule as isTerminalClient() in vite.config.ts - keep them identical.
+map $http_accept $neptune_accepts_html {
+    default 0;
+    "~*text/html" 1;
+}
+
+map "$neptune_accepts_html|$http_user_agent" $neptune_terminal {
+    default 0;
+    "0|" 1;
+    "~*^0\|.*(curl|wget|httpie|xh/|powershell)" 1;
+}
 
 server {
     listen 8080;
@@ -68,12 +84,38 @@ server {
 
     location = /index.html {
         add_header Cache-Control "no-cache";
+        add_header Vary "Accept, User-Agent";
         include /etc/nginx/snippets/security-headers.conf;
     }
 
     location / {
+        # Terminal clients leave here for @terminal (return inside if is one of the safe uses of if).
+        error_page 418 = @terminal;
+        if ($neptune_terminal) {
+            return 418;
+        }
         try_files $uri $uri/ /index.html;
         add_header Cache-Control "no-cache";
+        add_header Vary "Accept, User-Agent";
         include /etc/nginx/snippets/security-headers.conf;
+    }
+
+    # Terminal version (task 028): /<path> -> /v1/terminal/<path> on the backend, query string kept. Not buffered,
+    # so the /wave animation streams frame by frame. The backend answers text/plain and its own Cache-Control / Vary.
+    location @terminal {
+        rewrite ^(.*)$ /v1/terminal$1 break;
+        proxy_pass ${BACKEND_UPSTREAM};
+        proxy_http_version 1.1;
+        proxy_set_header Host $proxy_host;
+        # With the port when the site has one, so the example commands on the screens can be pasted as they are.
+        proxy_set_header X-Forwarded-Host $http_host;
+        proxy_ssl_server_name on;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Request-Id $request_id;
+        proxy_buffering off;
+        proxy_read_timeout 15s;
+        client_max_body_size 4k;
     }
 }

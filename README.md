@@ -65,6 +65,7 @@ list read back from it - the proof that the whole chain is configured.
 | [Spot map and forecasts](docs/features/spots.md) | released | 0.2.0 | Browse surf spots on a clustered map or a searchable list, open a spot preview, and read its marine forecast (now, 24 hours, 7 days). |
 | [Spot suggestions and moderation](docs/features/moderation.md) | released | 0.4.0 | Signed-in users suggest a missing spot from the map; moderators review suggested spots and flagged pollution reports of their regions at /moderation; super admins assign moderators at /admin/moderators. |
 | [Surf session logbook](docs/features/sessions.md) | released | 0.2.0 | Log a surf session in under a minute (spot, times, crowd, products, visible pollution, notes), list my sessions by month, read and edit one. |
+| [Terminal version (curl)](docs/features/terminal.md) | released | 0.5.0 | The same site URLs answer curl with Neptune as text (served by the backend), while browsers keep the web app; a pollution report sent from the terminal shows on the map and the spot page. |
 | [Wake-up splash (server gate)](docs/features/server-status.md) | released | 0.1.0 | An animated splash says the server is waking up; the app appears only when the backend and its database are ready. |
 | [Your data (export and account deletion)](docs/features/gdpr.md) | released | 0.4.0 | Account > Your data lets a user download everything Neptune holds about them and delete their account with a typed confirmation; an explanation page follows the sign-out. |
 
@@ -80,6 +81,7 @@ Feature pages: [docs/features/](docs/features/). Release history: [CHANGELOG.md]
 | Route | Access | Feature | Status |
 |---|---|---|---|
 | `/` | public | [Neptune home](docs/features/home.md) | released |
+| `/` | public | [Terminal version (curl)](docs/features/terminal.md) | released |
 | `/account` | protected | [Sign in and session](docs/features/auth.md) | released |
 | `/account-deleted` | public | [Your data (export and account deletion)](docs/features/gdpr.md) | released |
 | `/account?tab=data` | protected | [Your data (export and account deletion)](docs/features/gdpr.md) | released |
@@ -88,6 +90,7 @@ Feature pages: [docs/features/](docs/features/). Release history: [CHANGELOG.md]
 | `/admin/organizations` | role:super_admin | [Organizations](docs/features/organizations.md) | released |
 | `/check-in` | protected | [Health check-ins](docs/features/health.md) | released |
 | `/forgot-password` | guest | [Sign in and session](docs/features/auth.md) | released |
+| `/help` | public | [Terminal version (curl)](docs/features/terminal.md) | released |
 | `/logbook` | protected | [My logbook](docs/features/logbook.md) | released |
 | `/map` | public | [Spot map and forecasts](docs/features/spots.md) | released |
 | `/org-invite` | protected | [Organizations](docs/features/organizations.md) | released |
@@ -105,8 +108,12 @@ Feature pages: [docs/features/](docs/features/). Release history: [CHANGELOG.md]
 | `/sessions/:sessionId/edit` | protected | [Surf session logbook](docs/features/sessions.md) | released |
 | `/sessions/new` | protected | [Surf session logbook](docs/features/sessions.md) | released |
 | `/sign-in` | guest | [Sign in and session](docs/features/auth.md) | released |
+| `/signals` | public | [Terminal version (curl)](docs/features/terminal.md) | released |
+| `/spots` | public | [Terminal version (curl)](docs/features/terminal.md) | released |
+| `/spots/:spot` | public | [Terminal version (curl)](docs/features/terminal.md) | released |
 | `/spots/:spotId` | public | [Spot map and forecasts](docs/features/spots.md) | released |
 | `/verify-email` | public | [Sign in and session](docs/features/auth.md) | released |
+| `/wave` | public | [Terminal version (curl)](docs/features/terminal.md) | released |
 | `super_admin]` | public | [Pollution photos](docs/features/photos.md) | released |
 | `super_admin]` | public | [Spot suggestions and moderation](docs/features/moderation.md) | released |
 
@@ -120,28 +127,10 @@ Authorization is always enforced by the API; guards only shape the experience.
 <!-- AUTO-GENERATED:CHANGES:START -->
 <!-- Do not edit by hand: written by `npm run docs:readme` from docs/. -->
 
-**0.4.0 - 2026-12-05**
+**0.5.0 - 2026-12-05**
 
-_Changed_
-- Logo (026): every logo (public header and footer, app sidebar and top bar, auth pages) leads to the
-- Landing (025): staggered hero entrance, sections and cards revealed on scroll (IntersectionObserver,
-- Responsive layout (024): public pages (spot detail, 404) sit in a centred column with side gutters;
-- Shells (018): AuthShell tools bar is a header landmark; AppShell sidebar and bottom bar have distinct labels.
-- Organization overview (011) moved to /org/:orgSlug/about; the dashboard is the organization home.
 _Added_
-- Advocacy report (023): /org/:slug/report - yearly bathing season vs off-season report (shares,
-- Off-season impact (022): logbook card "Outside the bathing season" - my sessions, hours and share
-- Water-quality signal (021): warning dot on map markers, list and preview for spots with pollution
-- Accessibility and locales (018): axe-core sweep of every route, token contrast test (light / dark / Sun),
-- Logger draft (017, ADR 0009): the session logger keeps its values on this device per user (debounced),
-- Logbook (016): /logbook page - my totals, favourite spot, sessions per month (12 months) and latest
-- Pollution photos (015): up to 3 photos per session, compressed in the browser (1280 px WebP / JPEG,
-- Moderation (014): Suggest a spot from the map (dialog, pick on the map, my suggestions with status);
-- Health check-ins (009): explicit, versioned consent (Account > Health and /check-in), one check-in per
-- Organizations (010): organization space /org/:orgSlug (overview, members with roles, invites with seat limits,
-- Organization dashboard (011): /org/:orgSlug shows key numbers, average crowd, an activity map with its spot
-- Organization billing (012): /org/:orgSlug/billing with plan, status, seats and regions, offers and checkout
-- Your data (013): Account > Your data downloads the GDPR export and deletes the account (password + typed
+- Terminal version (028): nginx and the Vite dev server send command-line clients (curl, wget, HTTPie, xh,
 
 <!-- AUTO-GENERATED:CHANGES:END -->
 
