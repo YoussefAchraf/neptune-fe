@@ -9,6 +9,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-05
+
 ### Added
 - Terminal version (028): nginx and the Vite dev server send command-line clients (curl, wget, HTTPie, xh,
   PowerShell or no User-Agent, not accepting text/html) to the backend text screens /v1/terminal/<path>;
