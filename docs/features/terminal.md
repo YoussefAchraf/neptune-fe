@@ -1,8 +1,8 @@
 ---
 feature: terminal
 title: Terminal version (curl)
-status: in-progress
-since: -
+status: released
+since: 0.5.0
 task: 028
 summary: The same site URLs answer curl with Neptune as text (served by the backend), while browsers keep the web app; a pollution report sent from the terminal shows on the map and the spot page.
 routes: / [public], /spots [public], /spots/:spot [public], /signals [public], /help [public], /wave [public]
