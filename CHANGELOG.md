@@ -10,6 +10,12 @@ versions follow [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Changed
+- Logo (026): every logo (public header and footer, app sidebar and top bar, auth pages) leads to the
+  landing at its hero, scrolling back up when already there; "/" now shows the landing to signed-in users
+  too (signing in still lands on the map).
+- Landing (025): staggered hero entrance, sections and cards revealed on scroll (IntersectionObserver,
+  nothing hidden under reduced motion or without it), key figures count up, dashboard bars grow into view;
+  mobile first: page gutter on phones, full-width calls to action, tighter card padding, more air per breakpoint.
 - Responsive layout (024): public pages (spot detail, 404) sit in a centred column with side gutters;
   the gutter grows to 48 px on wide screens and respects notches (viewport-fit=cover); spot detail spacing
   per breakpoint (2-column facts on phones / tablets, sticky aside on desktop, wider on wide screens);

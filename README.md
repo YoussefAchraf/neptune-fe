@@ -123,6 +123,8 @@ Authorization is always enforced by the API; guards only shape the experience.
 **Unreleased (merged into dev)**
 
 _Changed_
+- Logo (026): every logo (public header and footer, app sidebar and top bar, auth pages) leads to the
+- Landing (025): staggered hero entrance, sections and cards revealed on scroll (IntersectionObserver,
 - Responsive layout (024): public pages (spot detail, 404) sit in a centred column with side gutters;
 - Shells (018): AuthShell tools bar is a header landmark; AppShell sidebar and bottom bar have distinct labels.
 - Organization overview (011) moved to /org/:orgSlug/about; the dashboard is the organization home.
