@@ -67,6 +67,7 @@ list read back from it - the proof that the whole chain is configured.
 | [Surf session logbook](docs/features/sessions.md) | released | 0.2.0 | Log a surf session in under a minute (spot, times, crowd, products, visible pollution, notes), list my sessions by month, read and edit one. |
 | [Wake-up splash (server gate)](docs/features/server-status.md) | released | 0.1.0 | An animated splash says the server is waking up; the app appears only when the backend and its database are ready. |
 | [Your data (export and account deletion)](docs/features/gdpr.md) | released | 0.4.0 | Account > Your data lets a user download everything Neptune holds about them and delete their account with a typed confirmation; an explanation page follows the sign-out. |
+| [Terminal version (curl)](docs/features/terminal.md) | in-progress | - | The same site URLs answer curl with Neptune as text (served by the backend), while browsers keep the web app; a pollution report sent from the terminal shows on the map and the spot page. |
 
 <!-- AUTO-GENERATED:FEATURES:END -->
 
@@ -80,6 +81,7 @@ Feature pages: [docs/features/](docs/features/). Release history: [CHANGELOG.md]
 | Route | Access | Feature | Status |
 |---|---|---|---|
 | `/` | public | [Neptune home](docs/features/home.md) | released |
+| `/` | public | [Terminal version (curl)](docs/features/terminal.md) | in-progress |
 | `/account` | protected | [Sign in and session](docs/features/auth.md) | released |
 | `/account-deleted` | public | [Your data (export and account deletion)](docs/features/gdpr.md) | released |
 | `/account?tab=data` | protected | [Your data (export and account deletion)](docs/features/gdpr.md) | released |
@@ -88,6 +90,7 @@ Feature pages: [docs/features/](docs/features/). Release history: [CHANGELOG.md]
 | `/admin/organizations` | role:super_admin | [Organizations](docs/features/organizations.md) | released |
 | `/check-in` | protected | [Health check-ins](docs/features/health.md) | released |
 | `/forgot-password` | guest | [Sign in and session](docs/features/auth.md) | released |
+| `/help` | public | [Terminal version (curl)](docs/features/terminal.md) | in-progress |
 | `/logbook` | protected | [My logbook](docs/features/logbook.md) | released |
 | `/map` | public | [Spot map and forecasts](docs/features/spots.md) | released |
 | `/org-invite` | protected | [Organizations](docs/features/organizations.md) | released |
@@ -105,8 +108,12 @@ Feature pages: [docs/features/](docs/features/). Release history: [CHANGELOG.md]
 | `/sessions/:sessionId/edit` | protected | [Surf session logbook](docs/features/sessions.md) | released |
 | `/sessions/new` | protected | [Surf session logbook](docs/features/sessions.md) | released |
 | `/sign-in` | guest | [Sign in and session](docs/features/auth.md) | released |
+| `/signals` | public | [Terminal version (curl)](docs/features/terminal.md) | in-progress |
+| `/spots` | public | [Terminal version (curl)](docs/features/terminal.md) | in-progress |
+| `/spots/:spot` | public | [Terminal version (curl)](docs/features/terminal.md) | in-progress |
 | `/spots/:spotId` | public | [Spot map and forecasts](docs/features/spots.md) | released |
 | `/verify-email` | public | [Sign in and session](docs/features/auth.md) | released |
+| `/wave` | public | [Terminal version (curl)](docs/features/terminal.md) | in-progress |
 | `super_admin]` | public | [Pollution photos](docs/features/photos.md) | released |
 | `super_admin]` | public | [Spot suggestions and moderation](docs/features/moderation.md) | released |
 
@@ -119,6 +126,11 @@ Authorization is always enforced by the API; guards only shape the experience.
 
 <!-- AUTO-GENERATED:CHANGES:START -->
 <!-- Do not edit by hand: written by `npm run docs:readme` from docs/. -->
+
+**Unreleased (merged into dev)**
+
+_Added_
+- Terminal version (028): nginx and the Vite dev server send command-line clients (curl, wget, HTTPie, xh,
 
 **0.4.0 - 2026-12-05**
 

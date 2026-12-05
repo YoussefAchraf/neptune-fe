@@ -1,0 +1,34 @@
+# Keep awake (task 028): the terminal version must answer "curl -sL --max-time 10 <site>" in under 10 s, but the
+# free Render services sleep after 15 idle minutes and need 30-60 s to wake. Every 10 minutes this sends the
+# same request as the jury (curl on the site root), which wakes the frontend, the backend and the database.
+#
+# Does nothing until the owner sets the repository variable KEEP_AWAKE_URL (https://<frontend site>, no trailing
+# slash): without it the job is skipped and uses no runner. Remove the variable to stop.
+# GitHub may delay scheduled runs under load; an external uptime monitor on the same URL is the stronger option.
+# Scheduled workflows only run from the default branch (main).
+name: keep-awake
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/10 * * * *'
+
+permissions: {}
+
+jobs:
+  ping:
+    if: ${{ vars.KEEP_AWAKE_URL != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Request the terminal home page
+        env:
+          SITE_URL: ${{ vars.KEEP_AWAKE_URL }}
+        run: |
+          for attempt in 1 2 3; do
+            result=$(curl -sS -L -o /dev/null --max-time 90 -w '%{http_code} %{time_total}s' "$SITE_URL/" || echo "000 failed")
+            echo "attempt $attempt -> $result"
+            case "$result" in 200*) exit 0 ;; esac
+            sleep 20
+          done
+          exit 1
