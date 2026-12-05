@@ -46,6 +46,10 @@
   outline: none;
 }
 
+.reported {
+  justify-self: start;
+}
+
 .place {
   display: flex;
   align-items: center;

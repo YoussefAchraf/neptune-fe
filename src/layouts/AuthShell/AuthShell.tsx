@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, Outlet } from 'react-router-dom';
 import data from './AuthShell.data.json';
 import styles from './AuthShell.module.css';
-import { MAIN_ID, OfflineBanner, SkipLink } from '../ShellParts/ShellParts';
+import { HomeLink, MAIN_ID, OfflineBanner, SkipLink } from '../ShellParts/ShellParts';
 import { paths } from '@/routes/paths';
 import { Contours, Wave } from '@/shared/components/Decor/Wave';
 import { Icon } from '@/shared/components/Icon/Icon';
@@ -22,9 +22,9 @@ export function AuthShell(): ReactElement {
       <SkipLink />
       <aside className={styles.brandPanel}>
         <Contours className={styles.contours} />
-        <Link to={paths.home} className={styles.brand}>
+        <HomeLink className={styles.brand}>
           <Logo name={t(data.appNameKey)} />
-        </Link>
+        </HomeLink>
         <div className={styles.pitch}>
           <p className={styles.quote}>{t(data.quoteKey)}</p>
           <ul role="list" className={styles.points}>
@@ -39,7 +39,7 @@ export function AuthShell(): ReactElement {
         <Wave className={styles.wave} />
       </aside>
       <div className={styles.formSide}>
-        <div className={styles.tools}>
+        <header className={styles.tools}>
           <Link to={paths.home} className={styles.back}>
             <Icon name="arrowLeft" size="sm" />
             {t(data.backKey)}
@@ -48,7 +48,7 @@ export function AuthShell(): ReactElement {
             <LanguageSwitch compact />
             <ThemeToggleButton />
           </div>
-        </div>
+        </header>
         <OfflineBanner />
         <main id={MAIN_ID} tabIndex={-1} className={styles.main}>
           <Outlet />

@@ -20,5 +20,6 @@
   "waterKey": "sessions:detail.water",
   "spotLinkKey": "sessions:detail.spotLink",
   "reviewKey": "sessions:review",
-  "unknownSpotKey": "sessions:list.unknownSpot"
+  "unknownSpotKey": "sessions:list.unknownSpot",
+  "photosKey": "sessions:photos.title"
 }

@@ -1,0 +1,52 @@
+{
+  "consent": {
+    "title": "Health check-ins",
+    "intro": "Neptune can ask you, after each session, whether you had symptoms (ear, stomach or skin). Combined with water-quality data, anonymous totals help associations like Surfrider spot polluted spots.",
+    "point1": "What we collect: one answer per session (otitis, gastroenteritis, skin irritation or no symptoms), 12 hours to 7 days after it.",
+    "point2": "Who sees it: only you. Organizations only see anonymous totals of at least 5 sessions.",
+    "point3": "Reminders: one email the day after a session, only while you consent.",
+    "point4": "You can withdraw at any time: all your past answers are then deleted.",
+    "version": "Consent text version {{version}}",
+    "checkbox": "I agree to share my health check-ins under these conditions.",
+    "grant": "I agree",
+    "grantedTitle": "Health check-ins are on",
+    "grantedText": "After each session you can tell us how you felt. Only anonymous totals ever leave your account.",
+    "withdraw": "Withdraw consent",
+    "withdrawTitle": "Withdraw your health consent?",
+    "withdrawText": "Every health answer you gave will be deleted, and you will no longer be asked or reminded.",
+    "withdrawConfirm": "Withdraw and delete",
+    "cancel": "Cancel",
+    "withdrawn": "Consent withdrawn. Your health answers were deleted.",
+    "grantedToast": "Thank you. Health check-ins are on."
+  },
+  "checkIn": {
+    "question": "How did you feel after your session at {{spot}} on {{date}}?",
+    "hint": "Select every symptom you had, or \"No symptoms\".",
+    "submit": "Send my answer",
+    "thanks": "Thank you, your answer is saved."
+  },
+  "symptoms": {
+    "otitis": "Ear infection (otitis)",
+    "gastroenteritis": "Stomach upset (gastroenteritis)",
+    "skin_irritation": "Skin irritation",
+    "none": "No symptoms"
+  },
+  "banner": {
+    "title_one": "1 health check-in is waiting",
+    "title_other": "{{count}} health check-ins are waiting",
+    "text": "How did you feel after your session at {{spot}}?",
+    "action": "Answer"
+  },
+  "page": {
+    "title": "Health check-in",
+    "description": "Tell us how you felt after your recent sessions. It takes a few seconds.",
+    "offTitle": "Health check-ins are not available",
+    "offText": "This feature is not switched on yet.",
+    "emptyTitle": "All done",
+    "emptyText": "No check-in is waiting. We will ask after your next session.",
+    "sessions": "My sessions"
+  },
+  "account": {
+    "tab": "Health"
+  }
+}

@@ -1,7 +1,8 @@
 /**
  * LAYER    features/<name>/pages/<Thing>Page
  * ROLE     Spot map (UI-DESIGN 6.3), full-bleed: floating search pill, map / list toggle, clustered markers,
- *          selected spot preview (sheet / side panel), truncated and empty notices. Public page.
+ *          selected spot preview (sheet / side panel), truncated and empty notices. Public page. Signed-in users
+ *          suggest a missing spot (task 014): dialog, optional position pick on the map.
  * A11Y     The H1 is visually hidden (the map is the content); "View as list" is the keyboard / screen reader
  *          alternative to dragging the map (WCAG 2.5.7).
  */
@@ -13,6 +14,7 @@ import styles from './MapPage.module.css';
 import { useMapPage } from './useMapPage';
 import { SpotMap } from '../../components/SpotMap/SpotMap';
 import { SpotPreview } from '../../components/SpotPreview/SpotPreview';
+import { SuggestSpotDialog } from '../../components/SuggestSpotDialog/SuggestSpotDialog';
 import { pathTo } from '@/routes/paths';
 import { Badge } from '@/shared/components/Badge/Badge';
 import { Button } from '@/shared/components/Button/Button';
@@ -54,10 +56,23 @@ export default function MapPage(): ReactElement {
         <Button variant="secondary" icon={page.view === 'list' ? 'map' : 'list'} className={styles.viewToggle} onClick={() => page.setView(page.view === 'list' ? 'map' : 'list')} aria-pressed={page.view === 'list'}>
           {t(page.view === 'list' ? data.mapToggleKey : data.listToggleKey)}
         </Button>
+        {page.canSuggest ? (
+          <Button variant="secondary" icon="plus" className={styles.viewToggle} onClick={page.suggest.start}>
+            {t(data.suggestKey)}
+          </Button>
+        ) : null}
       </div>
 
       <div className={styles.notices} aria-live="polite">
-        {page.area.data?.truncated ? (
+        {page.suggest.picking ? (
+          <p className={styles.notice}>
+            <Icon name="locate" size="sm" />
+            {t(data.pickHintKey)}
+            <Button variant="ghost" size="sm" onClick={page.suggest.cancelPick}>
+              {t(data.pickCancelKey)}
+            </Button>
+          </p>
+        ) : page.area.data?.truncated ? (
           <p className={styles.notice}>
             <Icon name="info" size="sm" />
             {t(data.truncatedKey)}
@@ -71,7 +86,7 @@ export default function MapPage(): ReactElement {
       </div>
 
       <div className={styles.stage}>
-        <SpotMap spots={page.spots} selectedId={page.selected?.id ?? null} focus={page.focus} onSelect={page.select} onBoundsChange={page.setBbox} loading={page.area.isFetching && !page.area.data} />
+        <SpotMap spots={page.spots} selectedId={page.selected?.id ?? null} focus={page.focus} onSelect={page.select} onBoundsChange={page.setBbox} onMapClick={page.onMapClick} reportedIds={page.reportedIds} reportedLabel={t(data.reportedKey)} loading={page.area.isFetching && !page.area.data} />
         {page.view === 'list' ? (
           <section className={styles.listPanel} aria-labelledby="spot-list-title">
             <h2 id="spot-list-title" className={styles.listTitle}>
@@ -90,6 +105,11 @@ export default function MapPage(): ReactElement {
                         <span className={styles.listPlace}>
                           {spot.city}, {spot.countryCode}
                         </span>
+                        {page.reportedIds.has(spot.id) ? (
+                          <Badge tone="warning" icon="pollution" className={styles.listBadge}>
+                            {t(data.reportedKey)}
+                          </Badge>
+                        ) : null}
                       </span>
                       <Icon name="chevronRight" size="sm" />
                     </Link>
@@ -101,6 +121,9 @@ export default function MapPage(): ReactElement {
         ) : null}
         {page.selected && page.view === 'map' ? <SpotPreview spot={page.selected} onClose={() => page.select(null)} /> : null}
       </div>
+      {page.canSuggest ? (
+        <SuggestSpotDialog open={page.suggest.open} position={page.suggest.position} onClose={page.suggest.close} onPickOnMap={page.suggest.pick} />
+      ) : null}
     </div>
   );
 }

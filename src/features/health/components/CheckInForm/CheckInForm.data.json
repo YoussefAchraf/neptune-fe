@@ -1,0 +1,7 @@
+{
+  "questionKey": "health:checkIn.question",
+  "hintKey": "health:checkIn.hint",
+  "symptomKeyPrefix": "health:symptoms.",
+  "submitKey": "health:checkIn.submit",
+  "thanksKey": "health:checkIn.thanks"
+}

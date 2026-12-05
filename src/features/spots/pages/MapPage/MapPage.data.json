@@ -10,5 +10,9 @@
   "truncatedKey": "spots:map.truncated",
   "emptyKey": "spots:map.empty",
   "countKey": "spots:map.count",
-  "listTitleKey": "spots:map.listTitle"
+  "listTitleKey": "spots:map.listTitle",
+  "reportedKey": "spots:map.reportedMarker",
+  "suggestKey": "spots:suggest.open",
+  "pickHintKey": "spots:suggest.pickHint",
+  "pickCancelKey": "spots:suggest.pickCancel"
 }

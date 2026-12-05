@@ -8,7 +8,8 @@
     "increase": "Augmenter : {{label}}",
     "retry": "Réessayer",
     "dismiss": "Fermer la notification",
-    "close": "Fermer"
+    "close": "Fermer",
+    "cancel": "Annuler"
   },
   "prefs": {
     "theme": "Thème",
@@ -19,7 +20,10 @@
     "toLight": "Passer au thème clair",
     "toDark": "Passer au thème sombre",
     "language": "Langue",
-    "languages": { "fr": "Français", "en": "English" }
+    "languages": {
+      "fr": "Français",
+      "en": "English"
+    }
   },
   "shell": {
     "skip": "Aller au contenu",
@@ -33,14 +37,20 @@
     "how": "Comment ça marche",
     "orgs": "Pour les organisations",
     "signIn": "Se connecter",
-    "getStarted": "Commencer"
+    "getStarted": "Commencer",
+    "sidebar": "Barre latérale",
+    "bottomNav": "Navigation rapide"
   },
   "nav": {
     "map": "Carte",
     "sessions": "Sessions",
     "account": "Compte",
     "admin": "Exports",
-    "logSession": "Noter une session"
+    "organizations": "Organisations",
+    "logSession": "Noter une session",
+    "moderation": "Modération",
+    "moderators": "Modérateurs",
+    "logbook": "Carnet"
   },
   "footer": {
     "tagline": "Prévisions surf, carnet de sessions en 45 secondes et données anonymisées sur la qualité de l'eau pour protéger le littoral.",
@@ -74,12 +84,22 @@
     "TOKEN_INVALID": "Ce lien est invalide ou a expiré.",
     "EMAIL_NOT_VERIFIED": "Confirmez d'abord votre adresse e-mail avec le lien que nous vous avons envoyé.",
     "CONSENT_REQUIRED": "Cette action nécessite votre consentement à la collecte de données de santé.",
+    "SEAT_LIMIT_REACHED": "Votre organisation n’a plus de place pour son offre. Retirez un membre ou une invitation en attente, ou changez d’offre.",
+    "SUBSCRIPTION_INACTIVE": "L’abonnement de votre organisation est terminé. Un administrateur peut se réabonner depuis Facturation pour retrouver le tableau de bord et les exports.",
+    "ACCOUNT_DELETED": "Ce compte est en cours de suppression. Il ne peut plus se connecter et ses données seront effacées sous 30 jours.",
     "FORECAST_UNAVAILABLE": "Les prévisions sont indisponibles pour le moment. Réessayez plus tard.",
     "ASSISTANT_UNAVAILABLE": "L'assistant est indisponible pour le moment. Réessayez dans un instant.",
     "INTERNAL_ERROR": "Un problème est survenu de notre côté.",
     "NETWORK_ERROR": "Le serveur est injoignable.",
     "TIMEOUT": "Le serveur a mis trop de temps à répondre.",
     "unexpected": "Une erreur inattendue est survenue.",
-    "reload": "Recharger"
+    "reload": "Recharger",
+    "PAYLOAD_TOO_LARGE": "Cette photo est trop lourde, même compressée. Essayez-en une autre.",
+    "PHOTO_STORAGE_FULL": "Les photos sont temporairement indisponibles (stockage plein). Votre session est enregistrée."
+  },
+  "charts": {
+    "showTable": "Voir les données",
+    "hideTable": "Masquer les données",
+    "empty": "Aucune donnée sur cette période."
   }
 }

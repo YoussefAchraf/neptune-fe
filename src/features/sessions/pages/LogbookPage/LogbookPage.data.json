@@ -1,0 +1,34 @@
+{
+  "titleKey": "sessions:logbook.title",
+  "descriptionKey": "sessions:logbook.description",
+  "newKey": "sessions:list.new",
+  "emptyTitleKey": "sessions:list.emptyTitle",
+  "emptyTextKey": "sessions:list.emptyText",
+  "statsLabelKey": "sessions:logbook.statsLabel",
+  "stats": {
+    "sessionsKey": "sessions:logbook.stats.sessions",
+    "hoursKey": "sessions:logbook.stats.hours",
+    "spotsKey": "sessions:logbook.stats.spots",
+    "pollutionKey": "sessions:logbook.stats.pollution"
+  },
+  "favoriteKey": "sessions:logbook.favorite",
+  "sinceKey": "sessions:logbook.since",
+  "thisMonthKey": "sessions:logbook.thisMonth",
+  "monthsTitleKey": "sessions:logbook.monthsTitle",
+  "monthsTextKey": "sessions:logbook.monthsText",
+  "monthKey": "sessions:logbook.month",
+  "sessionsHeaderKey": "sessions:logbook.stats.sessions",
+  "monthValueKey": "sessions:logbook.monthValue",
+  "recentTitleKey": "sessions:logbook.recentTitle",
+  "allKey": "sessions:logbook.all",
+  "pollutionHintKey": "sessions:logbook.pollutionHint",
+  "offSeason": {
+    "titleKey": "sessions:logbook.offSeason.title",
+    "descriptionKey": "sessions:logbook.offSeason.description",
+    "impactKey": "sessions:logbook.offSeason.impact",
+    "noneKey": "sessions:logbook.offSeason.none",
+    "sessionsKey": "sessions:logbook.offSeason.sessions",
+    "hoursKey": "sessions:logbook.offSeason.hours",
+    "shareKey": "sessions:logbook.offSeason.share"
+  }
+}

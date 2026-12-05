@@ -17,6 +17,7 @@ import { IconButton } from '@/shared/components/IconButton/IconButton';
 const CLASSES = {
   marker: styles.marker as string,
   markerSelected: styles.markerSelected as string,
+  markerReported: styles.markerReported as string,
   cluster: styles.cluster as string,
   clusterSizes: { sm: styles.clusterSm as string, md: styles.clusterMd as string, lg: styles.clusterLg as string },
 };

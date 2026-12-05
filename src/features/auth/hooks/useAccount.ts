@@ -10,6 +10,7 @@ import { accountApi } from '../api/accountApi';
 import type { IChangePasswordRequest, IRegisterRequest, IUpdateProfileRequest, Locale } from '../api/accountApi';
 import { authKeys } from '../api/authQueries';
 import type { ApiError } from '@/shared/lib/apiError';
+import { clearSessionDrafts } from '@/shared/lib/sessionDraftStorage';
 import type { ICurrentUser } from '@/shared/types/user';
 
 export function useRegister(): UseMutationResult<void, ApiError, IRegisterRequest> {
@@ -36,7 +37,10 @@ export function useConfirmPasswordReset(): UseMutationResult<void, ApiError, { t
   const queryClient = useQueryClient();
   return useMutation<void, ApiError, { token: string; newPassword: string }>({
     mutationFn: ({ token, newPassword }) => accountApi.confirmPasswordReset(token, newPassword),
-    onSuccess: () => queryClient.setQueryData(authKeys.me(), null),
+    onSuccess: () => {
+      clearSessionDrafts();
+      queryClient.setQueryData(authKeys.me(), null);
+    },
   });
 }
 
@@ -50,4 +54,34 @@ export function useUpdateProfile(): UseMutationResult<ICurrentUser, ApiError, IU
 
 export function useChangePassword(): UseMutationResult<void, ApiError, IChangePasswordRequest> {
   return useMutation<void, ApiError, IChangePasswordRequest>({ mutationFn: (body) => accountApi.changePassword(body) });
+}
+
+/** GDPR export (task 013): downloads neptune-account-export.json (object URL + temporary anchor). */
+export function useExportAccount(): UseMutationResult<void, ApiError, void> {
+  return useMutation<void, ApiError, void>({
+    mutationFn: async () => {
+      const blob = await accountApi.exportData();
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.download = 'neptune-account-export.json';
+      document.body.append(anchor);
+      anchor.click();
+      anchor.remove();
+      URL.revokeObjectURL(url);
+    },
+  });
+}
+
+/** GDPR erasure (task 013): on success the session is gone - the cached user becomes null, user data dropped. */
+export function useDeleteAccount(): UseMutationResult<void, ApiError, string> {
+  const queryClient = useQueryClient();
+  return useMutation<void, ApiError, string>({
+    mutationFn: (password) => accountApi.requestDeletion(password),
+    onSuccess: () => {
+      clearSessionDrafts();
+      queryClient.setQueryData(authKeys.me(), null);
+      queryClient.removeQueries({ type: 'inactive' });
+    },
+  });
 }

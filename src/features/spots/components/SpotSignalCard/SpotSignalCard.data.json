@@ -1,0 +1,18 @@
+{
+  "titleKey": "spots:signal.title",
+  "descriptionKey": "spots:signal.description",
+  "recentKey": "spots:signal.recent",
+  "latestKey": "spots:signal.latest",
+  "clearKey": "spots:signal.clear",
+  "clearTextKey": "spots:signal.clearText",
+  "trendTitleKey": "spots:signal.trendTitle",
+  "sessionsKey": "spots:signal.sessions",
+  "reportsKey": "spots:signal.reports",
+  "typeKeys": "spots:signal.types",
+  "healthTitleKey": "spots:signal.healthTitle",
+  "healthSuppressedKey": "spots:signal.healthSuppressed",
+  "healthReportsKey": "spots:signal.healthReports",
+  "symptomKeys": "spots:signal.symptoms",
+  "disclaimerKey": "spots:signal.disclaimer",
+  "errorKey": "spots:signal.error"
+}

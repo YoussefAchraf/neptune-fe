@@ -1,0 +1,330 @@
+{
+  "plans": {
+    "ngo_free": "Association (gratuit)",
+    "pro": "Pro",
+    "enterprise": "Entreprise"
+  },
+  "status": {
+    "none": "Aucun abonnement",
+    "trialing": "Essai",
+    "active": "Actif",
+    "past_due": "Paiement en retard",
+    "canceled": "Résilié"
+  },
+  "roles": {
+    "admin": "Admin",
+    "analyst": "Analyste"
+  },
+  "regions": {
+    "all": "Toutes les régions",
+    "wholeCountry": "{{country}} (tout le pays)",
+    "area": "{{country}} - {{area}}"
+  },
+  "shell": {
+    "overline": "Organisation",
+    "nav": "Sections de l’organisation",
+    "members": "Membres",
+    "notFoundTitle": "Organisation introuvable",
+    "notFoundText": "Cette organisation n’existe pas ou vous n’en êtes pas membre.",
+    "description": "Offre {{plan}} - vous êtes {{role}}",
+    "descriptionSuperAdmin": "Offre {{plan}} - accès super admin",
+    "dashboard": "Tableau de bord",
+    "about": "À propos",
+    "billing": "Facturation",
+    "report": "Rapport"
+  },
+  "overview": {
+    "title": "En bref",
+    "plan": "Offre",
+    "status": "Abonnement",
+    "seats": "Places",
+    "seatsValue": "{{used}} sur {{limit}} utilisées",
+    "regions": "Régions",
+    "myRole": "Votre rôle",
+    "dataTitle": "Vos données",
+    "dataText": "Les analyses et exports couvrent les sessions enregistrées sur les spots de vos régions, anonymisées. Les chiffres de santé ne s’affichent que pour des groupes d’au moins 5 sessions."
+  },
+  "members": {
+    "title": "Membres",
+    "listLabel": "Membres de l’organisation",
+    "you": "vous",
+    "role": "Rôle de {{name}}",
+    "remove": "Retirer",
+    "leave": "Quitter",
+    "removeTitle": "Retirer {{name}} ?",
+    "removeText": "Cette personne perd immédiatement l’accès à l’organisation. Vous pourrez l’inviter de nouveau.",
+    "leaveTitle": "Quitter l’organisation ?",
+    "leaveText": "Vous perdez l’accès à ses données. Un admin pourra vous inviter de nouveau.",
+    "confirmRemove": "Retirer",
+    "confirmLeave": "Quitter",
+    "cancel": "Annuler",
+    "removed": "Membre retiré.",
+    "roleChanged": "Rôle mis à jour.",
+    "joined": "Membre depuis le {{date}}"
+  },
+  "invite": {
+    "title": "Inviter quelqu’un",
+    "text": "La personne reçoit un lien par e-mail valable 7 jours. Les invitations en attente comptent comme des places.",
+    "email": "Adresse e-mail",
+    "role": "Rôle",
+    "submit": "Envoyer l’invitation",
+    "sent": "Invitation envoyée à {{email}}.",
+    "pendingTitle": "Invitations en attente",
+    "pendingEmpty": "Aucune invitation en attente.",
+    "expires": "Expire le {{date}}",
+    "revoke": "Annuler",
+    "revoked": "Invitation annulée.",
+    "emailError": "Saisissez une adresse e-mail valide."
+  },
+  "accept": {
+    "title": "Rejoindre une organisation",
+    "text": "Vous avez été invité·e à rejoindre une organisation sur Neptune. Rejoindre ne partage rien de personnel : les organisations ne voient que des données anonymisées.",
+    "join": "Rejoindre l’organisation",
+    "joined": "Bienvenue dans {{name}} !",
+    "open": "Ouvrir {{name}}",
+    "missingToken": "Ce lien est incomplet. Rouvrez le lien d’invitation reçu par e-mail.",
+    "TOKEN_INVALID": "Ce lien d’invitation est invalide, déjà utilisé ou expiré. Demandez une nouvelle invitation à un admin.",
+    "FORBIDDEN": "Cette invitation a été envoyée à une autre adresse e-mail. Connectez-vous avec l’adresse invitée.",
+    "CONFLICT": "Vous appartenez déjà à une organisation. Quittez-la d’abord pour en rejoindre une autre."
+  },
+  "admin": {
+    "overline": "Administration",
+    "title": "Organisations",
+    "description": "Créez les espaces des associations et des clients, choisissez leur offre et les régions couvertes par leurs données.",
+    "createTitle": "Nouvelle organisation",
+    "name": "Nom",
+    "slug": "Adresse (slug)",
+    "slugHint": "Minuscules, chiffres et tirets - utilisée dans /org/<slug>.",
+    "plan": "Offre",
+    "regions": "Régions",
+    "regionsHint": "Codes pays et zone séparés par des virgules, ex. FR-64, FR-40, ES-* (* = tout le pays). Pro : 1, Entreprise : 10, Association : toutes les régions.",
+    "regionsError": "Utilisez des codes comme FR-64 ou ES-*, séparés par des virgules.",
+    "create": "Créer",
+    "created": "Organisation {{name}} créée. Invitez son premier admin depuis sa page Membres.",
+    "listTitle": "Toutes les organisations",
+    "empty": "Aucune organisation pour le moment.",
+    "seats": "{{used}} / {{limit}} places",
+    "editRegions": "Régions",
+    "regionsTitle": "Régions de {{name}}",
+    "save": "Enregistrer",
+    "saved": "Régions enregistrées.",
+    "open": "Ouvrir",
+    "exports": "Exports"
+  },
+  "products": {
+    "sunscreen": "Crème solaire",
+    "perfume_deodorant": "Parfum / déodorant",
+    "moisturizer": "Crème hydratante",
+    "makeup": "Maquillage",
+    "fuel": "Carburant",
+    "cigarettes": "Cigarettes",
+    "fertilizers_pesticides": "Engrais / pesticides",
+    "paints": "Peintures",
+    "other": "Autre"
+  },
+  "pollutionLevels": {
+    "none": "Aucune",
+    "low": "Faible",
+    "moderate": "Modérée",
+    "high": "Forte"
+  },
+  "pollutionTypes": {
+    "debris": "Déchets",
+    "chemical": "Chimique",
+    "bacteriological": "Bactériologique"
+  },
+  "dashboard": {
+    "filters": {
+      "title": "Période et spot",
+      "presets": "Périodes rapides",
+      "last30": "30 derniers jours",
+      "last90": "90 derniers jours",
+      "lastYear": "12 derniers mois",
+      "last2Years": "2 dernières années",
+      "from": "Du",
+      "to": "Au",
+      "spot": "Spot",
+      "allSpots": "Tous les spots de vos régions",
+      "rangeError": "Choisissez une date de fin après la date de début, sur 2 ans au plus."
+    },
+    "stats": {
+      "label": "Chiffres clés",
+      "sessions": "Sessions enregistrées",
+      "hours": "Heures dans l'eau",
+      "spots": "Spots actifs",
+      "contributors": "Contributeurs"
+    },
+    "crowd": {
+      "title": "Fréquentation moyenne dans l'eau",
+      "text": "Par session, selon les surfeurs.",
+      "swimmers": "Baigneurs",
+      "watermen": "Watermen",
+      "fishingBoats": "Bateaux de pêche",
+      "leisureBoats": "Bateaux de plaisance",
+      "sailingBoats": "Voiliers"
+    },
+    "noValue": "Non renseigné",
+    "map": {
+      "title": "Où les pratiquants sont dans l'eau",
+      "text": "Un cercle par spot, proportionnel aux sessions. Orange : au moins un quart de ses sessions signalent une pollution modérée ou forte.",
+      "label": "Carte de l’activité par spot",
+      "legend": "Sessions",
+      "polluted": "Pollution souvent signalée",
+      "tooltip": "{{name}} : {{sessions}} sessions, {{hours}} h, {{polluted}} avec pollution"
+    },
+    "spots": {
+      "caption": "Spots les plus actifs",
+      "spot": "Spot",
+      "sessions": "Sessions",
+      "hours": "Heures",
+      "polluted": "Avec pollution"
+    },
+    "months": {
+      "title": "Sessions par mois",
+      "text": "Exposition saisonnière : sessions et heures dans l'eau par mois calendaire (UTC).",
+      "month": "Mois",
+      "value_one": "{{count}} session, {{hours}} h",
+      "value_other": "{{count}} sessions, {{hours}} h"
+    },
+    "sessionsHeader": "Sessions",
+    "products": {
+      "title": "Produits utilisés",
+      "text": "Sessions où le surfeur a utilisé chaque produit ce jour-là.",
+      "product": "Produit"
+    },
+    "pollution": {
+      "title": "Pollution visible",
+      "text": "Ce que les surfeurs ont vu dans l'eau ou sur la plage.",
+      "levels": "Par niveau",
+      "types": "Par type",
+      "level": "Niveau",
+      "type": "Type"
+    },
+    "health": {
+      "title": "Santé après les sessions",
+      "text_one": "Suivis anonymes des surfeurs consentants. Les mois avec moins de {{count}} réponse sont masqués pour protéger la vie privée.",
+      "text_other": "Suivis anonymes des surfeurs consentants. Les mois avec moins de {{count}} réponses sont masqués pour protéger la vie privée.",
+      "caption_one": "Suivis par mois (mois sous {{count}} réponse masqués)",
+      "caption_other": "Suivis par mois (mois sous {{count}} réponses masqués)",
+      "suppressed_one": "Masqué : moins de {{count}} réponse",
+      "suppressed_other": "Masqué : moins de {{count}} réponses",
+      "total": "Total (mois publiés)",
+      "empty": "Aucun suivi santé sur cette période.",
+      "reports": "Réponses",
+      "otitis": "Otite",
+      "gastroenteritis": "Gastro-entérite",
+      "skinIrritation": "Irritation cutanée",
+      "none": "Aucun symptôme"
+    },
+    "export": {
+      "title": "Exporter les données",
+      "text": "Sessions anonymisées pour cette période et ce spot : un pseudonyme aléatoire par surfeur, heures arrondies, aucune donnée de santé. Chaque export est journalisé.",
+      "csv": "Télécharger le CSV",
+      "geojson": "Télécharger le GeoJSON",
+      "done": "Votre téléchargement a commencé."
+    },
+    "emptyTitle": "Aucune session sur cette période",
+    "emptyText": "Personne n'a enregistré de session sur un spot de vos régions à ces dates. Essayez une période plus longue ou un autre spot.",
+    "pausedTitle": "Tableau de bord suspendu",
+    "pausedText": "L'abonnement de votre organisation est terminé. Un administrateur peut se réabonner depuis Facturation.",
+    "pausedAction": "Aller à la facturation"
+  },
+  "billing": {
+    "currentTitle": "Votre offre",
+    "plan": "Offre",
+    "status": "Abonnement",
+    "seats": "Places",
+    "seatsValue": "{{used}} sur {{limit}} utilisées",
+    "regions": "Régions",
+    "regionsAll": "Toutes les régions",
+    "regionsValue_one": "Jusqu'à {{count}} région",
+    "regionsValue_other": "Jusqu'à {{count}} régions",
+    "ngoTitle": "Offerte par Neptune",
+    "ngoText": "Votre organisation utilise gratuitement l'offre associative, avec toutes les régions et 25 places. Rien à payer.",
+    "successTitle": "Abonnement confirmé",
+    "successText": "Merci. Votre organisation est sur l'offre {{plan}} ; le reçu arrive par e-mail de la part du prestataire de paiement.",
+    "canceledTitle": "Paiement annulé",
+    "canceledText": "Rien n'a été débité. Vous pouvez choisir une offre quand vous le souhaitez.",
+    "pausedTitle": "Tableau de bord et exports suspendus",
+    "pausedText": "L'abonnement est terminé. Choisissez une offre pour retrouver le tableau de bord et les exports ; vos membres et réglages sont conservés.",
+    "pastDueTitle": "Paiement en retard",
+    "pastDueText": "Le dernier paiement a échoué. Mettez à jour le moyen de paiement dans Gérer la facturation pour garder l’accès.",
+    "fakeTitle": "Mode test",
+    "fakeText": "Les paiements ne sont pas configurés sur ce serveur : choisir une offre l'active immédiatement, sans aucun débit.",
+    "offersTitle": "Choisir une offre",
+    "offersText": "Facturation mensuelle via notre prestataire de paiement. Modifiable ou résiliable à tout moment.",
+    "offerSeats_one": "{{count}} place",
+    "offerSeats_other": "{{count}} places",
+    "offerRegions_one": "{{count}} région",
+    "offerRegions_other": "{{count}} régions",
+    "offerFeatures": "Tableau de bord, cartes et exports CSV / GeoJSON",
+    "choose": "Choisir {{plan}}",
+    "manageTitle": "Gérer la facturation",
+    "manageText": "Moyen de paiement, factures, changement d’offre et résiliation, sur la page sécurisée du prestataire.",
+    "manage": "Gérer la facturation",
+    "adminOnly": "Seuls les administrateurs de l'organisation peuvent changer d'offre."
+  },
+  "report": {
+    "title": "Rapport de plaidoyer",
+    "year": "Année",
+    "print": "Imprimer / Enregistrer en PDF",
+    "printHint": "Choisissez « Enregistrer au format PDF » dans la fenêtre d'impression.",
+    "heading": "Rapport {{year}} - {{organization}}",
+    "regions": "Régions : {{regions}}",
+    "generated": "Généré le {{date}}",
+    "season": "Saison de baignade : de juin à septembre, période des contrôles officiels de l'eau (directive européenne 2006/7/CE).",
+    "lead_one": "{{share}} des sessions notées par les surfeurs de vos régions ({{count}} session, {{hours}} h dans l'eau) ont eu lieu hors saison de baignade - quand personne ne contrôle officiellement l'eau.",
+    "lead_other": "{{share}} des sessions notées par les surfeurs de vos régions ({{count}} sessions, {{hours}} h dans l'eau) ont eu lieu hors saison de baignade - quand personne ne contrôle officiellement l'eau.",
+    "emptyTitle": "Aucune session notée en {{year}}",
+    "emptyText": "Le rapport se remplit à mesure que les surfeurs notent des sessions sur les spots de vos régions.",
+    "sharesLabel": "Part hors saison de baignade",
+    "shares": {
+      "sessions": "des sessions hors saison",
+      "exposure": "des heures dans l'eau hors saison",
+      "pollution": "des signalements de pollution hors saison"
+    },
+    "compareTitle": "Saison de baignade et reste de l'année",
+    "compareText": "Sessions, temps dans l'eau, personnes et signalements de pollution sur chaque période.",
+    "columns": {
+      "measure": "Mesure",
+      "inSeason": "Saison de baignade (juin-sept.)",
+      "offSeason": "Hors saison (oct.-mai)"
+    },
+    "rows": {
+      "sessions": "Sessions",
+      "hours": "Heures dans l'eau",
+      "contributors": "Surfeurs contributeurs",
+      "pollution": "Signalements de pollution",
+      "debris": "Déchets",
+      "chemical": "Chimique",
+      "bacteriological": "Bactériologique"
+    },
+    "monthsTitle": "Sessions par mois",
+    "monthsText": "Les mois hors juin-septembre sont marqués « hors saison ».",
+    "month": "Mois",
+    "monthValue_one": "{{count}} session",
+    "monthValue_other": "{{count}} sessions",
+    "monthOff": "hors saison",
+    "spotsTitle": "Spots les plus fréquentés hors saison",
+    "spotsText": "Là où les surfeurs sont à l'eau quand le suivi officiel s'est arrêté.",
+    "spotsEmpty": "Aucune session hors saison cette année.",
+    "spotColumns": {
+      "spot": "Spot",
+      "sessions": "Sessions",
+      "hours": "Heures",
+      "pollution": "Signalements de pollution"
+    },
+    "healthTitle": "Symptômes après une session",
+    "healthText": "Part des réponses de santé anonymes signalant chaque symptôme, par période.",
+    "healthSuppressed": "Non affiché : moins de {{count}} réponses sur cette période (confidentialité).",
+    "healthReports_one": "{{count}} réponse",
+    "healthReports_other": "{{count}} réponses",
+    "symptoms": {
+      "otitis": "Infection de l'oreille",
+      "gastroenteritis": "Troubles digestifs",
+      "skinIrritation": "Irritation de la peau"
+    },
+    "methodTitle": "Méthode",
+    "methodText": "Données communautaires notées par les surfeurs dans Neptune, anonymisées et agrégées sur vos régions. Les mois sont en UTC. Les chiffres de santé ne couvrent que les mois avec au moins {{count}} réponses. Il s'agit de science participative, pas d'un résultat officiel de qualité des eaux de baignade."
+  }
+}

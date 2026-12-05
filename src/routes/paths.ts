@@ -13,10 +13,17 @@ export const paths = {
   forgotPassword: '/forgot-password',
   resetPassword: '/reset-password',
   verifyEmail: '/verify-email',
+  accountDeleted: '/account-deleted',
   sessions: '/sessions',
   newSession: '/sessions/new',
+  logbook: '/logbook',
   account: '/account',
+  checkIn: '/check-in',
   admin: '/admin',
+  adminOrganizations: '/admin/organizations',
+  adminModerators: '/admin/moderators',
+  moderation: '/moderation',
+  orgInvite: '/org-invite',
 } as const;
 
 /** Patterns with parameters (router only). */
@@ -24,6 +31,11 @@ export const routePatterns = {
   spot: '/spots/:spotId',
   session: '/sessions/:sessionId',
   editSession: '/sessions/:sessionId/edit',
+  organization: '/org/:orgSlug',
+  organizationMembers: '/org/:orgSlug/members',
+  organizationAbout: '/org/:orgSlug/about',
+  organizationBilling: '/org/:orgSlug/billing',
+  organizationReport: '/org/:orgSlug/report',
 } as const;
 
 export const pathTo = {
@@ -33,4 +45,9 @@ export const pathTo = {
   editSession: (sessionId: string): string => `/sessions/${encodeURIComponent(sessionId)}/edit`,
   newSessionAt: (spotId: string): string => `/sessions/new?spot=${encodeURIComponent(spotId)}`,
   accountTab: (tab: string): string => `/account?tab=${encodeURIComponent(tab)}`,
+  organization: (slug: string): string => `/org/${encodeURIComponent(slug)}`,
+  organizationMembers: (slug: string): string => `/org/${encodeURIComponent(slug)}/members`,
+  organizationAbout: (slug: string): string => `/org/${encodeURIComponent(slug)}/about`,
+  organizationBilling: (slug: string): string => `/org/${encodeURIComponent(slug)}/billing`,
+  organizationReport: (slug: string): string => `/org/${encodeURIComponent(slug)}/report`,
 };

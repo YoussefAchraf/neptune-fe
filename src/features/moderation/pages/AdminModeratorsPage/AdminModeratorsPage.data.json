@@ -1,0 +1,22 @@
+{
+  "overlineKey": "moderation:admin.overline",
+  "titleKey": "moderation:admin.title",
+  "descriptionKey": "moderation:admin.description",
+  "addTitleKey": "moderation:admin.addTitle",
+  "emailKey": "moderation:admin.email",
+  "regionsKey": "moderation:admin.regions",
+  "regionsHintKey": "moderation:admin.regionsHint",
+  "regionsErrorKey": "moderation:admin.regionsError",
+  "addKey": "moderation:admin.add",
+  "addedKey": "moderation:admin.added",
+  "listTitleKey": "moderation:admin.listTitle",
+  "emptyKey": "moderation:admin.empty",
+  "editKey": "moderation:admin.edit",
+  "removeKey": "moderation:admin.remove",
+  "removedKey": "moderation:admin.removed",
+  "editTitleKey": "moderation:admin.editTitle",
+  "saveKey": "moderation:admin.save",
+  "savedKey": "moderation:admin.saved",
+  "cancelKey": "common:ui.cancel",
+  "tokenNoteKey": "moderation:admin.tokenNote"
+}

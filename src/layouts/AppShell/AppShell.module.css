@@ -63,6 +63,12 @@
   outline: none;
 }
 
+@media (--bp-desktop) {
+  .main:not(.fullBleed) {
+    padding-block: var(--space-8) var(--space-16);
+  }
+}
+
 .fullBleed {
   max-inline-size: none;
   padding: 0;
@@ -332,4 +338,24 @@
   .collapsed .sidebarFoot {
     justify-content: center;
   }
+}
+
+/* Print (task 023): the chrome is hidden (data-print="hide"); the content takes the full sheet. */
+@media print {
+  .shell {
+    display: block;
+  }
+
+  .main {
+    max-inline-size: none;
+    padding: 0;
+  }
+}
+
+/* The landing for a signed-in user (task 026): the page owns its column and gutters; room is kept for the
+   bottom navigation on phones. */
+.main.landing {
+  max-inline-size: none;
+  padding-inline: 0;
+  padding-block-start: 0;
 }

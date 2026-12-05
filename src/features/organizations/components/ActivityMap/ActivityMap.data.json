@@ -1,0 +1,7 @@
+{
+  "mapLabelKey": "organizations:dashboard.map.label",
+  "legendKey": "organizations:dashboard.map.legend",
+  "pollutedKey": "organizations:dashboard.map.polluted",
+  "tooltipKey": "organizations:dashboard.map.tooltip",
+  "attributionHtml": "&copy; <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noreferrer\">OpenStreetMap</a> contributors"
+}

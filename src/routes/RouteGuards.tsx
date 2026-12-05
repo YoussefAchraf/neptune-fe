@@ -26,7 +26,7 @@ export function ProtectedRoute(): ReactElement {
   const { data: user, isPending } = useCurrentUser();
   const location = useLocation();
   if (isPending) return <Pending />;
-  if (!user) return <Navigate to={paths.signIn} replace state={{ from: `${location.pathname}${location.search}` }} />;
+  if (!user) return <Navigate to={paths.signIn} replace state={{ from: `${location.pathname}${location.search}${location.hash}` }} />;
   return <Outlet />;
 }
 

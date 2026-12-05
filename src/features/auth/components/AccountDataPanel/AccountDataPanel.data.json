@@ -1,0 +1,14 @@
+{
+  "exportTitleKey": "auth:data.exportTitle",
+  "exportTextKey": "auth:data.exportText",
+  "exportKey": "auth:data.export",
+  "exportDoneKey": "auth:data.exportDone",
+  "deleteTitleKey": "auth:data.deleteTitle",
+  "deleteTextKey": "auth:data.deleteText",
+  "deleteKeepsKey": "auth:data.deleteKeeps",
+  "passwordKey": "auth:data.password",
+  "confirmLabelKey": "auth:data.confirmLabel",
+  "confirmWordKey": "auth:data.confirmWord",
+  "deleteKey": "auth:data.delete",
+  "lastAdminKey": "auth:data.lastAdmin"
+}

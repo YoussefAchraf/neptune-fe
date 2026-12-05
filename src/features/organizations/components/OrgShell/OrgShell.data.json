@@ -1,0 +1,15 @@
+{
+  "overlineKey": "organizations:shell.overline",
+  "navKey": "organizations:shell.nav",
+  "dashboardKey": "organizations:shell.dashboard",
+  "billingKey": "organizations:shell.billing",
+  "aboutKey": "organizations:shell.about",
+  "membersKey": "organizations:shell.members",
+  "reportKey": "organizations:shell.report",
+  "notFoundTitleKey": "organizations:shell.notFoundTitle",
+  "notFoundTextKey": "organizations:shell.notFoundText",
+  "descriptionKey": "organizations:shell.description",
+  "descriptionSuperAdminKey": "organizations:shell.descriptionSuperAdmin",
+  "planKeyPrefix": "organizations:plans.",
+  "roleKeyPrefix": "organizations:roles."
+}

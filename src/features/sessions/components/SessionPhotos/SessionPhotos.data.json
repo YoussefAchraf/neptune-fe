@@ -1,0 +1,12 @@
+{
+  "titleKey": "sessions:photos.title",
+  "hintKey": "sessions:photos.hint",
+  "addKey": "sessions:photos.add",
+  "removeKey": "sessions:photos.remove",
+  "altKey": "sessions:photos.alt",
+  "uploadingKey": "sessions:photos.uploading",
+  "fullKey": "sessions:photos.full",
+  "emptyKey": "sessions:photos.empty",
+  "inputErrorKeyPrefix": "sessions:photos.errors.",
+  "apiErrorKeyPrefix": "common:errors."
+}
