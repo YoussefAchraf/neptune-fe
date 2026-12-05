@@ -1,8 +1,8 @@
 ---
 feature: org-analytics
 title: Organization dashboard
-status: in-progress
-since: -
+status: released
+since: 0.4.0
 task: 011, 023
 summary: Organization members read anonymized aggregates of the sessions in their regions (key numbers, crowd, activity map, sessions per month, products, pollution, health check-ins) and download CSV / GeoJSON exports.
 routes: /org/:orgSlug [protected], /org/:orgSlug/report [protected], /org/:orgSlug/about [protected]

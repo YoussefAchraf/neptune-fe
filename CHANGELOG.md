@@ -9,6 +9,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-05
+
 ### Changed
 - Logo (026): every logo (public header and footer, app sidebar and top bar, auth pages) leads to the
   landing at its hero, scrolling back up when already there; "/" now shows the landing to signed-in users

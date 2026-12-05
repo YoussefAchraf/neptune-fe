@@ -1,8 +1,8 @@
 ---
 feature: moderation
 title: Spot suggestions and moderation
-status: in-progress
-since: -
+status: released
+since: 0.4.0
 task: 014
 summary: Signed-in users suggest a missing spot from the map; moderators review suggested spots and flagged pollution reports of their regions at /moderation; super admins assign moderators at /admin/moderators.
 routes: /map [public, suggestion when signed in], /moderation [moderator, super_admin], /admin/moderators [super_admin]

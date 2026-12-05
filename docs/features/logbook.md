@@ -1,8 +1,8 @@
 ---
 feature: logbook
 title: My logbook
-status: in-progress
-since: -
+status: released
+since: 0.4.0
 task: 016, 022
 summary: A signed-in surfer sees their own totals (sessions, hours in the water, spots, pollution reports), favourite spot, sessions per month over 12 months and the latest sessions - motivation to keep logging.
 routes: /logbook [protected]

@@ -1,8 +1,8 @@
 ---
 feature: billing
 title: Organization billing
-status: in-progress
-since: -
+status: released
+since: 0.4.0
 task: 012
 summary: Organization admins choose the pro or enterprise plan and leave for the payment provider's checkout, then manage billing in its portal; members see plan, status, seats and regions.
 routes: /org/:orgSlug/billing [protected]

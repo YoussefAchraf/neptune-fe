@@ -1,8 +1,8 @@
 ---
 feature: photos
 title: Pollution photos
-status: in-progress
-since: -
+status: released
+since: 0.4.0
 task: 015
 summary: Up to 3 pollution photos per surf session, compressed in the browser (1280 px, WebP or JPEG, EXIF dropped) and uploaded right after logging or from the session page; moderators see them in the report queue.
 routes: /sessions/new [protected, success sheet], /sessions/:sessionId [protected], /moderation [moderator, super_admin]

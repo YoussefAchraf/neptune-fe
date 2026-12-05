@@ -1,8 +1,8 @@
 ---
 feature: gdpr
 title: Your data (export and account deletion)
-status: in-progress
-since: -
+status: released
+since: 0.4.0
 task: 013
 summary: Account > Your data lets a user download everything Neptune holds about them and delete their account with a typed confirmation; an explanation page follows the sign-out.
 routes: /account?tab=data [protected], /account-deleted [public]

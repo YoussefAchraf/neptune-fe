@@ -53,20 +53,20 @@ list read back from it - the proof that the whole chain is configured.
 | Feature | Status | Since | Summary |
 |---|---|---|---|
 | [Data exports](docs/features/admin.md) | released | 0.2.0 | Super admins download pseudonymized surf sessions as CSV for a date range of up to 366 days. |
+| [Health check-ins](docs/features/health.md) | released | 0.4.0 | Opt in to health check-ins (explicit, versioned consent), then say after each session whether you had otitis, gastroenteritis or skin irritation; withdraw at any time. |
 | [In-app assistant](docs/features/assistant.md) | released | 0.3.0 | Floating "Ask Neptune" bubble on every screen that opens a chat about spots, forecasts and the user's own sessions. |
+| [My logbook](docs/features/logbook.md) | released | 0.4.0 | A signed-in surfer sees their own totals (sessions, hours in the water, spots, pollution reports), favourite spot, sessions per month over 12 months and the latest sessions - motivation to keep logging. |
 | [Neptune home](docs/features/home.md) | released | 0.1.0 | The landing page - product overview, key figures, features, how it works (#how), offer for organizations (#organizations), trust, FAQ. |
+| [Organization billing](docs/features/billing.md) | released | 0.4.0 | Organization admins choose the pro or enterprise plan and leave for the payment provider's checkout, then manage billing in its portal; members see plan, status, seats and regions. |
+| [Organization dashboard](docs/features/org-analytics.md) | released | 0.4.0 | Organization members read anonymized aggregates of the sessions in their regions (key numbers, crowd, activity map, sessions per month, products, pollution, health check-ins) and download CSV / GeoJSON exports. |
+| [Organizations](docs/features/organizations.md) | released | 0.4.0 | Associations and customers get an organization space - overview, members with roles, email invites with seat limits; super admins create organizations and set their plan and regions. |
+| [Pollution photos](docs/features/photos.md) | released | 0.4.0 | Up to 3 pollution photos per surf session, compressed in the browser (1280 px, WebP or JPEG, EXIF dropped) and uploaded right after logging or from the session page; moderators see them in the report queue. |
 | [Sign in and session](docs/features/auth.md) | released | 0.1.0 | Account creation with email verification, sign-in, password reset, a profile and security page, and a session that survives reloads and silently renews. |
 | [Spot map and forecasts](docs/features/spots.md) | released | 0.2.0 | Browse surf spots on a clustered map or a searchable list, open a spot preview, and read its marine forecast (now, 24 hours, 7 days). |
+| [Spot suggestions and moderation](docs/features/moderation.md) | released | 0.4.0 | Signed-in users suggest a missing spot from the map; moderators review suggested spots and flagged pollution reports of their regions at /moderation; super admins assign moderators at /admin/moderators. |
 | [Surf session logbook](docs/features/sessions.md) | released | 0.2.0 | Log a surf session in under a minute (spot, times, crowd, products, visible pollution, notes), list my sessions by month, read and edit one. |
 | [Wake-up splash (server gate)](docs/features/server-status.md) | released | 0.1.0 | An animated splash says the server is waking up; the app appears only when the backend and its database are ready. |
-| [Health check-ins](docs/features/health.md) | in-progress | - | Opt in to health check-ins (explicit, versioned consent), then say after each session whether you had otitis, gastroenteritis or skin irritation; withdraw at any time. |
-| [My logbook](docs/features/logbook.md) | in-progress | - | A signed-in surfer sees their own totals (sessions, hours in the water, spots, pollution reports), favourite spot, sessions per month over 12 months and the latest sessions - motivation to keep logging. |
-| [Organization billing](docs/features/billing.md) | in-progress | - | Organization admins choose the pro or enterprise plan and leave for the payment provider's checkout, then manage billing in its portal; members see plan, status, seats and regions. |
-| [Organization dashboard](docs/features/org-analytics.md) | in-progress | - | Organization members read anonymized aggregates of the sessions in their regions (key numbers, crowd, activity map, sessions per month, products, pollution, health check-ins) and download CSV / GeoJSON exports. |
-| [Organizations](docs/features/organizations.md) | in-progress | - | Associations and customers get an organization space - overview, members with roles, email invites with seat limits; super admins create organizations and set their plan and regions. |
-| [Pollution photos](docs/features/photos.md) | in-progress | - | Up to 3 pollution photos per surf session, compressed in the browser (1280 px, WebP or JPEG, EXIF dropped) and uploaded right after logging or from the session page; moderators see them in the report queue. |
-| [Spot suggestions and moderation](docs/features/moderation.md) | in-progress | - | Signed-in users suggest a missing spot from the map; moderators review suggested spots and flagged pollution reports of their regions at /moderation; super admins assign moderators at /admin/moderators. |
-| [Your data (export and account deletion)](docs/features/gdpr.md) | in-progress | - | Account > Your data lets a user download everything Neptune holds about them and delete their account with a typed confirmation; an explanation page follows the sign-out. |
+| [Your data (export and account deletion)](docs/features/gdpr.md) | released | 0.4.0 | Account > Your data lets a user download everything Neptune holds about them and delete their account with a typed confirmation; an explanation page follows the sign-out. |
 
 <!-- AUTO-GENERATED:FEATURES:END -->
 
@@ -81,34 +81,34 @@ Feature pages: [docs/features/](docs/features/). Release history: [CHANGELOG.md]
 |---|---|---|---|
 | `/` | public | [Neptune home](docs/features/home.md) | released |
 | `/account` | protected | [Sign in and session](docs/features/auth.md) | released |
-| `/account-deleted` | public | [Your data (export and account deletion)](docs/features/gdpr.md) | in-progress |
-| `/account?tab=data` | protected | [Your data (export and account deletion)](docs/features/gdpr.md) | in-progress |
+| `/account-deleted` | public | [Your data (export and account deletion)](docs/features/gdpr.md) | released |
+| `/account?tab=data` | protected | [Your data (export and account deletion)](docs/features/gdpr.md) | released |
 | `/admin` | role:super_admin | [Data exports](docs/features/admin.md) | released |
-| `/admin/moderators` | super_admin | [Spot suggestions and moderation](docs/features/moderation.md) | in-progress |
-| `/admin/organizations` | role:super_admin | [Organizations](docs/features/organizations.md) | in-progress |
-| `/check-in` | protected | [Health check-ins](docs/features/health.md) | in-progress |
+| `/admin/moderators` | super_admin | [Spot suggestions and moderation](docs/features/moderation.md) | released |
+| `/admin/organizations` | role:super_admin | [Organizations](docs/features/organizations.md) | released |
+| `/check-in` | protected | [Health check-ins](docs/features/health.md) | released |
 | `/forgot-password` | guest | [Sign in and session](docs/features/auth.md) | released |
-| `/logbook` | protected | [My logbook](docs/features/logbook.md) | in-progress |
+| `/logbook` | protected | [My logbook](docs/features/logbook.md) | released |
 | `/map` | public | [Spot map and forecasts](docs/features/spots.md) | released |
-| `/org-invite` | protected | [Organizations](docs/features/organizations.md) | in-progress |
-| `/org/:orgSlug` | protected | [Organization dashboard](docs/features/org-analytics.md) | in-progress |
-| `/org/:orgSlug/about` | protected | [Organization dashboard](docs/features/org-analytics.md) | in-progress |
-| `/org/:orgSlug/about` | protected | [Organizations](docs/features/organizations.md) | in-progress |
-| `/org/:orgSlug/billing` | protected | [Organization billing](docs/features/billing.md) | in-progress |
-| `/org/:orgSlug/members` | protected | [Organizations](docs/features/organizations.md) | in-progress |
-| `/org/:orgSlug/report` | protected | [Organization dashboard](docs/features/org-analytics.md) | in-progress |
+| `/org-invite` | protected | [Organizations](docs/features/organizations.md) | released |
+| `/org/:orgSlug` | protected | [Organization dashboard](docs/features/org-analytics.md) | released |
+| `/org/:orgSlug/about` | protected | [Organization dashboard](docs/features/org-analytics.md) | released |
+| `/org/:orgSlug/about` | protected | [Organizations](docs/features/organizations.md) | released |
+| `/org/:orgSlug/billing` | protected | [Organization billing](docs/features/billing.md) | released |
+| `/org/:orgSlug/members` | protected | [Organizations](docs/features/organizations.md) | released |
+| `/org/:orgSlug/report` | protected | [Organization dashboard](docs/features/org-analytics.md) | released |
 | `/register` | guest | [Sign in and session](docs/features/auth.md) | released |
 | `/reset-password` | public | [Sign in and session](docs/features/auth.md) | released |
 | `/sessions` | protected | [Surf session logbook](docs/features/sessions.md) | released |
+| `/sessions/:sessionId` | protected | [Pollution photos](docs/features/photos.md) | released |
 | `/sessions/:sessionId` | protected | [Surf session logbook](docs/features/sessions.md) | released |
-| `/sessions/:sessionId` | protected | [Pollution photos](docs/features/photos.md) | in-progress |
 | `/sessions/:sessionId/edit` | protected | [Surf session logbook](docs/features/sessions.md) | released |
 | `/sessions/new` | protected | [Surf session logbook](docs/features/sessions.md) | released |
 | `/sign-in` | guest | [Sign in and session](docs/features/auth.md) | released |
 | `/spots/:spotId` | public | [Spot map and forecasts](docs/features/spots.md) | released |
 | `/verify-email` | public | [Sign in and session](docs/features/auth.md) | released |
-| `super_admin]` | public | [Pollution photos](docs/features/photos.md) | in-progress |
-| `super_admin]` | public | [Spot suggestions and moderation](docs/features/moderation.md) | in-progress |
+| `super_admin]` | public | [Pollution photos](docs/features/photos.md) | released |
+| `super_admin]` | public | [Spot suggestions and moderation](docs/features/moderation.md) | released |
 
 <!-- AUTO-GENERATED:ROUTES:END -->
 
@@ -120,7 +120,7 @@ Authorization is always enforced by the API; guards only shape the experience.
 <!-- AUTO-GENERATED:CHANGES:START -->
 <!-- Do not edit by hand: written by `npm run docs:readme` from docs/. -->
 
-**Unreleased (merged into dev)**
+**0.4.0 - 2026-12-05**
 
 _Changed_
 - Logo (026): every logo (public header and footer, app sidebar and top bar, auth pages) leads to the
@@ -142,13 +142,6 @@ _Added_
 - Organization dashboard (011): /org/:orgSlug shows key numbers, average crowd, an activity map with its spot
 - Organization billing (012): /org/:orgSlug/billing with plan, status, seats and regions, offers and checkout
 - Your data (013): Account > Your data downloads the GDPR export and deletes the account (password + typed
-
-**0.3.0 - 2026-12-04**
-
-_Added_
-- In-app assistant (020): floating "Ask Neptune" bubble opening a chat panel (suggested questions, typed-out
-_Fixed_
-- ServerGate tests observe the "waking" phase with a longer slow threshold (flaky under load).
 
 <!-- AUTO-GENERATED:CHANGES:END -->
 

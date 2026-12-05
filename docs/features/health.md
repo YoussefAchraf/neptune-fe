@@ -1,8 +1,8 @@
 ---
 feature: health
 title: Health check-ins
-status: in-progress
-since: -
+status: released
+since: 0.4.0
 task: 009
 summary: Opt in to health check-ins (explicit, versioned consent), then say after each session whether you had otitis, gastroenteritis or skin irritation; withdraw at any time.
 routes: /check-in [protected]

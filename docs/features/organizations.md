@@ -1,8 +1,8 @@
 ---
 feature: organizations
 title: Organizations
-status: in-progress
-since: -
+status: released
+since: 0.4.0
 task: 010
 summary: Associations and customers get an organization space - overview, members with roles, email invites with seat limits; super admins create organizations and set their plan and regions.
 routes: /org/:orgSlug/about [protected], /org/:orgSlug/members [protected], /org-invite [protected], /admin/organizations [role:super_admin]
